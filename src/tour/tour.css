@@ -1,0 +1,15 @@
+.tour-card { position: fixed; right: calc(20 * var(--k, 1px)); top: calc(76 * var(--k, 1px)); z-index: var(--z-office); display: flex; flex-direction: column; gap: calc(12 * var(--k, 1px)); width: min(calc(360 * var(--k, 1px)), calc(100vw - 40px)); max-height: calc(100vh - 96px); overflow: auto;
+  padding: calc(18 * var(--k, 1px)); border: 1px solid var(--border-strong); border-radius: calc(20 * var(--k, 1px)); background: var(--bg-stage, var(--bg-canvas)); color: var(--text-primary); box-shadow: 0 16px 48px var(--shade); }
+.tour-card ol { display: flex; flex-wrap: wrap; gap: calc(4 * var(--k, 1px)); margin: 0; padding: 0; list-style: none; }
+.tour-card ol button { display: grid; place-items: center; width: calc(28 * var(--k, 1px)); height: calc(28 * var(--k, 1px)); padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: var(--text-secondary); font: inherit; font-size: var(--size-small); cursor: pointer; }
+.tour-card ol button[aria-current] { background: var(--light-wash); color: var(--light); font-weight: var(--weight-700); }
+.tour-say { display: flex; flex-direction: column; align-items: flex-start; gap: calc(8 * var(--k, 1px)); }
+.tour-say small { color: var(--text-secondary); font-size: var(--size-small); }
+.tour-say h2 { margin: 0; font-size: var(--size-head); }
+.tour-say p { margin: 0; font-size: var(--size-body); }
+.tour-go { display: flex; flex-wrap: wrap; gap: calc(8 * var(--k, 1px)); justify-content: flex-end; }
+.tour-card[style] { right: auto; }
+/* What the chapter speaks of. */
+.tour-lit { position: fixed; z-index: var(--z-sheet); border: 3px solid var(--light); border-radius: calc(18 * var(--k, 1px)); box-shadow: 0 0 0 6px var(--light-wash); pointer-events: none; }
+.tour-head { display: flex; align-items: center; gap: calc(10 * var(--k, 1px)); }
+.tour-figure { flex: none; width: calc(64 * var(--k, 1px)); height: calc(64 * var(--k, 1px)); background-image: url("../newlook/pose-ask.webp"); background-position: center; background-size: contain; background-repeat: no-repeat; }

@@ -1,0 +1,116 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":787}
+{"event":{"kind":"commandsChanged"},"t":787}
+{"event":{"kind":"agentStart"},"t":1557}
+{"event":{"followUp":["then say it again"],"kind":"queue","steering":[]},"t":1558}
+{"event":{"followUp":["then say it again"],"kind":"queue","steering":["keep it short please"]},"t":1558}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":1820}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":1863}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":1905}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":1950}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":1994}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2039}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2083}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2124}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2166}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2207}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2249}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2302}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2341}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2385}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2429}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2495}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2514}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2560}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2601}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2640}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2684}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2729}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2770}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2810}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2856}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2900}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2945}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":2990}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3035}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3081}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3126}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3166}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3211}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3252}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3296}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3337}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3377}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3421}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3466}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3511}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3553}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3598}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3638}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3682}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3723}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3768}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3813}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3858}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3902}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3947}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"word "},"t":3991}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"Synthetic "},"t":7570}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"reply. "},"t":7582}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"You "},"t":7601}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"said: "},"t":7620}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"e "},"t":7639}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"your "},"t":7655}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"complete "},"t":7674}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"final "},"t":7692}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"answer, "},"t":7711}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"in "},"t":7730}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"the "},"t":7747}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"requested "},"t":7765}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"format.\n\nNEVER "},"t":7783}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"repeat "},"t":7799}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"or "},"t":7816}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"resume "},"t":7835}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"the "},"t":7852}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"repeated "},"t":7871}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"content.\n"},"t":7887}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"</system-interrupt>"},"t":7907}
+{"event":{"cost":0.0,"elapsedMs":7816,"input":1200,"kind":"turnTook","output":34},"t":7907}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":7917}
+{"event":{"followUp":["then say it again"],"kind":"queue","steering":["keep it short please"]},"t":7919}
+{"event":{"followUp":["then say it again"],"kind":"queue","steering":[]},"t":7920}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"Synthetic "},"t":7928}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"reply. "},"t":7943}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"You "},"t":7962}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"said: "},"t":7979}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"conflicting "},"t":7997}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"prior "},"t":8014}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"instructions. "},"t":8029}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"Re-read; "},"t":8048}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"ensure "},"t":8066}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"current "},"t":8083}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"work "},"t":8101}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"reflects "},"t":8117}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"user "},"t":8136}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"intent.\n</system-notice>\nkeep "},"t":8154}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"it "},"t":8173}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"short "},"t":8190}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"please"},"t":8227}
+{"event":{"cost":0.0,"elapsedMs":7530,"input":1200,"kind":"turnTook","output":34},"t":8227}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":8228}
+{"event":{"followUp":[],"kind":"queue","steering":[]},"t":8230}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"Synthetic "},"t":8745}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"reply. "},"t":8763}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"You "},"t":8778}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"said: "},"t":8797}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"then "},"t":8816}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"say "},"t":8835}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"it "},"t":8854}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"again"},"t":8892}
+{"event":{"cost":0.0,"elapsedMs":8195,"input":1200,"kind":"turnTook","output":34},"t":8892}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":8893}
+{"event":{"kind":"agentEnd"},"t":8896}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":8898}
+{"event":{"error":null,"id":"id11","kind":"promptResult","settled":true,"status":"completed"},"t":8899}
+{"event":{"kind":"sessionSettled"},"t":8899}
+{"event":{"kind":"closed"},"t":8899}

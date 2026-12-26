@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "typescript"
+  ],
+  "categories": {
+    "correctness": "off"
+  },
+  "ignorePatterns": [
+    "src/vendor/**",
+    "dist/**",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx"
+  ],
+  "rules": {
+    "react/forbid-dom-props": [
+      "error",
+      {
+        "forbid": [
+          {
+            "propName": "style",
+            "message": "Name a class; measured places only (scripts/design/exceptions.json says why)."
+          },
+          {
+            "propName": "draggable",
+            "message": "HTML5 dragging is dead on Windows while files can be dropped. Use pointer events."
+          }
+        ]
+      }
+    ],
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "document",
+        "property": "startViewTransition",
+        "message": "It crashes WebKitGTK 2.48 to 2.50."
+      }
+    ]
+  }
+}

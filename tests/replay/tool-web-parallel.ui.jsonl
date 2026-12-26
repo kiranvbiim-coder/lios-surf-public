@@ -1,0 +1,84 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":4}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":389}
+{"event":{"kind":"commandsChanged"},"t":452}
+{"event":{"kind":"agentStart"},"t":6483}
+{"event":{"args":null,"done":false,"id":"id4","kind":"toolDraft","name":"web_search"},"t":6509}
+{"event":{"args":null,"done":false,"id":"id7","kind":"toolDraft","name":"web_search"},"t":6509}
+{"event":{"args":null,"done":false,"id":"id8","kind":"toolDraft","name":"web_search"},"t":6510}
+{"event":{"args":null,"done":false,"id":"id9","kind":"toolDraft","name":"web_search"},"t":6510}
+{"event":{"args":null,"done":false,"id":"id10","kind":"toolDraft","name":"web_search"},"t":6512}
+{"event":{"args":null,"done":false,"id":"id11","kind":"toolDraft","name":"read"},"t":6512}
+{"event":{"args":null,"done":false,"id":"id12","kind":"toolDraft","name":"read"},"t":6512}
+{"event":{"args":null,"done":false,"id":"id13","kind":"toolDraft","name":"read"},"t":6513}
+{"event":{"args":"query: amber","done":true,"id":"id4","kind":"toolDraft","name":"web_search"},"t":6515}
+{"event":{"args":"query: basalt","done":true,"id":"id7","kind":"toolDraft","name":"web_search"},"t":6516}
+{"event":{"args":"query: cedar","done":true,"id":"id8","kind":"toolDraft","name":"web_search"},"t":6517}
+{"event":{"args":"query: dahlia","done":true,"id":"id9","kind":"toolDraft","name":"web_search"},"t":6518}
+{"event":{"args":"query: ember","done":true,"id":"id10","kind":"toolDraft","name":"web_search"},"t":6518}
+{"event":{"args":"path: http://127.0.0.1:41253/page/fjord","done":true,"id":"id11","kind":"toolDraft","name":"read"},"t":6519}
+{"event":{"args":"path: http://127.0.0.1:41253/page/garnet","done":true,"id":"id12","kind":"toolDraft","name":"read"},"t":6519}
+{"event":{"args":"path: http://127.0.0.1:41253/page/heather","done":true,"id":"id13","kind":"toolDraft","name":"read"},"t":6519}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"amber"}}},"t":6552}
+{"event":{"id":"id7","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"basalt"}}},"t":6553}
+{"event":{"id":"id8","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"cedar"}}},"t":6554}
+{"event":{"id":"id9","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"dahlia"}}},"t":6556}
+{"event":{"id":"id10","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"ember"}}},"t":6557}
+{"event":{"id":"id11","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"http://127.0.0.1:41253/page/fjord"}}},"t":6558}
+{"event":{"id":"id12","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"http://127.0.0.1:41253/page/garnet"}}},"t":6558}
+{"event":{"id":"id13","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"http://127.0.0.1:41253/page/heather"}}},"t":6583}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"[1] amber result 1\n    https://example.com/amber/1\n    What page 1 says about amber.\n[2] amber result 2\n    https://example.com/amber/2\n    What page 2 says about amber.\n[3] amber result 3\n    https://example.com/amber/3\n    What page 3 says about amber.","type":"text"}],"details":{"response":{"provider":"searxng","sources":[{"snippet":"What page 1 says about amber.","title":"amber result 1","url":"https://example.com/amber/1"},{"snippet":"What page 2 says about amber.","title":"amber result 2","url":"https://example.com/amber/2"},{"snippet":"What page 3 says about amber.","title":"amber result 3","url":"https://example.com/amber/3"}]}},"isError":false}}},"t":6885}
+{"event":{"id":"id8","isError":false,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"[1] cedar result 1\n    https://example.com/cedar/1\n    What page 1 says about cedar.\n[2] cedar result 2\n    https://example.com/cedar/2\n    What page 2 says about cedar.\n[3] cedar result 3\n    https://example.com/cedar/3\n    What page 3 says about cedar.","type":"text"}],"details":{"response":{"provider":"searxng","sources":[{"snippet":"What page 1 says about cedar.","title":"cedar result 1","url":"https://example.com/cedar/1"},{"snippet":"What page 2 says about cedar.","title":"cedar result 2","url":"https://example.com/cedar/2"},{"snippet":"What page 3 says about cedar.","title":"cedar result 3","url":"https://example.com/cedar/3"}]}},"isError":false}}},"t":6891}
+{"event":{"id":"id12","isError":false,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"URL: http://127.0.0.1:41253/page/garnet\nContent-Type: text/plain\nMethod: failed\nNotes: Failed to fetch URL (HTTP 500)\n\n---\n\n","type":"text"}],"details":{"contentType":"text/plain","finalUrl":"http://127.0.0.1:41253/page/garnet","kind":"url","meta":{"source":{"type":"url","value":"http://127.0.0.1:41253/page/garnet"}},"method":"failed","notes":["Failed to fetch URL (HTTP 500)"],"truncated":false,"url":"http://127.0.0.1:41253/page/garnet"},"isError":false}}},"t":6892}
+{"event":{"id":"id9","isError":false,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"Error: SearXNG API error (500): refused","type":"text"}],"details":{"error":"SearXNG API error (500): refused","failures":[{"label":"SearXNG","provider":"searxng","reason":"SearXNG API error (500): refused","status":500}],"response":{"provider":"searxng","sources":[]}},"isError":false}}},"t":6893}
+{"event":{"id":"id10","isError":false,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"[1] ember result 1\n    https://example.com/ember/1\n    What page 1 says about ember.\n[2] ember result 2\n    https://example.com/ember/2\n    What page 2 says about ember.\n[3] ember result 3\n    https://example.com/ember/3\n    What page 3 says about ember.","type":"text"}],"details":{"response":{"provider":"searxng","sources":[{"snippet":"What page 1 says about ember.","title":"ember result 1","url":"https://example.com/ember/1"},{"snippet":"What page 2 says about ember.","title":"ember result 2","url":"https://example.com/ember/2"},{"snippet":"What page 3 says about ember.","title":"ember result 3","url":"https://example.com/ember/3"}]}},"isError":false}}},"t":6894}
+{"event":{"id":"id11","isError":false,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"URL: http://127.0.0.1:41253/page/fjord\nContent-Type: text/html\nMethod: full\n\n---\n\n---\ntitle: The fjord page\n---\n\n# The fjord page\n\nAll that is known about fjord stands on this page, in one long sentence that a reader can follow.","type":"text"}],"details":{"contentType":"text/html","finalUrl":"http://127.0.0.1:41253/page/fjord","kind":"url","meta":{"source":{"type":"url","value":"http://127.0.0.1:41253/page/fjord"}},"method":"full","notes":[],"truncated":false,"url":"http://127.0.0.1:41253/page/fjord"},"isError":false}}},"t":7199}
+{"event":{"id":"id13","isError":false,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"URL: http://127.0.0.1:41253/page/heather\nContent-Type: text/html\nMethod: full\n\n---\n\n---\ntitle: The heather page\n---\n\n# The heather page\n\nAll that is known about heather stands on this page, in one long sentence that a reader can follow.","type":"text"}],"details":{"contentType":"text/html","finalUrl":"http://127.0.0.1:41253/page/heather","kind":"url","meta":{"source":{"type":"url","value":"http://127.0.0.1:41253/page/heather"}},"method":"full","notes":[],"truncated":false,"url":"http://127.0.0.1:41253/page/heather"},"isError":false}}},"t":7199}
+{"event":{"id":"id7","isError":false,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"[1] basalt result 1\n    https://example.com/basalt/1\n    What page 1 says about basalt.\n[2] basalt result 2\n    https://example.com/basalt/2\n    What page 2 says about basalt.\n[3] basalt result 3\n    https://example.com/basalt/3\n    What page 3 says about basalt.","type":"text"}],"details":{"response":{"provider":"searxng","sources":[{"snippet":"What page 1 says about basalt.","title":"basalt result 1","url":"https://example.com/basalt/1"},{"snippet":"What page 2 says about basalt.","title":"basalt result 2","url":"https://example.com/basalt/2"},{"snippet":"What page 3 says about basalt.","title":"basalt result 3","url":"https://example.com/basalt/3"}]}},"isError":false}}},"t":10585}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":10599}
+{"event":{"kind":"assistantDelta","messageId":"id30","text":"Amber and garnet "},"t":10610}
+{"event":{"kind":"assistantDelta","messageId":"id30","text":"agree."},"t":10610}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":10611}
+{"event":{"kind":"agentEnd"},"t":10614}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":10619}
+{"event":{"error":null,"id":"id32","kind":"promptResult","settled":true,"status":"completed"},"t":10619}
+{"event":{"kind":"sessionSettled"},"t":10619}
+{"event":{"kind":"agentStart"},"t":10636}
+{"event":{"args":null,"done":false,"id":"id34","kind":"toolDraft","name":"web_search"},"t":10646}
+{"event":{"args":null,"done":false,"id":"id36","kind":"toolDraft","name":"web_search"},"t":10648}
+{"event":{"args":null,"done":false,"id":"id37","kind":"toolDraft","name":"web_search"},"t":10648}
+{"event":{"args":null,"done":false,"id":"id38","kind":"toolDraft","name":"web_search"},"t":10649}
+{"event":{"args":null,"done":false,"id":"id39","kind":"toolDraft","name":"web_search"},"t":10649}
+{"event":{"args":null,"done":false,"id":"id40","kind":"toolDraft","name":"read"},"t":10649}
+{"event":{"args":null,"done":false,"id":"id41","kind":"toolDraft","name":"read"},"t":10650}
+{"event":{"args":null,"done":false,"id":"id42","kind":"toolDraft","name":"read"},"t":10650}
+{"event":{"args":"query: amber ALLSLOW","done":true,"id":"id34","kind":"toolDraft","name":"web_search"},"t":10651}
+{"event":{"args":"query: basalt ALLSLOW","done":true,"id":"id36","kind":"toolDraft","name":"web_search"},"t":10652}
+{"event":{"args":"query: cedar ALLSLOW","done":true,"id":"id37","kind":"toolDraft","name":"web_search"},"t":10653}
+{"event":{"args":"query: dahlia ALLSLOW","done":true,"id":"id38","kind":"toolDraft","name":"web_search"},"t":10653}
+{"event":{"args":"query: ember ALLSLOW","done":true,"id":"id39","kind":"toolDraft","name":"web_search"},"t":10653}
+{"event":{"args":"path: http://127.0.0.1:41253/pageALLSLOW/fjord","done":true,"id":"id40","kind":"toolDraft","name":"read"},"t":10654}
+{"event":{"args":"path: http://127.0.0.1:41253/pageALLSLOW/garnet","done":true,"id":"id41","kind":"toolDraft","name":"read"},"t":10654}
+{"event":{"args":"path: http://127.0.0.1:41253/pageALLSLOW/heather","done":true,"id":"id42","kind":"toolDraft","name":"read"},"t":10654}
+{"event":{"id":"id34","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"amber ALLSLOW"}}},"t":10671}
+{"event":{"id":"id36","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"basalt ALLSLOW"}}},"t":10671}
+{"event":{"id":"id37","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"cedar ALLSLOW"}}},"t":10671}
+{"event":{"id":"id38","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"dahlia ALLSLOW"}}},"t":10671}
+{"event":{"id":"id39","intent":null,"kind":"toolStart","name":"web_search","view":{"args":{"query":"ember ALLSLOW"}}},"t":10672}
+{"event":{"id":"id40","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"http://127.0.0.1:41253/pageALLSLOW/fjord"}}},"t":10673}
+{"event":{"id":"id41","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"http://127.0.0.1:41253/pageALLSLOW/garnet"}}},"t":10674}
+{"event":{"id":"id42","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"http://127.0.0.1:41253/pageALLSLOW/heather"}}},"t":10674}
+{"event":{"id":"id40","isError":true,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"Operation aborted","type":"text"}],"details":{},"isError":true}}},"t":11676}
+{"event":{"id":"id41","isError":true,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"Operation aborted","type":"text"}],"details":{},"isError":true}}},"t":11677}
+{"event":{"id":"id42","isError":true,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"Operation aborted","type":"text"}],"details":{},"isError":true}}},"t":11677}
+{"event":{"id":"id34","isError":true,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"Operation aborted","type":"text"}],"details":{},"isError":true}}},"t":11678}
+{"event":{"id":"id36","isError":true,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"Operation aborted","type":"text"}],"details":{},"isError":true}}},"t":11680}
+{"event":{"id":"id37","isError":true,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"Operation aborted","type":"text"}],"details":{},"isError":true}}},"t":11681}
+{"event":{"id":"id38","isError":true,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"Operation aborted","type":"text"}],"details":{},"isError":true}}},"t":11683}
+{"event":{"id":"id39","isError":true,"kind":"toolEnd","name":"web_search","view":{"result":{"content":[{"text":"Operation aborted","type":"text"}],"details":{},"isError":true}}},"t":11684}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":11687}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":11689}
+{"event":{"kind":"agentEnd"},"t":11689}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":11691}
+{"event":{"error":null,"id":"id61","kind":"promptResult","settled":true,"status":"aborted"},"t":11691}
+{"event":{"kind":"sessionSettled"},"t":11691}
+{"event":{"kind":"closed"},"t":11691}

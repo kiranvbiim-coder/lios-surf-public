@@ -1,0 +1,237 @@
+{
+  "provenance": "Derived statically from LiOS Company source (no Company was run, no secrets) by scripts/refresh-company-catalogue.sh; branch pi-connection-kind, commit 9859e6d3e0a03254f16e6f708bb867ee96d5db63.",
+  "tools": [
+    {
+      "id": "lios.client.read",
+      "name": "lios_client_read",
+      "group": "read",
+      "access": "read",
+      "sideEffect": "none",
+      "approval": "none"
+    },
+    {
+      "id": "lios.deal.read",
+      "name": "lios_deal_read",
+      "group": "read",
+      "access": "read",
+      "sideEffect": "none",
+      "approval": "none"
+    },
+    {
+      "id": "lios.invoice.read",
+      "name": "lios_invoice_read",
+      "group": "read",
+      "access": "read",
+      "sideEffect": "none",
+      "approval": "none"
+    },
+    {
+      "id": "lios.task.read",
+      "name": "lios_task_read",
+      "group": "read",
+      "access": "read",
+      "sideEffect": "none",
+      "approval": "none"
+    },
+    {
+      "id": "lios.project_more.read",
+      "name": "lios_project_more_read",
+      "group": "read",
+      "access": "read",
+      "sideEffect": "none",
+      "approval": "none"
+    },
+    {
+      "id": "lios.client_experience.read",
+      "name": "lios_client_experience_read",
+      "group": "read",
+      "access": "read",
+      "sideEffect": "none",
+      "approval": "none"
+    },
+    {
+      "id": "lios.project.search",
+      "name": "lios_project_search",
+      "group": "read",
+      "access": "read",
+      "sideEffect": "none",
+      "approval": "none"
+    },
+    {
+      "id": "lios.project.continuity",
+      "name": "lios_project_continuity",
+      "group": "read",
+      "access": "read",
+      "sideEffect": "none",
+      "approval": "none"
+    },
+    {
+      "id": "lios.deal.write",
+      "name": "lios_deal_write",
+      "group": "change",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "none"
+    },
+    {
+      "id": "lios.deals.write",
+      "name": "lios_deals_write",
+      "group": "change",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "none"
+    },
+    {
+      "id": "lios.invoice.write",
+      "name": "lios_invoice_write",
+      "group": "change",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "none"
+    },
+    {
+      "id": "lios.clients_more.write",
+      "name": "lios_clients_more_write",
+      "group": "change",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "none"
+    },
+    {
+      "id": "lios.project_setup.write",
+      "name": "lios_project_setup_write",
+      "group": "change",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "none"
+    },
+    {
+      "id": "lios.project_more.write",
+      "name": "lios_project_more_write",
+      "group": "change",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "none"
+    },
+    {
+      "id": "lios.client_experience.write",
+      "name": "lios_client_experience_write",
+      "group": "change",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "none"
+    },
+    {
+      "id": "lios.task.write",
+      "name": "lios_task_write",
+      "group": "change",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "none"
+    },
+    {
+      "id": "lios.client.manage",
+      "name": "lios_client_manage",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.deal.approve",
+      "name": "lios_deal_approve",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.deals.confirm",
+      "name": "lios_deals_confirm",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.invoice.act",
+      "name": "lios_invoice_act",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.invoices.confirm",
+      "name": "lios_invoices_confirm",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.clients_more.confirm",
+      "name": "lios_clients_more_confirm",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.project_setup.confirm",
+      "name": "lios_project_setup_confirm",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.project_more.confirm",
+      "name": "lios_project_more_confirm",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.client_experience.confirm",
+      "name": "lios_client_experience_confirm",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "lios.task.trash",
+      "name": "lios_task_trash",
+      "group": "change_needs_approval",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "agent.delegate",
+      "name": "agent_delegate",
+      "group": "admin_gated",
+      "access": "unknown",
+      "sideEffect": "unknown",
+      "approval": "unknown"
+    },
+    {
+      "id": "lios.agent.delegate",
+      "name": "lios_agent_delegate",
+      "group": "admin_gated",
+      "access": "write",
+      "sideEffect": "internal_write",
+      "approval": "required"
+    },
+    {
+      "id": "sandbox.exec",
+      "name": "sandbox_exec",
+      "group": "admin_gated",
+      "access": "unknown",
+      "sideEffect": "unknown",
+      "approval": "unknown"
+    }
+  ]
+}

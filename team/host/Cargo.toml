@@ -1,0 +1,25 @@
+[package]
+name = "lios-team-host"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "LiOS-Surf's side of the pipe to the team part: starts the helper, keeps its keys in the Keychain. To be taken into lios-engine."
+
+# The same versions and features as LiOS-Surf's workspace (crates/lios-engine/Cargo.toml).
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] } # the keys pass through as text and are never taken apart here
+sha2 = "0.10"
+zeroize = "1" # keyring brings it
+keyring = { version = "3", features = ["apple-native", "windows-native", "linux-native"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+security-framework = "3" # keyring's own: the tests forbid macOS to ask the person anything
+
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package.sha2]
+opt-level = 3

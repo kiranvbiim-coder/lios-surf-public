@@ -1,0 +1,36 @@
+name: Named cases
+run-name: ${{ inputs.package }} on ${{ inputs.os }}
+on:
+  workflow_dispatch:
+    inputs:
+      os: { description: system, type: choice, options: [macos-15, windows-2025], required: true }
+      package: { description: crate, type: choice, options: [lios-desktop, lios-engine, lios-testkit], required: true }
+      args: { description: "what comes after cargo test -p <crate>: only the named cases", type: string, required: true }
+permissions:
+  contents: read
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+jobs:
+  cases:
+    name: ${{ inputs.package }} ${{ inputs.os }}
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/stage-engine.mjs
+      - if: inputs.package == 'lios-desktop'
+        run: |
+          corepack pnpm@10 install --frozen-lockfile
+          corepack pnpm@10 build
+      - if: inputs.package == 'lios-testkit'
+        run: cargo build -p lios-gateway -p lios-testkit --bins
+      - name: The named cases
+        shell: bash
+        env:
+          PKG: ${{ inputs.package }}
+          ARGS: ${{ inputs.args }}
+        run: |
+          [ -n "${ARGS// }" ] || { echo "no cases named: a full set is never run"; exit 1; }
+          cargo test --no-fail-fast -p "$PKG" $ARGS

@@ -1,0 +1,173 @@
+{
+  "rule": "one-provider",
+  "says": "two enabled Suites never provide the same capability: the first keeps it, the second is not loaded",
+  "alongside": {
+    "schema": 1,
+    "id": "a-first",
+    "name": "First",
+    "version": "1.0.0",
+    "publisher": "Your Company",
+    "servers": [
+      {
+        "name": "first",
+        "command": "python3",
+        "args": [
+          "./server/server.py"
+        ]
+      }
+    ],
+    "tools": {
+      "find_notes": {
+        "access": "read",
+        "reach": "local",
+        "doing": "Looking through your notes"
+      },
+      "add_note": {
+        "access": "write",
+        "reach": "local",
+        "confirm": "Add the note {title}",
+        "affects": [
+          "document"
+        ],
+        "undo": {
+          "tool": "remove_note",
+          "args": {
+            "id": "$result.id"
+          }
+        }
+      },
+      "remove_note": {
+        "access": "write",
+        "reach": "local",
+        "undo": "none"
+      }
+    },
+    "display": {
+      "find_notes": {
+        "title": "Find notes"
+      },
+      "add_note": {
+        "title": "Add a note"
+      },
+      "remove_note": {
+        "title": "Remove a note"
+      }
+    },
+    "provides": [
+      "notes.store"
+    ]
+  },
+  "ok": {
+    "schema": 1,
+    "id": "b-second",
+    "name": "Notes",
+    "version": "1.0.0",
+    "publisher": "Your Company",
+    "servers": [
+      {
+        "name": "second",
+        "command": "python3",
+        "args": [
+          "./server/server.py"
+        ]
+      }
+    ],
+    "tools": {
+      "find_notes": {
+        "access": "read",
+        "reach": "local",
+        "doing": "Looking through your notes"
+      },
+      "add_note": {
+        "access": "write",
+        "reach": "local",
+        "confirm": "Add the note {title}",
+        "affects": [
+          "document"
+        ],
+        "undo": {
+          "tool": "remove_note",
+          "args": {
+            "id": "$result.id"
+          }
+        }
+      },
+      "remove_note": {
+        "access": "write",
+        "reach": "local",
+        "undo": "none"
+      }
+    },
+    "display": {
+      "find_notes": {
+        "title": "Find notes"
+      },
+      "add_note": {
+        "title": "Add a note"
+      },
+      "remove_note": {
+        "title": "Remove a note"
+      }
+    },
+    "provides": [
+      "notes.other"
+    ]
+  },
+  "bad": {
+    "schema": 1,
+    "id": "b-second",
+    "name": "Notes",
+    "version": "1.0.0",
+    "publisher": "Your Company",
+    "servers": [
+      {
+        "name": "second",
+        "command": "python3",
+        "args": [
+          "./server/server.py"
+        ]
+      }
+    ],
+    "tools": {
+      "find_notes": {
+        "access": "read",
+        "reach": "local",
+        "doing": "Looking through your notes"
+      },
+      "add_note": {
+        "access": "write",
+        "reach": "local",
+        "confirm": "Add the note {title}",
+        "affects": [
+          "document"
+        ],
+        "undo": {
+          "tool": "remove_note",
+          "args": {
+            "id": "$result.id"
+          }
+        }
+      },
+      "remove_note": {
+        "access": "write",
+        "reach": "local",
+        "undo": "none"
+      }
+    },
+    "display": {
+      "find_notes": {
+        "title": "Find notes"
+      },
+      "add_note": {
+        "title": "Add a note"
+      },
+      "remove_note": {
+        "title": "Remove a note"
+      }
+    },
+    "provides": [
+      "notes.store"
+    ]
+  },
+  "problem": "it provides 'notes.store', which the Suite 'a-first' already provides"
+}

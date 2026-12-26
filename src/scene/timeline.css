@@ -1,0 +1,21 @@
+/* The saved states as a line with a head to drag (Timeline.tsx). */
+.timeline { display: grid; gap: var(--space-2); width: 100%; padding: 0 var(--space-3); }
+.timeline p { display: grid; gap: 2px; margin: 0; }
+.timeline p b { overflow: hidden; color: var(--text-primary); font-size: var(--size-title); font-weight: var(--weight-label); text-overflow: ellipsis; white-space: nowrap; }
+.timeline p span, .timeline-ends { color: var(--text-secondary); font-size: var(--size-small); font-variant-numeric: tabular-nums; }
+.timeline-line { position: relative; height: 80px; outline: none; cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+.timeline svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.timeline path { fill: none; stroke: var(--text-disabled); stroke-width: 1.5; }
+.timeline path.past { stroke: var(--text-primary); }
+.timeline path.yours { stroke-width: 4; }
+.timeline path.ground { stroke: var(--border-strong); stroke-width: 1; }
+.timeline path.here { fill: var(--text-secondary); stroke: none; }
+.timeline circle { fill: var(--bg-canvas); stroke: var(--text-disabled); stroke-width: 1.5; }
+.timeline circle[data-past] { stroke: var(--text-primary); }
+.timeline-line > i { position: absolute; left: -1px; top: 4px; width: 2px; height: 62px; background: var(--light, var(--accent-solid)); transition: transform .16s ease-out; }
+.timeline-line[data-held] > i { transition: none; }
+.timeline-line > i::before { content: ""; position: absolute; left: -5px; top: -5px; width: 12px; height: 12px; border-radius: var(--radius-full); background: var(--light, var(--accent-solid)); box-shadow: 0 0 0 4px var(--bg-canvas); }
+.timeline-line:focus-visible > i::before { box-shadow: 0 0 0 3px var(--bg-canvas), 0 0 0 5px var(--text-primary); }
+.timeline-ends { display: flex; justify-content: space-between; }
+@media (prefers-reduced-motion: reduce) { .timeline-line > i { transition: none; } }
+@media (forced-colors: active) { .timeline path, .timeline circle { stroke: CanvasText; } .timeline-line > i, .timeline-line > i::before { background: Highlight; } }

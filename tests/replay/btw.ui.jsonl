@@ -1,0 +1,48 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":772}
+{"event":{"kind":"commandsChanged"},"t":772}
+{"event":{"kind":"btw","record":{"answer":"","followUps":[],"id":"id3","question":"What is a bond?","status":"running"}},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"Synthetic "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"reply. "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"You "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"said: "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"ools) "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"only "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"when "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"the "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"context "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"cannot "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"answer; "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"never "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"to "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"act.\nNEVER "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"ask "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"follow-up "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"questions.\nQuestion:\nWhat "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"is "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"a "},"t":1488}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"bond?\n"},"t":1488}
+{"event":{"kind":"btw","record":{"answer":"Synthetic reply. You said: ools) only when the context cannot answer; never to act.\nNEVER ask follow-up questions.\nQuestion:\nWhat is a bond?\n</btw>","followUps":[],"id":"id3","question":"What is a bond?","status":"complete"}},"t":1488}
+{"event":{"kind":"btw","record":{"answer":"Synthetic reply. You said: ools) only when the context cannot answer; never to act.\nNEVER ask follow-up questions.\nQuestion:\nWhat is a bond?\n</btw>","followUps":[{"answer":"","question":"And a stock?","status":"running"}],"id":"id3","question":"What is a bond?","status":"complete"}},"t":2283}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"Synthetic "},"t":2304}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"reply. "},"t":2326}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"You "},"t":2348}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"said: "},"t":2370}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"s "},"t":2393}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"tools) "},"t":2410}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"only "},"t":2432}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"when "},"t":2454}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"the "},"t":2474}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"context "},"t":2497}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"cannot "},"t":2520}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"answer; "},"t":2540}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"never "},"t":2567}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"to "},"t":2579}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"act.\nNEVER "},"t":2602}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"ask "},"t":2624}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"follow-up "},"t":2647}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"questions.\nQuestion:\nAnd "},"t":2670}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"a "},"t":2692}
+{"event":{"kind":"btwDelta","recordId":"id3","text":"stock?\n"},"t":2715}
+{"event":{"kind":"btw","record":{"answer":"Synthetic reply. You said: ools) only when the context cannot answer; never to act.\nNEVER ask follow-up questions.\nQuestion:\nWhat is a bond?\n</btw>","followUps":[{"answer":"Synthetic reply. You said: s tools) only when the context cannot answer; never to act.\nNEVER ask follow-up questions.\nQuestion:\nAnd a stock?\n</btw>","question":"And a stock?","status":"complete"}],"id":"id3","question":"What is a bond?","status":"complete"}},"t":2731}
+{"event":{"kind":"closed"},"t":2731}

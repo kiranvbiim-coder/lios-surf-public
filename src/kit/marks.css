@@ -1,0 +1,11 @@
+/* The line of marks at the edge of a long chat or report. It takes no room; only the marks themselves can be pressed. */
+.marks { position: absolute; z-index: var(--z-pane); top: var(--marks-top, 0); right: var(--marks-right, 0); width: 22px; height: var(--marks-high, 100%); pointer-events: none; }
+.marks button { position: absolute; top: calc(12px + (100% - 24px) * var(--at, 0)); right: 8px; width: 24px; height: 12px; margin-top: -6px; padding: 0; border: 0; background: none; pointer-events: auto; }
+.marks button::before { content: ""; position: absolute; top: 5px; right: 0; width: 8px; height: 2px; border-radius: var(--radius-full); background: var(--border-control); transform-origin: right; transition: transform var(--dur-press) ease-out; }
+.marks button[aria-current]::before { background: var(--light, var(--accent-solid)); transform: scaleX(1.75); }
+.marks button:is(:hover, :focus-visible)::before { background: var(--text-primary); transform: scaleX(1.75); }
+.marks-name { position: absolute; top: 50%; right: 30px; width: max-content; max-width: 280px; padding: 5px 10px; overflow: hidden; border-radius: var(--radius-md); background: var(--bg-overlay); box-shadow: 0 0 0 1px var(--border-strong); color: var(--text-primary); font-size: var(--size-small); line-height: 18px; text-align: left; text-overflow: ellipsis; white-space: nowrap; opacity: 0; transform: translate3d(6px, -50%, 0); transition: opacity var(--dur-press) ease-out, transform var(--dur-press) ease-out; pointer-events: none; }
+.marks button:is(:hover, :focus-visible) { z-index: var(--z-pane); }
+.marks button:is(:hover, :focus-visible) .marks-name { opacity: 1; transform: translate3d(0, -50%, 0); }
+@media (prefers-reduced-motion: reduce) { .marks button::before, .marks-name { transition: none; } }
+@media print { .marks { display: none; } }

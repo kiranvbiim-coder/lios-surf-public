@@ -1,0 +1,81 @@
+/* Helpers and the plan: a line of each over the message box, and their pages (Helpers.tsx, Plan.tsx). Only what works now has the light. */
+.h-dot { flex: none; width: 7px; height: 7px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px var(--border-control); }
+.h-dot.s-working { background: var(--light); box-shadow: 0 0 12px 2px var(--light-ring); }
+.h-dot:is(.s-done, .s-stopped) { background: var(--text-muted); box-shadow: none; }
+.h-dot.s-failed { background: var(--status-danger-fg); box-shadow: none; }
+.h-dot.s-stuck { background: var(--text-primary); box-shadow: none; }
+/* The sign of a helper's name: form and colour (HelperSign.tsx). */
+.h-sign { flex: none; width: 11px; height: 11px; fill: var(--family); }
+
+.helpers-strip, .plan-strip { display: flex; align-items: center; gap: var(--space-3); min-height: 36px; padding: 0 var(--space-1) 0 24px; color: var(--text-secondary); font-size: var(--size-label); line-height: 18px; }
+.plan-ring { display: inline-flex; flex: none; margin: 0 -4px 0 -6px; }
+.helpers-strip > strong { flex: none; max-width: 40%; overflow: hidden; color: var(--text-primary); font-weight: var(--weight-label); text-overflow: ellipsis; white-space: nowrap; }
+:is(.helpers-strip-text, .plan-strip-text, .team-job) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-strip { list-style: none; max-height: 180px; margin: 0; padding: 0; overflow-y: auto; }
+.team-strip .h-status { flex: none; color: var(--text-muted); font-size: var(--size-kicker); }
+:is(.helpers-strip, .plan-strip, .helper) .link { flex: none; min-height: 28px; padding: 0 var(--space-2); border-radius: var(--radius-sm); color: var(--text-primary); font-size: var(--size-label); font-weight: var(--weight-label); opacity: 1; }
+:is(.helpers-strip, .plan-strip, .helper) .link:hover { background: var(--fill-hover); text-decoration: none; }
+
+:is(.helpers, .plan) { min-width: 0; }
+.helpers-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+:is(.helpers-title, .plan-title) { margin: 0; font-size: var(--size-title); line-height: 1.55; font-weight: var(--weight-label); letter-spacing: -.028em; }
+:is(.helper-list, .plan-steps) { list-style: none; margin: 0; padding: 0; }
+.helper { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: var(--space-4) 0; border-top: 1px solid var(--border-subtle); }
+.h-head { display: flex; align-items: center; gap: var(--space-3); min-width: 0; min-height: 28px; }
+.h-agent { min-width: 0; overflow: hidden; font-size: var(--size-body); font-weight: var(--weight-label); text-overflow: ellipsis; white-space: nowrap; }
+.h-kind { flex: none; color: var(--text-muted); font-size: var(--size-small); }
+.helper .h-status { flex: none; margin-left: auto; color: var(--text-secondary); font-size: var(--size-small); }
+.helper > :not(.h-head) { margin: 0 0 0 19px; }
+.h-job, .h-result p { font-size: var(--size-label); line-height: 1.42; overflow-wrap: anywhere; }
+.h-result p { margin: 0; color: var(--text-secondary); white-space: pre-wrap; }
+.h-result p.clamped { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.h-result .link { margin-left: -8px; }
+.h-now { display: flex; gap: 6px; min-width: 0; color: var(--text-secondary); font-family: var(--font-mono); font-size: var(--size-kicker); line-height: 18px; }
+.h-now-time { flex: none; color: var(--light); }
+.h-steps { list-style: none; padding: 0; color: var(--text-muted); font-size: var(--size-label); line-height: 1.42; }
+.h-steps li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h-steps li.failed, .helper.s-failed .h-why { color: var(--status-danger-fg); }
+.h-why { color: var(--text-secondary); font-size: var(--size-label); line-height: 18px; }
+.h-why.warn { color: var(--text-primary); }
+.h-open > .k-button { margin-left: -8px; }
+.h-figures { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); color: var(--text-muted); font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--size-time); line-height: 18px; }
+
+/* One helper's own chat, in the place of the cards: its head stands, its lines move. */
+.stage-body:has(> .helper-chat) { display: flex; padding-block: 48px 0; overflow: hidden; }
+.helper-chat { display: flex; flex: 1; flex-direction: column; gap: var(--space-3); min-width: 0; min-height: 0; }
+.helper-chat-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+.helper-chat-bar { display: flex; justify-content: space-between; margin-left: -8px; }
+.helper-chat-head :is(h2, p) { margin: 0; }
+.helper-chat-head h2 { font-size: var(--size-title); line-height: 1.55; letter-spacing: -.028em; }
+.helper-chat-head .h-status { flex: none; margin-left: auto; color: var(--text-secondary); font-size: var(--size-small); }
+.helper-chat > .scroll > .col { width: 100%; }
+
+.plan { display: grid; gap: var(--space-3); align-content: start; }
+.goal { display: grid; gap: var(--space-2); padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+.goal-title { margin: 0; color: var(--text-muted); font-size: var(--size-label); font-weight: var(--weight-text); }
+.plan-goal { margin: 0; font-size: var(--size-lead); line-height: 1.55; overflow-wrap: anywhere; }
+.plan-state { margin: 0; }
+.plan-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.plan-step { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 0 var(--space-3); padding: 10px 0; border-top: 1px solid var(--border-subtle); }
+.plan-step:first-child { border-top: 0; }
+.plan-more { align-self: start; margin: -5px 0; }
+.plan-add { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.plan-add > .k-field { flex: 1; }
+.plan-mark { color: var(--text-muted); text-align: center; line-height: 1.42; }
+.plan-step.s-doing .plan-mark { color: var(--light); }
+.plan-step.s-failed .plan-mark, .plan-step.s-failed .plan-step-meta { color: var(--status-danger-fg); }
+.plan-step-body { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-4); min-width: 0; }
+.plan-step-text { min-width: 0; font-size: var(--size-body); line-height: 1.42; overflow-wrap: anywhere; }
+.plan-step:is(.s-skipped, .s-todo) .plan-step-text { color: var(--text-secondary); }
+.plan-step-meta { color: var(--text-muted); font-size: var(--size-small); line-height: 1.42; }
+
+.team-plan-list { list-style: none; max-height: 34vh; margin: 0; padding: 0; overflow-y: auto; }
+.team-plan-list li { display: grid; gap: 2px; padding: var(--space-3) 0; border-top: 1px solid var(--border-subtle); font-size: var(--size-label); line-height: 1.42; overflow-wrap: anywhere; }
+.team-plan-list li:first-child { padding-top: 0; border: 0; }
+.team-plan-name { font-weight: var(--weight-label); }
+.team-plan-job { color: var(--text-ask); }
+.team-plan-files { color: var(--text-muted); font-size: var(--size-label); }
+.team-plan-note { margin: var(--space-2) 0; color: var(--text-ask); font-size: var(--size-label); line-height: 18px; }
+.team-plan-most { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--size-label); }
+@media (forced-colors: active) { .h-dot { border: 1px solid ButtonText; } .h-dot.s-working { forced-color-adjust: none; background: Highlight; } }
+@media (forced-colors: active) { .h-sign { forced-color-adjust: none; } }

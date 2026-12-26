@@ -1,0 +1,13 @@
+/* An Office screen over the whole window, under the title bar: .office, .office-head, .office-state, .office-body are for all of them. */
+.office { position: fixed; inset: var(--sheet-top, 0) 0 0; z-index: var(--z-sheet); display: flex; flex-direction: column; gap: var(--space-2); padding: 0 var(--space-3) var(--space-3); background: var(--bg-stage); color: var(--text-primary); }
+.office-head { display: flex; flex: none; align-items: center; gap: var(--space-2); min-height: var(--head-h); }
+.office-head h2 { min-width: 0; margin: 0; font-size: var(--size-body); font-weight: var(--weight-hero); }
+.office-state { flex: 1; color: var(--text-muted); font-size: var(--size-label); }
+.office-body { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius-md); }
+.office-grid { position: absolute; inset: 0; }
+/* The grid and, beside it, what the AI changed. */
+.office-row { display: flex; flex: 1; min-height: 0; gap: var(--space-2); }
+.office-side { flex: none; width: 280px; overflow-y: auto; border-radius: var(--radius-md); background: var(--bg-elevated); padding: var(--space-3); }
+.office-change { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1); padding: var(--space-2) 0; box-shadow: 0 1px 0 var(--border-strong); }
+.office-change p { width: 100%; margin: 0; overflow-wrap: anywhere; color: var(--text-secondary); font-size: var(--size-label); }
+.office-change span { color: var(--text-muted); font-size: var(--size-label); }

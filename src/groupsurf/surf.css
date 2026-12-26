@@ -1,0 +1,33 @@
+/* Group Surf: existing tokens only; no design of its own yet. */
+.surf { border-bottom: 1px solid var(--line); padding: var(--space-1) var(--space-2); min-width: 0; }
+.surf[data-over], .surf-empty[data-over] { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.surf-row { display: flex; align-items: center; gap: var(--space-2); }
+.surf-tabs { display: flex; gap: var(--space-1); overflow-x: auto; min-width: 0; flex: 0 1 auto; }
+.surf-tab { display: flex; align-items: center; flex: 0 0 auto; border: 1px solid var(--line); border-radius: var(--radius-button); }
+.surf-tab[data-front] { background: var(--soft); border-color: var(--edge); }
+.surf-tab > [role="tab"] { display: flex; align-items: baseline; gap: var(--space-2); max-width: 220px; padding: var(--space-1) var(--space-2); background: none; border: 0; color: inherit; font: inherit; white-space: nowrap; }
+.surf-tab[data-state="needs you"] .fine, .surf-tab[data-state="held"] .fine { color: var(--warn); }
+.surf-add { flex: 0 0 auto; }
+.new-chat[aria-pressed="true"] { background: var(--fill-chosen); }
+.surf-note { margin: var(--space-1) 0 0; }
+.surf-asks { max-height: 60vh; overflow-y: auto; }
+/* What is long scrolls in its own place; the answers stay in sight. */
+.surf-asks .dialog pre, .surf-asks .ask-plain > h3 + p { max-height: 18vh; overflow-y: auto; }
+.surf-asks .dialog.ask { max-height: none; overflow: visible; }
+.surf-asks .dialog-actions { position: sticky; bottom: 0; padding: var(--space-1) 0; background: var(--ask-ground); }
+.surf-tab .fine { white-space: nowrap; }
+.surf-empty { flex: 1; display: grid; place-content: center; padding: var(--space-6); text-align: center; }
+.surf-ghost { position: fixed; left: 0; top: 0; z-index: var(--z-pop); pointer-events: none; max-width: 240px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: var(--space-1) var(--space-3); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius-button); }
+:root[data-surf-dragging], :root[data-surf-dragging] * { user-select: none; cursor: grabbing; }
+.to-whom { max-height: 4.5em; overflow-y: auto; margin: 0 0 var(--space-2); white-space: pre-wrap; }
+/* The greeting of an empty chat stands under the tabs, not over them. */
+:root:has(.surf) .home { top: var(--space-12); }
+:root:has(.surf-note, .surf-asks) .home { display: none; }
+/* A low window: what is long gets less room, so that both cards and the message box stand. */
+@media (max-height: 760px) {
+  .to-whom { max-height: 3em; }
+  .surf-asks .dialog pre, .surf-asks .ask-plain > h3 + p { max-height: 8vh; }
+  .center:has(.chat-open .dialog) .surf-asks { max-height: 36vh; }
+}
+/* A line about the chat itself keeps off the column's edges. */
+.surf-col > .k-notice { margin: 0 12px var(--space-2); }

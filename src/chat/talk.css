@@ -1,0 +1,212 @@
+/* The look of the chat: the person's words in glass, every step a card of its own, the light round the one that runs, a question in amber glass.
+ * What stands in it, in which order and whether it is open belongs to the components; nothing is hidden here. */
+
+/* ---- What was said */
+.scroll > .col { gap: 12px; }
+/* The bar of the chat stands in the gap beside it: the words keep their width when it comes, and no edge is cut. */
+.rail .scroll { margin-right: -22px; padding-right: 16px; overflow-y: scroll; }
+.col p.user { align-self: flex-end; width: fit-content; max-width: calc(100% - 44px); margin: 0; padding: 8px 12px; border-radius: var(--radius-words) var(--radius-words) var(--radius-xs) var(--radius-words); background: var(--glass-words); box-shadow: var(--glass-rim); font-size: var(--size-body); line-height: var(--line-body); letter-spacing: var(--track-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Pictures the person sent, over the words they went with. */
+.col .sent-pictures { align-self: flex-end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); max-width: calc(100% - 44px); }
+.sent-pictures .stepimage { width: auto; height: auto; max-width: 260px; max-height: 200px; }
+.col p.notice { align-self: stretch; margin: 0; padding: 0; border: 0; background: none; color: var(--text-secondary); font-size: var(--size-label); line-height: 1.42; opacity: 1; overflow-wrap: anywhere; }
+.queued-chip { display: inline-block; margin-left: var(--space-2); color: var(--text-muted); font-size: var(--size-kicker); }
+
+.assistant { width: auto; min-width: 0; color: var(--text-read); font-size: var(--size-body); line-height: var(--line-body); }
+.assistant .md { font-family: var(--font-answer); }
+.assistant.commentary { color: var(--text-secondary); }
+.assistant .md, .thinkbody .md { overflow-wrap: anywhere; }
+.md > :first-child { margin-top: 0; } .md > :last-child { margin-bottom: 0; }
+.md p { margin: 0 0 10px; text-wrap: pretty; }
+.md :is(ul, ol) { margin: 0 0 10px; padding-left: 24px; }
+/* Text is read best at about 72 letters a line; tables and code keep the whole width. */
+.frame[data-alone] .assistant .md > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) { max-width: 40em; }
+.md li { margin: 0 0 5px; padding-left: var(--space-1); }
+.md li > :is(p, ul, ol) { margin: 0 0 var(--space-2); } .md li > :is(ul, ol) { margin-top: var(--space-2); }
+.md li::marker { color: var(--word-title); font-variant-numeric: tabular-nums; }
+.md :is(h1, h2, h3, h4, h5, h6) { margin: 18px 0 6px; color: var(--word-title); font-weight: var(--weight-head); text-wrap: balance; }
+.md h1 { font-size: var(--size-head); line-height: 1.25; }
+.md h2 { font-size: var(--size-title); line-height: 1.4; }
+.md :is(h3, h4, h5, h6) { font-size: var(--size-body); line-height: 1.5; margin-top: 15px; margin-bottom: 4px; }
+.md strong { color: var(--word-strong); font-weight: var(--weight-head); }
+.md em { color: var(--word-stress); }
+.md hr { height: 1px; margin: var(--space-5) 0; border: 0; background: var(--border-strong); }
+.md blockquote { margin: 0 0 var(--space-3); padding: 0 0 0 var(--space-4); border-left: 1px solid var(--word-stress); color: var(--word-stress); }
+.md a.mdlink { color: var(--word-link); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+.md a.mdlink:hover { text-decoration-color: currentColor; }
+.md .blocked-image { color: var(--text-muted); }
+.md code { padding: 1px 5px; border-radius: var(--radius-xs); background: color-mix(in srgb, var(--word-code) 12%, transparent); color: var(--word-code); font-size: var(--size-code); }
+.md .codeblock { position: relative; margin: 0 0 var(--space-3); border-radius: var(--radius-md); background: var(--glass-run); box-shadow: 0 0 0 1px var(--border-subtle); }
+.md .codewrap { overflow-x: auto; overscroll-behavior-x: contain; border-radius: inherit; }
+.md .codeblock pre { width: max-content; min-width: 100%; margin: 0; padding: var(--space-3) 14px; font-size: var(--size-code); line-height: 1.42; }
+.md .codeblock code { padding: 0; background: none; color: var(--text-read); font-size: inherit; white-space: pre; }
+.md .codeblock .copy { position: absolute; top: 6px; right: 6px; height: 28px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: var(--bg-overlay); box-shadow: 0 0 0 1px var(--border-subtle); color: var(--text-secondary); font-size: var(--size-kicker); font-weight: var(--weight-label); opacity: 0; transition: opacity var(--dur-press) ease-out; }
+.md .codeblock:is(:hover, :focus-within) .copy { opacity: 1; }
+.md .copy:hover { color: var(--text-primary); }
+/* Hairlines only; a wide table moves inside itself, its first column stays. */
+.md .tablewrap { margin: var(--space-1) 0 var(--space-4); overflow-x: auto; overscroll-behavior-x: contain; }
+.md [data-wide] { -webkit-mask-image: linear-gradient(90deg, CanvasText calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, CanvasText calc(100% - 28px), transparent); }
+.md [data-wide]:is(:hover, :focus-visible) { -webkit-mask-image: none; mask-image: none; }
+.md-beside { display: block; min-height: 28px; margin: calc(-1 * var(--space-3)) 0 var(--space-3); padding: 0; border: 0; background: none; color: var(--text-secondary); font-size: var(--size-label); text-decoration: underline; text-decoration-color: var(--border-control); text-underline-offset: 3px; }
+.md .codeblock > .md-beside { margin: 0; padding: 0 14px 8px; }
+.md-beside:hover { color: var(--text-primary); }
+.md table { width: 100%; border-collapse: collapse; font-size: var(--size-label); line-height: 1.42; letter-spacing: 0; overflow-wrap: normal; }
+.md :is(th, td) { padding: 6px 0 6px var(--space-4); border: 0; border-top: 1px solid var(--border-subtle); background: none; text-align: left; vertical-align: baseline; }
+.md td { max-width: 260px; } .md :is(th, td)[align="right"], .md :is(th, td)[style*="right"] { text-align: right; white-space: nowrap; }
+.md td:is([align="right"], [style*="right"]) { color: var(--word-figure); font-variant-numeric: tabular-nums; }
+.md :is(th, td):first-child { padding-left: 0; }
+.md th { padding-block: 0 5px; border-top: 0; color: var(--text-muted); font-size: var(--size-kicker); font-weight: var(--weight-text); white-space: nowrap; }
+/* What is being written has the light at its end. The sign the components write there is drawn as the same bar. */
+.caret { display: inline-block; width: 2px; height: 14px; margin-left: 3px; overflow: hidden; vertical-align: -3px; background: var(--light); box-shadow: 0 0 10px 1px var(--light-ring); color: transparent; }
+.assistant.live .md > :last-child:not(.codeblock, .tablewrap, ul, ol)::after, .assistant.live .md > :is(ul, ol):last-child > li:last-child::after { content: ""; display: inline-block; width: 2px; height: 14px; margin-left: 3px; vertical-align: -2px; background: var(--light); box-shadow: 0 0 10px 1px var(--light-ring); }
+
+.answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-height: 24px; margin: var(--space-1) 0 0; }
+.answer-actions .ghost { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 7px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-secondary); font-size: var(--size-small); font-weight: var(--weight-label); opacity: 1; }
+.answer-actions .ghost:hover { background: var(--fill-hover); color: var(--text-primary); }
+.answer-actions.always .ghost { height: var(--control-h); padding: 0 var(--space-4); border-radius: var(--radius-button); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-primary); }
+.worked { margin-right: var(--space-2); color: var(--text-muted); font-size: var(--size-small); font-variant-numeric: tabular-nums; }
+.answer-footer { margin: var(--space-2) 0 0; color: var(--text-secondary); font-size: var(--size-label); line-height: 18px; }
+.sources { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 0; padding: 0; }
+.source { display: inline-flex; gap: 6px; max-width: 100%; color: var(--text-secondary); font-size: var(--size-label); line-height: 1.42; text-decoration: none; }
+.assistant > .sources-head { margin: var(--space-4) 0 0; color: var(--text-secondary); font-size: var(--size-label); font-weight: var(--weight-label); line-height: 1.42; }
+.assistant > .sources-head + .sources { margin-top: 2px; }
+.sources > li { max-width: 100%; }
+.source-site { min-width: 0; color: var(--text-muted); overflow-wrap: anywhere; } /* never cut: a long title gives way first */
+.sources-more { min-height: 30px; margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--text-secondary); font-size: var(--size-label); font-weight: var(--weight-label); text-decoration: underline; text-decoration-color: var(--border-control); text-underline-offset: 3px; cursor: pointer; }
+.sources-more:hover { color: var(--text-primary); }
+.source-n { color: var(--text-muted); font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--size-time); }
+.source-t { flex-shrink: 1000; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.source:hover .source-t { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Words without glass stand on a soft dark cloud of their own, so no line of the land runs through a letter. */
+.assistant, .note, .notice, .thinkblock, .livestatus, .rail :is(.helpers-strip, .plan-strip, .ext-status) { background: var(--shade); box-shadow: 0 0 22px 14px var(--shade); }
+
+/* ---- What was done: src/stepView.css. */
+.steptable { border-collapse: collapse; font-size: var(--size-label); line-height: 1.42; }
+.steptable th { padding: 2px var(--space-5) 2px 0; color: var(--text-muted); font-weight: var(--weight-text); text-align: left; }
+.steptable td { padding: 2px 0; text-align: right; }
+.stepimage-btn { max-width: 100%; padding: 0; border: 0; border-radius: var(--radius-md); background: none; overflow: hidden; }
+.stepimage { display: block; max-width: 100%; max-height: 260px; border-radius: var(--radius-md); }
+.stepvideo { display: block; width: 100%; border-radius: var(--radius-md); background: var(--bg-canvas); }
+.resultfile { width: 100%; }
+.resultfile-head { display: flex; align-items: center; gap: var(--space-2); min-height: 28px; font-size: var(--size-label); }
+.resultfile-head > .ellipsis { flex: 1; min-width: 0; }
+.filebtns { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.filebtns .link { height: var(--control-dense); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-secondary); font-size: var(--size-label); font-weight: var(--weight-label); opacity: 1; }
+.filebtns .link:hover { background: var(--fill-hover); color: var(--text-primary); text-decoration: none; }
+
+/* What it thought: open while it thinks, a line afterwards. */
+.thinkblock { min-width: 0; }
+.stephead { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 24px; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-secondary); font-size: var(--size-label); text-align: left; opacity: 1; }
+.stephead:hover:not(:disabled) { background: none; color: var(--text-primary); }
+.stephead .chev { margin: 0; color: var(--text-muted); transition: transform var(--dur-snappy) var(--spring-snappy); }
+.stephead .chev.open { transform: rotate(90deg); }
+.stepmark { display: none; }
+.stepmark.spin { display: block; flex: none; width: 7px; height: 7px; margin: 0 4px; border-radius: var(--radius-full); background: var(--light); box-shadow: 0 0 12px 2px var(--light-ring); }
+.thinkbody { margin: 0 0 var(--space-1) 7px; padding: 0 var(--space-2) 0 var(--space-3); border-left: 1px solid var(--border-strong); color: var(--text-secondary); font-size: var(--size-label); line-height: 1.42; }
+.thinkbody .md + .md { margin-top: var(--space-2); }
+.thinktime { flex: none; }
+/* Closed, a finished thought says its first line, on one line, and the time behind it. */
+.thinkfirst { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thinkfirst + .thinktime { color: var(--text-muted); }
+/* While it thinks the line beside its words has the light; new words come in its colour and turn to ink (src/scene/newWords.ts). */
+.thinkblock[data-state="live"] .thinkbody { border-left-color: var(--light); }
+.thinkbody .md :is(strong, h1, h2, h3, h4) { color: var(--text-primary); }
+
+/* What it does right now. */
+.livestatus { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; padding: var(--space-1) 0; color: var(--text-secondary); font-size: var(--size-label); line-height: 1.42; font-variant-numeric: tabular-nums; }
+.livestatus.first { color: var(--text-primary); font-size: var(--size-lead); line-height: 1.55; }
+.livetext { min-width: 0; overflow-wrap: anywhere; }
+.livedot { flex: none; width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--light); box-shadow: 0 0 12px 2px var(--light-ring); animation: talk-lives 1.6s ease-in-out infinite; }
+.livedot.still { animation: none; }
+@keyframes talk-lives { 50% { opacity: .35; } }
+
+/* ---- What is asked */
+.dialog { container-type: inline-size; padding: 12px 14px 14px; border: 0; border-radius: var(--radius-xl); background: var(--glass-ask); box-shadow: var(--glass-ask-glow), 0 0 0 1px var(--glass-ask-edge); }
+.dialog:has(> [data-lost]) { box-shadow: 0 0 0 1px var(--status-danger-fg); }
+/* In plain words, over the engine's own prompt. */
+.ask-plain { margin-bottom: 9px; }
+.ask-plain > * { margin: 0; }
+.ask-grave { display: flex; align-items: center; gap: 6px; color: var(--ask-fg); font-size: var(--size-label); line-height: 18px; font-weight: var(--weight-strong); }
+[data-lost] > .ask-grave { color: var(--status-danger-fg); }
+.ask-plain > h3 { margin-top: var(--space-1); font-size: clamp(var(--size-lead), 6.6cqi, var(--size-title)); line-height: 1.3; font-weight: var(--weight-label); text-wrap: balance; overflow-wrap: anywhere; }
+.ask-plain > h3 + p { margin-top: var(--space-2); color: var(--text-ask); font-size: var(--size-label); line-height: 1.42; overflow-wrap: anywhere; max-height: 40vh; overflow-y: auto; white-space: pre-wrap; }
+.dialog-title { margin: 0 0 var(--space-2); color: var(--text-primary); font-size: var(--size-body); line-height: 1.42; font-weight: var(--weight-label); overflow-wrap: anywhere; white-space: pre-wrap; }
+.ask-plain ~ .dialog-title { color: var(--text-ask); font-family: var(--font-mono); font-size: var(--size-label); line-height: 18px; font-weight: var(--weight-code); }
+.dialog > p { margin: 0 0 var(--space-2); font-size: var(--size-label); line-height: 1.42; }
+.dialog pre { max-height: 260px; margin: 0 0 var(--space-2); padding: 7px 10px; overflow: auto; overscroll-behavior: contain; border-radius: var(--radius-md); background: var(--bg-canvas); box-shadow: 0 0 0 1px var(--border-subtle); color: var(--text-primary); font-family: var(--font-mono); font-size: var(--size-code); line-height: 1.5; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog .prompt-label { color: var(--text-muted); }
+.dialog .fine { color: var(--text-ask); font-size: var(--size-label); line-height: 18px; }
+.dialog :is(input[type="text"], input[type="password"], textarea) { box-sizing: border-box; width: 100%; min-height: var(--control-h); padding: 4px 9px; border: 0; border-radius: var(--radius-sm); background: var(--bg-canvas); box-shadow: inset 0 0 0 1px var(--border-control); color: var(--text-primary); font: inherit; font-size: var(--size-body); line-height: 1.42; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-3); }
+.dialog-actions button { min-height: var(--control-big); padding: 5px 14px; border: 0; border-radius: var(--radius-button); background: var(--fill-hover); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-primary); font-size: var(--size-body); font-weight: var(--weight-label); line-height: 1.42; text-align: left; }
+.dialog-actions button:hover:not(:disabled) { background: var(--fill-press); }
+.dialog-actions button:active:not(:disabled) { transform: scale(.98); }
+.dialog-actions button:disabled { color: var(--text-disabled); }
+.dialog-actions .allow:not(:disabled), .dialog-actions .allow:hover:not(:disabled) { background: var(--light); box-shadow: none; color: var(--on-light); }
+[data-lost] ~ .dialog-actions .allow:not(:disabled), [data-lost] ~ .dialog-actions .allow:hover { background: none; box-shadow: inset 0 0 0 1px var(--status-danger-fg); color: var(--status-danger-fg); }
+.choices { display: grid; gap: 2px; margin: 0 -8px var(--space-2); }
+.choice { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 8px; width: 100%; padding: 5px 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font-size: var(--size-label); line-height: 1.42; text-align: left; }
+.choice:not([role]) { grid-template-columns: minmax(0, 1fr); }
+.choice.action { font-weight: var(--weight-label); }
+.choice:hover { background: var(--fill-hover); }
+.choice:active, .choice[aria-checked="true"] { background: var(--fill-chosen); }
+.choicetext { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.choicedetail { display: block; margin-top: 1px; }
+/* The components write the mark as a letter; it is drawn here. */
+.choicemark { position: relative; width: 14px; height: 14px; margin-top: 1px; overflow: hidden; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1.5px var(--border-control); color: transparent; font-size: var(--size-kicker); }
+.choice[role="checkbox"] .choicemark { border-radius: var(--radius-xs); }
+[aria-checked="true"] > .choicemark { background: var(--light); box-shadow: none; }
+[aria-checked="true"] > .choicemark::after { content: ""; position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--on-light); }
+.choice[role="checkbox"][aria-checked="true"] > .choicemark::after { left: 4px; top: 1px; width: 5px; height: 8px; border-radius: 0; border: solid var(--on-light); border-width: 0 2px 2px 0; background: none; transform: rotate(45deg); }
+.dialog.ask { max-height: min(74vh, 760px); overflow-y: auto; overscroll-behavior: contain; }
+.askq { min-width: 0; margin: 0 0 var(--space-5); padding: 0; border: 0; }
+.askq + .askq { padding-top: var(--space-4); border-top: 1px solid var(--border-subtle); }
+.askq legend { padding: 0; }
+.askq + .askq legend { float: left; width: 100%; } .askq + .askq legend + * { clear: both; }
+
+/* A question over the message box and one in the chat stand alike. */
+.rail .dialogs { border: 0; padding: 0 0 var(--space-3); }
+/* In a low window the question gives way, never the message box: what is to be allowed scrolls in its own place, its answers stand under it and cover nothing. */
+.rail .dock, .rail .dock > .col, .rail .dialogs, .rail .running { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+.rail .dock > .col > :not(.dialogs, .running), .rail .dialogs > .asked-by, .rail .dialogs > .hint-small, .rail .running > h3 { flex: none; }
+.rail .dialogs .dialog { display: flex; flex-direction: column; min-height: 96px; overflow: hidden auto; overscroll-behavior: contain; }
+.rail .dialogs .dialog > * { flex: none; }
+.rail .dialogs .dialog > :is(pre, .cut-words) { flex: 0 1 auto; min-height: 58px; }
+@media (max-height: 720px) {
+  .rail .dialogs .dialog { padding: var(--space-3) var(--space-4) var(--space-4); }
+  .rail .dialogs .cut-line { margin: 0 0 var(--space-1); }
+  .rail .dialogs .dialog > :is(pre, .cut-words) { min-height: 40px; }
+  .rail .dialogs .ask-plain { margin-bottom: 6px; }
+  .rail .dialogs .ask-plain > h3 { margin-top: 0; font-size: var(--size-lead); }
+  /* When even that is not enough (paused, with a command that still runs), the answers stay at the edge of the card and the rest scrolls under them: a No is never out of sight. */
+  .rail .dialogs .dialog-actions { position: sticky; bottom: calc(6px - var(--space-4)); margin: 2px 0 -8px; padding: 6px 0 8px; gap: 6px; background: var(--ask-ground); }
+  .rail .dialogs .dialog-actions button { min-height: 28px; padding: 3px 9px; font-size: var(--size-label); }
+}
+@media (max-height: 640px) {
+  .rail .dialogs .cut-line { height: 4px; margin: 0 0 2px; }
+  .rail .dialogs .dialog > .cut-sentence { margin-bottom: 2px; }
+  .rail .dock:has(.banner.paused):has(.running) .cut-steps { max-height: 62px; margin-bottom: 2px; } /* else the step keeps its 84 px to be read in */
+}
+
+/* Something new comes from below, once; it never holds anybody up. */
+@media (prefers-reduced-motion: no-preference) {
+  .col p.user { animation: talk-far var(--dur-rise) var(--ease-smooth-fallback); }
+  .steps > *, .livestatus { animation: talk-near var(--dur-rise) var(--ease-smooth-fallback); }
+  /* What was there long ago does not come: out of sight its way would never end, and be worked out again with every picture. */
+  .talk-part[data-old] > p.user, .talk-part[data-old] > .steps > * { animation: none; }
+  .card-in-flow, .rail .dialogs { animation: talk-asks var(--dur-rise) var(--ease-smooth-fallback); }
+}
+@keyframes talk-far { from { opacity: 0; transform: translateY(120px); } }
+@keyframes talk-near { from { opacity: 0; transform: translateY(22px); } }
+/* A question stands where it will stay from its first picture on; only its light comes. What moves can be pressed by mistake: Approve would pass under a press meant for Deny. */
+@keyframes talk-asks { from { opacity: 0; } }
+
+@media (forced-colors: active) {
+  .col p.user, .stepview, .dialog, .md .codeblock { border: 1px solid CanvasText; }
+  .caret, .assistant.live .md > :last-child::after { forced-color-adjust: none; background: Highlight; }
+  .choice[aria-checked="true"] { outline: 2px solid Highlight; }
+}
+
+/* A mark around a part, without a box of its own. */
+.as-is { display: contents; }

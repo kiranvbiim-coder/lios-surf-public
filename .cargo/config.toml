@@ -1,0 +1,7 @@
+# One pre-extracted copy of the engine's native module for every dev/test run (debug builds only honour it), so fresh test profiles never re-extract it and macOS never re-asks.
+[env]
+LIOS_NATIVES_DIR = { value = ".engine/natives", relative = true }
+# Real-engine tests start a real engine, its gateway and a Python server each. Run in parallel inside one test file they stall about one run in five
+# (measured 20 Dec: 3 of 15 binaries parallel, 16 of 16 passing with one thread; docs/design/known-flaky.txt). The cause is found and fixed
+# (22 Dec: the test model server dropped requests under load; 20 of 20 parallel rounds pass since). One thread stays until a whole run has passed with more.
+RUST_TEST_THREADS = "1"

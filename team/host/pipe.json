@@ -1,0 +1,50 @@
+{
+  "about": "Everything LiOS-Surf (host/src) and the team program (src/app/pipe.ts) may say to each other: one JSON object a line, `t` names the message. The one source for both sides: Rust and Bun read this file, src/app/pipe-lines.ts is made from it (bun tools/pipe-lines.ts). A field ending in ? may be missing. A line with an id gets an answer. Whoever changes a meaning raises the version.",
+  "version": 1,
+  "longest_line": 4194304,
+  "kinds": {
+    "text": "string",
+    "number": "number",
+    "bool": "boolean",
+    "list": "unknown[]",
+    "keys": "PackedKeys",
+    "keys of teams": "Record<string, PackedKeys>",
+    "any": "unknown"
+  },
+  "to_helper": {
+    "start": { "about": "The first line, once. find_address: the LiOS address server may be asked; left out: yes. machine: the hardware number of this computer, which tells a copied one from the first; never sent on, only a salted hash is kept. link_sum, worker_sum: the SHA-256 (hex) of lios-link and worker.js. Nothing else is ever started in their place (src/link/proven.ts); a LiOS-Surf that was packed always sends them, left out: development", "fields": { "id": "number", "version": "number", "folder": "text", "keys": "keys of teams", "find_address?": "bool", "machine?": "text", "link_sum?": "text", "worker_sum?": "text" } },
+    "settings": { "fields": { "id?": "number", "find_address": "bool" } },
+    "create": { "fields": { "id?": "number", "company": "text", "name": "text" } },
+    "rescue": { "about": "The owner's rescue key, while it waits in the Keychain beside the other keys: asked after create and at each start. Answered with { key }, null when nothing waits. Only for the page that shows it: never in a log", "fields": { "id": "number", "team": "text" } },
+    "rescueDone": { "about": "Its person has kept it elsewhere. Answered when the Keychain holds the keys without it; an error means that it still waits", "fields": { "id": "number", "team": "text" } },
+    "nextOwner": { "about": "This person is to become the owner. Answered with { text } for the present owner: no secret", "fields": { "id": "number", "team": "text" } },
+    "handOver": { "about": "The owner hands the team over: the text of the next owner, and the owner's rescue key. For no log", "fields": { "id": "number", "team": "text", "person": "text", "text": "text", "key": "text" } },
+    "newRescue": { "about": "The owner makes a new rescue key with the old one. Then `rescue` answers with the new one and again: true; nothing has changed until rescueDone. old empty: not after all. For no log", "fields": { "id": "number", "team": "text", "old": "text" } },
+    "join": { "fields": { "id?": "number", "invitation": "text", "name": "text" } },
+    "comeBack": { "about": "The owner on a new computer: a message of a colleague (way back or invitation) and the rescue key. The key is for no log. Then `start` shows the steps", "fields": { "id?": "number", "way": "text", "key": "text" } },
+    "backIn": { "about": "The people the owner knows, of those `start` asked about. The computers of the others are out", "fields": { "id?": "number", "people": "list" } },
+    "newAnswer": { "fields": { "id?": "number" } },
+    "stopJoin": { "fields": { "id?": "number" } },
+    "do": { "about": "One of `calls`. Answered when it is safe on this disk", "fields": { "id?": "number", "team": "text", "call": "text", "with": "list" } },
+    "look": { "about": "What is open in the window: only that room is sent in full. No room: none", "fields": { "id?": "number", "team": "text", "room?": "text" } },
+    "sleep": { "fields": { "id?": "number" } },
+    "wake": { "fields": { "id?": "number" } },
+    "online": { "fields": { "id?": "number", "yes": "bool" } },
+    "repair": { "about": "The answer to start said `damaged` for this team, and its person said yes: what can still be read begins a new database, the damaged files are kept, the rest comes from the team. Answered when the team is open", "fields": { "id?": "number", "team": "text" } },
+    "stop": { "about": "Everything is saved, then it ends", "fields": { "id?": "number" } },
+    "ai_answer": { "about": "What the AI said to ask_ai n; error: a sentence for the person", "fields": { "n": "number", "say?": "text", "edits?": "list", "error?": "text" } },
+    "keys_saved": { "about": "The Keychain has done n; error: it said no", "fields": { "team": "text", "n": "number", "error?": "text" } }
+  },
+  "to_pi": {
+    "answer": { "about": "error: a sentence for the person", "fields": { "id": "number", "result?": "any", "error?": "text" } },
+    "news": { "about": "One part of the screens (src/app/window.ts, partsOf), whole", "fields": { "team": "text", "part": "text", "value": "any" } },
+    "ask_ai": { "about": "A shared document asks the person's own AI, with no tools and nothing of theirs. what: AiAsk (src/app/doc-ai.ts) without stop", "fields": { "n": "number", "what": "any" } },
+    "ai_stop": { "about": "Stop: that answer is not wanted any more", "fields": { "n": "number" } },
+    "save_keys": { "about": "All keys of this team, old ones too, into the Keychain and never a file. Answered with keys_saved", "fields": { "team": "text", "n": "number", "keys": "keys" } },
+    "forget_keys": { "about": "Not found is fine. Answered with keys_saved", "fields": { "team": "text", "n": "number" } },
+    "trouble": { "about": "A sentence for the person", "fields": { "text": "text", "team?": "text" } }
+  },
+  "calls": ["send", "mend", "retry", "editMessage", "deleteMessage", "createRoom", "leaveRoom", "createTask", "changeTask", "deleteTask", "settleTask", "invite", "invitation", "cancelInvite", "wayBack", "look", "letIn", "refuse", "takeAnswer", "removePerson", "stopClaim", "backRead", "confirmComputer", "nameMain", "removeComputer", "setRole", "goOn", "moveIn", "leaveTeam", "stayInTeam", "deleteHere", "note", "read",
+    "createDocument", "renameDocument", "shareDocument", "takeOffDocument", "leaveDocument", "copyDocument", "askAi", "stopAi", "answerSuggestion", "docOpen", "docMore", "docWrite", "docRedone", "docDraft", "docHere", "docKeep", "docAside", "docClose",
+    "chooseFolder", "leaveFolder", "lookInFolder", "writeFolderAgain", "lostFile", "accessTaken"]
+}

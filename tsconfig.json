@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext",
+    "moduleResolution": "bundler", "jsx": "react-jsx", "strict": true, "noUnusedLocals": true,
+    "noUnusedParameters": true, "noEmit": true, "allowImportingTsExtensions": true, "skipLibCheck": true,
+    "paths": { "@oh-my-pi/pi-wire": ["./src/vendor/omp-tool-view/wire/src/index.ts"], "@oh-my-pi/pi-utils/*": ["./src/vendor/omp-tool-view/utils/src/*"], "@oh-my-pi/omp-stats/*": ["./src/vendor/omp-tool-view/stats/src/*"] },
+    "isolatedModules": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+}

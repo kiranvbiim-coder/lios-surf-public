@@ -1,0 +1,19 @@
+.practice-scene { position: fixed; inset: 0; overflow: hidden; background: var(--bg-canvas); --light: var(--accent-solid); }
+.practice-scene[data-state="ask"] { --light: var(--status-warning-fg); }
+.practice-scene nav { position: absolute; left: var(--space-4); bottom: var(--space-4); display: flex; flex-direction: column; align-items: stretch; gap: 2px; width: 200px; max-height: 94vh; overflow-y: auto; }
+.practice-scene output { color: var(--text-secondary); font-size: var(--size-small); min-height: 48px; }
+.practice-scene [aria-pressed="true"] { background: var(--fill-press); }
+.practice-frame { position: absolute; opacity: 0; transform: perspective(1500px) translate3d(0, 330px, -500px) rotateX(64deg); transform-origin: 50% 100%; transition: transform 1.2s cubic-bezier(.5, 0, .8, .4), opacity .5s ease; }
+.practice-frame.up { opacity: 1; transform: perspective(1500px); transition: transform 1.7s cubic-bezier(.16, 1, .3, 1) .7s, opacity .5s ease .7s; }
+.practice-frame > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.practice-frame .ground { fill: var(--bg-canvas); opacity: .93; }
+.practice-frame .edge { fill: none; stroke: var(--border-strong); }
+.practice-part { position: absolute; }
+.practice-help { position: absolute; inset: 120px 24px auto; }
+.practice-text { position: absolute; left: 96px; top: 104px; max-width: 640px; margin: 0; color: var(--text-primary); font-size: var(--size-title); line-height: 1.55; }
+.practice-parts { display: grid; gap: var(--space-8); height: 100vh; padding: var(--space-6) var(--space-12); overflow-y: auto; background: var(--bg-canvas); color: var(--text-primary); }
+.practice-parts nav { display: flex; align-items: center; gap: var(--space-2); }
+.practice-parts section { display: grid; gap: var(--space-4); max-width: 1180px; }
+.practice-parts h2 { margin: 0; color: var(--text-secondary); font-size: var(--size-label); font-weight: var(--weight-label); }
+.practice-rings { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.practice-line { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--size-body); }

@@ -1,0 +1,21 @@
+/* Under a run that is over: one quiet line, and what it opens (RunTimeline.tsx). */
+.run-timeline { margin: var(--space-1) 0 var(--space-2); }
+.run-timeline > .k-fold > .k-fold-head { width: auto; max-width: 100%; color: var(--text-secondary); font-size: var(--size-small); font-weight: var(--weight-text); }
+.run-timeline > .k-fold > .k-fold-head:hover { color: var(--text-primary); }
+.run-timeline > .k-fold > .k-fold-body { padding-left: var(--space-2); }
+.run-steps { display: grid; gap: var(--space-2); margin: 0; padding-left: 28px; color: var(--text-primary); font-size: var(--size-label); }
+.run-steps > li { min-width: 0; padding-left: var(--space-1); }
+.run-steps > li::marker { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.run-steps > li > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); margin: 0; }
+.run-steps > li > p > code { flex: 1 1 16ch; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); font-size: var(--size-small); }
+.run-steps .k-fold-head { font-weight: var(--weight-text); }
+.run-steps .k-fold-head > small { flex: none; font-variant-numeric: tabular-nums; }
+.run-steps .k-fold-body { padding-left: var(--space-5); }
+.run-steps .lines[data-big] { font-size: var(--size-label); line-height: 26px; }
+.run-also { display: grid; gap: var(--space-1); font-size: var(--size-label); color: var(--text-primary); }
+.run-also > p { margin: 0; color: var(--text-secondary); font-size: var(--size-small); }
+.run-also > ul { margin: 0; padding: 0; list-style: none; }
+.run-also li { display: flex; align-items: center; gap: var(--space-2); }
+.run-also li > :first-child { flex: 1; }
+.run-also small { color: var(--text-secondary); font-size: var(--size-small); }
+@media print { .run-timeline { display: none; } }

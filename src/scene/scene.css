@@ -1,0 +1,26 @@
+/* The scene lies behind everything and takes no presses. */
+.scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: strict; background: var(--bg-canvas); }
+/* "Calm" in Settings: the place at a third of its light. */
+:root[data-motion="calm"] .scene { opacity: .35; }
+.scene > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-still { object-fit: cover; }
+/* Without WebGL the place is a picture made in green: the light of the folder turns its colour. A question and a fault keep their own. */
+:root[data-light="violet"] .scene-still.lit { filter: hue-rotate(119deg); }
+:root[data-light="indigo"] .scene-still.lit { filter: hue-rotate(81deg); }
+:root[data-light="rose"] .scene-still.lit { filter: hue-rotate(194deg) saturate(.7); }
+:root[data-light="bone"] .scene-still.lit { filter: saturate(.12); }
+
+/* One light runs round the frame while the AI works: a cone that turns in a box cut to the line, and a glow at its tip (Beam.tsx). */
+.beam { opacity: 0; position: absolute; inset: 0; pointer-events: none; color: var(--light, var(--accent-solid)); }
+.beam > div { position: absolute; inset: -2px; overflow: hidden; }
+.beam > div > i { position: absolute; background: conic-gradient(from -34deg, transparent, currentColor 33deg, var(--text-primary) 34deg, transparent 34.2deg); }
+.beam > b { position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; background: radial-gradient(closest-side, currentColor, transparent); opacity: .3; }
+.beam > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.beam path { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .55; }
+.beam path.unseen { opacity: 0; }
+
+/* The newest words stand there at once, whole and readable, in the colour of the light, and turn to ink: a second drawing of the word lies over it and fades
+ * (Written.tsx, newWords.ts). Nothing waits for it. */
+.new-word, w-a, w-b, w-c, w-d { position: relative; display: inline-block; max-width: 100%; }
+.new-word::after, w-a::after, w-b::after, w-c::after, w-d::after { content: attr(data-word) / ""; position: absolute; left: 0; top: 0; color: var(--light, var(--accent-text)); opacity: 0; pointer-events: none; animation: new-word-light .9s ease-in both; }
+@keyframes new-word-light { from { opacity: 1; } to { opacity: 0; } }

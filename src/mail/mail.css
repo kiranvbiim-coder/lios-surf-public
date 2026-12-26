@@ -1,0 +1,2 @@
+/* Mail and calendar: only what the kit has no part for. */
+.mail-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-answer); font-size: var(--size-read); line-height: var(--line-body); color: var(--text-read); user-select: text; }

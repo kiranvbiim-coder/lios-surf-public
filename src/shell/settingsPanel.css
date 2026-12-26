@@ -1,0 +1,67 @@
+/* Settings, beside the chat (SettingsPanel.tsx). One column at every width, from 220: the list has the whole panel, then the page has it. */
+.sp { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; container: stage / inline-size; --tone: var(--word-title); --size-hero: 36px; }
+.stage-body:has(> .sp) { display: flex; padding: 0; overflow: hidden; }
+.sp [data-tone], .sp[data-tone] { --tone: var(--word-title); }
+.sp [data-tone="strong"], .sp[data-tone="strong"] { --tone: var(--word-strong); }
+.sp [data-tone="stress"], .sp[data-tone="stress"] { --tone: var(--word-stress); }
+.sp [data-tone="link"], .sp[data-tone="link"] { --tone: var(--word-link); }
+.sp [data-tone="code"], .sp[data-tone="code"] { --tone: var(--word-code); }
+.sp [data-tone="figure"], .sp[data-tone="figure"] { --tone: var(--word-figure); }
+
+.sp > header { flex: none; display: flex; align-items: center; gap: var(--space-1); padding: var(--space-3) var(--space-3) var(--space-2) var(--space-5); }
+.sp > header > h2 { flex: 1; min-width: 0; margin: 0; color: var(--tone); font-size: var(--size-head); font-weight: var(--weight-head); line-height: 26px; transform-origin: 0 0; }
+.sp > header > h2 > small { display: block; color: var(--text-secondary); font-size: var(--size-small); font-weight: var(--weight-text); line-height: 16px; }
+.sp > header > .profile-sign { width: 32px; height: 32px; margin-right: var(--space-2); font-size: var(--size-title); }
+.sp > header > .k-icon:first-child { margin-left: -8px; }
+.sp-body { flex: 1; display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; padding: var(--space-1) var(--space-5) var(--space-6); overflow: hidden auto; overscroll-behavior: contain; animation: stage-in 200ms ease-out; }
+.sp-body > * { flex: none; width: 100%; min-width: 0; max-width: 620px; }
+
+/* The list of words. */
+.sp-words { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
+.sp-word { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); width: 100%; height: 38px; padding: 0; border: 0; background: none; color: var(--tone); text-align: left; transition: opacity var(--dur-press) linear; }
+.sp-word > b { flex: none; font-size: var(--size-head); font-weight: var(--weight-text); line-height: 38px; transition: translate var(--dur-snappy) var(--spring-snappy); }
+.sp-word > span { min-width: 0; overflow: hidden; color: var(--text-secondary); font-size: var(--size-small); text-overflow: ellipsis; white-space: nowrap; }
+.sp-words[data-at] .sp-word:not([data-on]) { opacity: .62; }
+.sp-word[data-on] > b { translate: 24px 0; }
+.sp-word[data-on] > span { color: var(--text-primary); }
+.sp-word:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; border-radius: var(--radius-xs); }
+.sp-arrow { position: absolute; top: 11px; left: 0; height: 16px; color: var(--text-primary); opacity: 0; translate: 0 calc(var(--row, 0) * 38px); transition: translate var(--dur-snappy) var(--spring-snappy), opacity var(--dur-press) linear; pointer-events: none; }
+.sp-words[data-at] > .sp-arrow { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .sp-word > b, .sp-arrow { transition: none; } .sp-body { animation: none; } }
+@media (prefers-contrast: more) { .sp-words[data-at] .sp-word:not([data-on]) { opacity: 1; } }
+@media (forced-colors: active) { .sp-words[data-at] .sp-word:not([data-on]) { opacity: 1; } }
+
+/* A page: its headings larger and in its colour, its lines small. What only explains stands behind the "i" of the page. */
+.sp-body :is(h3, h4, .k-card > h3) { margin: 0; color: var(--tone); font-size: var(--size-title); font-weight: var(--weight-label); line-height: 1.4; }
+.sp-body h4 { font-size: var(--size-heading); }
+.sp-body section:not(.k-card) { gap: var(--space-2); }
+.sp-body:not([data-told]) :is(.k-lead, .sp-more, .k-row > div > .k-says) { display: none; }
+.sp:not(:has(.sp-body :is(.k-lead, .sp-more, .k-row > div > .k-says))) [data-testid="explain"] { visibility: hidden; }
+.sp-body[data-part="all"] .k-row > div > .k-says { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.sp-body .k-card { padding: 0; background: none; box-shadow: none; }
+.sp-body .k-data-row { padding-inline: 0; }
+.stage .sp-body .k-tabs { flex-wrap: wrap; overflow: visible; margin-bottom: -4px; }
+.sp-body .k-tab { padding-inline: 9px; }
+.sp-body .k-tab[aria-selected="true"] { color: var(--tone); }
+.sp-body .k-control > .k-select { color: var(--tone); }
+.sp-body .k-switch[aria-checked="true"]::before { background: var(--tone); }
+/* A name at the left, its control at the right, on one line as long as both have room. */
+.sp-body .k-row > div { flex: 1 1 0; }
+.sp-body .k-row:has(> .k-control > :is(.k-select, .k-button)) > div { flex: 1 1 auto; max-width: 100%; }
+/* A name has 110 px or more and never stands letter under letter: what does not fit beside it goes under it. A box to write in always does. */
+.sp-body .k-row > div:first-child { flex: 1 1 110px; min-width: min(110px, 100%); }
+.sp-body .k-row > .k-control { flex: 0 1 auto; min-width: 0; }
+.sp-body .k-row:has(> .k-control .k-field) > .k-control { flex: 1 1 200px; } .sp-body .k-row > .k-control > .k-field { flex: 1; width: auto; min-width: 0; }
+.sp-body .k-row > .k-control > .k-select { min-width: 0; }
+.sp-body p { font-size: var(--size-label); line-height: 1.5; }
+/* Where the panel is wide what is set stands behind its word, not at the other edge. */
+@container stage (min-width: 500px) { .sp-word { justify-content: flex-start; } .sp-word > b { width: 236px; } }
+@container stage (max-width: 380px) { .sp-body .k-data { display: block; } .sp-body .k-data-row { display: flex; flex-wrap: wrap; } .sp-body .k-data-row > dt { flex: 1 1 auto; max-width: 100%; } .sp-body .k-data-row > dd { flex: 0 1 auto; max-width: 100%; } .sp > header > h2, .sp-word > b { font-size: var(--size-title); } .sp-body .k-row:has(> .k-control > :is(.k-select, .k-button)) { flex-wrap: wrap; } }
+.sp-body :is(section, .k-stack, .stats, .info, .settings-list) { min-width: 0; }
+.sp-body .settings-list > section { grid-template-columns: minmax(0, 1fr); }
+.sp-body .k-actions { flex-wrap: wrap; }
+.sp-body .k-button { max-width: 100%; }
+.sp-body .k-badge { max-width: 100%; height: auto; min-height: 17px; white-space: normal; }
+.sp-body .p-big { margin-top: var(--space-2); }
+/* The title of the page says it already. */
+.sp-body:is([data-part="look"], [data-part="folder"]) > :is(section, .k-card) > h3:first-child, .sp-body[data-part="help"] > :first-child > h3, .sp-body[data-part="safety"] > [data-testid="safety"] > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

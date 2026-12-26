@@ -1,0 +1,966 @@
+{
+  "format": 1,
+  "about": "One entry per recorded log in this folder. `rows` are the first cells of docs/design/PARITY-TABLE.md rows whose engine frame is in the log (the replay shows what the window makes of it, including nothing when the frame is dropped). `expects` are window event kinds the replay must contain. `prompts` are what the window types, one per turn, when scripts/window/replay.mjs plays the log. Golden window events: <id>.ui.jsonl (bless with LIOS_BLESS=1).",
+  "logs": [
+    {
+      "id": "streaming-reasoning",
+      "group": "1-lifecycle",
+      "prompts": [
+        "THINK about what a bond is, then answer in one sentence"
+      ],
+      "expects": [
+        "agentStart",
+        "thinkingDelta",
+        "assistantDelta",
+        "usage",
+        "agentEnd",
+        "promptResult",
+        "sessionSettled"
+      ],
+      "rows": [
+        "agent_start",
+        "agent_end",
+        "turn_start",
+        "turn_end",
+        "message_start",
+        "message_end",
+        "message_update: text_start / text_end",
+        "message_update: text_delta",
+        "message_update: thinking_start / thinking_end",
+        "message_update: thinking_delta",
+        "prompt_result (completed)",
+        "session_settled",
+        "turn_end usage",
+        "set_widget",
+        "available_commands_update"
+      ]
+    },
+    {
+      "id": "big-reply",
+      "group": "1-lifecycle",
+      "prompts": [
+        "Please BIGREPLY:12000"
+      ],
+      "expects": [
+        "agentStart",
+        "assistantDelta",
+        "agentEnd",
+        "promptResult"
+      ],
+      "rows": [
+        "message_update: text_delta"
+      ]
+    },
+    {
+      "id": "bash-step",
+      "group": "2-tools",
+      "prompts": [
+        "Please TOOLCALL:bash:echo hello from the step && printf 'one\\ntwo\\n' && ls",
+        "Please TOOLCALL:bash:ls /no/such/folder-here"
+      ],
+      "expects": [
+        "toolStart",
+        "toolUpdate",
+        "toolEnd",
+        "dialog",
+        "promptResult"
+      ],
+      "rows": [
+        "tool_execution_start",
+        "tool_execution_update",
+        "tool_execution_end (ok)",
+        "tool_execution_end (error)",
+        "bash",
+        "select (approval=true)",
+        "message_update: toolcall_start / toolcall_delta / toolcall_end"
+      ]
+    },
+    {
+      "id": "edit-with-diff",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "Please TOOLCALL:write:draft.txt",
+        "Please TOOLCALL:edit:draft.txt"
+      ],
+      "expects": [
+        "toolStart",
+        "toolEnd",
+        "dialog",
+        "promptResult"
+      ],
+      "rows": [
+        "edit / ast_edit",
+        "write",
+        "select (approval=true)",
+        "tool_stream_update",
+        "message_update: toolcall_start / toolcall_delta / toolcall_end"
+      ]
+    },
+    {
+      "id": "write-long",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "Please TOOLCALL:writelong:reports/figures.txt",
+        "Please TOOLCALL:call:read {\"path\":\"reports/figures.txt\"}"
+      ],
+      "expects": [
+        "toolStart",
+        "toolEnd",
+        "dialog",
+        "promptResult"
+      ],
+      "rows": [
+        "write"
+      ]
+    },
+    {
+      "id": "block-order",
+      "group": "1-lifecycle",
+      "prompts": [
+        "BLOCKORDER please"
+      ],
+      "expects": [
+        "assistantDelta",
+        "toolStart",
+        "toolEnd",
+        "thinkingDelta",
+        "promptResult"
+      ],
+      "rows": [
+        "message_start",
+        "message_update: text_start / text_end",
+        "message_update: thinking_start / thinking_end"
+      ]
+    },
+    {
+      "id": "read-tools",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "Please TOOLCALL:call:read {\"path\":\"notes.txt\"}",
+        "Please TOOLCALL:call:grep {\"pattern\":\"beta\",\"path\":\".\"}",
+        "Please TOOLCALL:call:glob {\"pattern\":\"*.txt\"}",
+        "Please TOOLCALL:call:read {\"path\":\"/etc/hosts\"}"
+      ],
+      "expects": [
+        "toolStart",
+        "toolEnd",
+        "promptResult"
+      ],
+      "rows": [
+        "read",
+        "grep / ast_grep / search",
+        "glob / find",
+        "tool_execution_end (ok)"
+      ]
+    },
+    {
+      "id": "ask-form",
+      "group": "4-dialogs",
+      "prompts": [
+        "Please TOOLCALL:call:ask {\"html\":\"<form><fieldset><legend>Which size?</legend><label><input type=\\\"radio\\\" name=\\\"size\\\" value=\\\"small\\\"> Small</label><label><input type=\\\"radio\\\" name=\\\"size\\\" value=\\\"large\\\"> Large</label></fieldset></form>\"}"
+      ],
+      "expects": [
+        "dialog",
+        "toolStart",
+        "toolEnd",
+        "promptResult"
+      ],
+      "rows": [
+        "3:ask",
+        "form",
+        "ask tool via form (html)"
+      ]
+    },
+    {
+      "id": "todo",
+      "group": "8-todo",
+      "prompts": [
+        "Please TOOLCALL:call:todo {\"op\":\"init\",\"list\":[{\"phase\":\"Rename\",\"items\":[\"write the new file\",\"delete the old one\"]}]}",
+        "Please TOOLCALL:call:todo {\"op\":\"done\",\"task\":\"write the new file\"}",
+        "Please TOOLCALL:call:todo {\"op\":\"done\",\"task\":\"delete the old one\"}"
+      ],
+      "expects": [
+        "plan",
+        "toolStart",
+        "toolEnd",
+        "promptResult"
+      ],
+      "rows": [
+        "todo",
+        "todo tool result (phases)",
+        "todo_reminder"
+      ]
+    },
+    {
+      "id": "helper-run",
+      "group": "7-helpers",
+      "prompts": [
+        "Please STARTHELPER:-|counter|do the work"
+      ],
+      "expects": [
+        "helpers",
+        "subagent",
+        "dialog",
+        "toolStart",
+        "toolEnd"
+      ],
+      "rows": [
+        "task",
+        "subagent_lifecycle (started/running/pending/completed/failed/aborted)",
+        "subagent_progress",
+        "Approval for task (helpers)",
+        "task tool block in chat"
+      ]
+    },
+    {
+      "id": "retry",
+      "group": "3-notes",
+      "prompts": [
+        "FLAKY:4 please say hello"
+      ],
+      "expects": [
+        "agentStart",
+        "working",
+        "assistantDelta",
+        "agentEnd",
+        "promptResult"
+      ],
+      "rows": [
+        "auto_retry_start",
+        "auto_retry_end"
+      ]
+    },
+    {
+      "id": "retry-failed",
+      "group": "3-notes",
+      "prompts": [
+        "FLAKY:99 please say hello"
+      ],
+      "expects": [
+        "working",
+        "promptResult"
+      ],
+      "rows": [
+        "auto_retry_start",
+        "auto_retry_end"
+      ]
+    },
+    {
+      "id": "retry-fallback",
+      "group": "3-notes",
+      "prompts": [
+        "FAILMODEL:lios-fixture please say hello"
+      ],
+      "expects": [
+        "working",
+        "note",
+        "assistantDelta",
+        "promptResult"
+      ],
+      "rows": [
+        "retry_fallback_applied / succeeded",
+        "auto_retry_start",
+        "auto_retry_end"
+      ]
+    },
+    {
+      "id": "compaction-manual",
+      "group": "3-notes",
+      "prompts": [
+        "turn 0: tell me about bonds and stocks",
+        "turn 1: tell me about bonds and stocks",
+        "turn 2: tell me about bonds and stocks"
+      ],
+      "expects": [
+        "working",
+        "note",
+        "promptResult"
+      ],
+      "rows": [
+        "auto_compaction_start / manual_compaction_start",
+        "auto_compaction_end / manual_compaction_end"
+      ]
+    },
+    {
+      "id": "extension-ui",
+      "group": "3-notes",
+      "prompts": [
+        "/uidemo",
+        "/uiclear"
+      ],
+      "expects": [
+        "progress",
+        "status",
+        "widget",
+        "editorText",
+        "promptResult"
+      ],
+      "rows": [
+        "notify",
+        "set_status",
+        "set_widget",
+        "set_editor_text"
+      ]
+    },
+    {
+      "id": "btw",
+      "group": "3-notes",
+      "prompts": [],
+      "expects": [
+        "btw",
+        "btwDelta"
+      ],
+      "rows": [
+        "btw_delta / btw_record"
+      ]
+    },
+    {
+      "id": "context-report",
+      "group": "3-notes",
+      "prompts": [
+        "Tell me about bonds",
+        "/context"
+      ],
+      "expects": [
+        "commandOutput",
+        "promptResult"
+      ],
+      "rows": [
+        "session stats"
+      ]
+    },
+    {
+      "id": "user-mcp-tool",
+      "group": "3-notes",
+      "prompts": [
+        "TOOLCALL:call:mcp__mine_tool_0 {}"
+      ],
+      "expects": [
+        "toolStart",
+        "toolEnd",
+        "promptResult"
+      ],
+      "rows": [
+        "G27 Add/remove MCP servers (user) and skills from a screen"
+      ]
+    },
+    {
+      "id": "skill-use",
+      "group": "3-notes",
+      "prompts": [
+        "/skill:lios-demo please do the thing"
+      ],
+      "expects": [
+        "agentStart",
+        "promptResult"
+      ],
+      "rows": [
+        "G27 Add/remove MCP servers (user) and skills from a screen"
+      ]
+    },
+    {
+      "id": "ttsr-rule",
+      "group": "9-notes-g4",
+      "prompts": [
+        "Please say hello"
+      ],
+      "expects": [
+        "note",
+        "promptResult"
+      ],
+      "rows": [
+        "ttsr_triggered"
+      ]
+    },
+    {
+      "id": "irc-from-helper",
+      "group": "9-notes-g4",
+      "prompts": [
+        "Please STARTHELPER:-|pinger|TOOLCALL:call:write {\"path\":\"agent://Main\",\"content\":\"found the file: notes.txt has three lines\"}"
+      ],
+      "expects": [
+        "note",
+        "promptResult"
+      ],
+      "rows": [
+        "irc_message"
+      ]
+    },
+    {
+      "id": "advisor-catchup",
+      "group": "9-notes-g4",
+      "prompts": [
+        "Please say hello"
+      ],
+      "expects": [
+        "working",
+        "sessionChanged",
+        "usage",
+        "promptResult"
+      ],
+      "rows": [
+        "advisor_cost_changed / advisor_yielded / advisor_catchup_start/end"
+      ]
+    },
+    {
+      "id": "queue-update",
+      "group": "9-notes-g4",
+      "prompts": [
+        "SLOWREPLY please write a long answer"
+      ],
+      "expects": [
+        "queue",
+        "promptResult"
+      ],
+      "rows": [
+        "queue_update"
+      ]
+    },
+    {
+      "id": "goal-set",
+      "group": "9-notes-g4",
+      "prompts": [],
+      "expects": [
+        "plan"
+      ],
+      "rows": [
+        "goal_updated"
+      ]
+    },
+    {
+      "id": "synth-group4",
+      "group": "9-notes-g4",
+      "prompts": [],
+      "expects": [
+        "working",
+        "note",
+        "usage",
+        "sessionChanged",
+        "plan"
+      ],
+      "rows": [
+        "advisor_cost_changed / advisor_yielded / advisor_catchup_start/end",
+        "cache_warming_start / end",
+        "todo_auto_clear"
+      ]
+    },
+    {
+      "id": "provider-hangs-up",
+      "group": "1-lifecycle",
+      "prompts": [
+        "What is a bond?"
+      ],
+      "expects": [
+        "assistantDelta",
+        "promptResult"
+      ],
+      "rows": [
+        "Provider/model error in turn"
+      ]
+    },
+    {
+      "id": "provider-errors",
+      "group": "1-lifecycle",
+      "prompts": [
+        "What is a bond? (the key is wrong)",
+        "What is a bond? (the limit is used up)",
+        "What is a bond? (the request is refused)",
+        "Thank you, and now?"
+      ],
+      "expects": [
+        "promptResult"
+      ],
+      "rows": [
+        "prompt_result (aborted/error/other)",
+        "Provider/model error in turn"
+      ]
+    },
+    {
+      "id": "compaction-auto",
+      "group": "9-notes",
+      "prompts": [
+        "Tell me about bonds and stocks",
+        "And about shares",
+        "And what about rates?",
+        "Thank you."
+      ],
+      "expects": [
+        "working",
+        "note"
+      ],
+      "rows": [
+        "auto_compaction_start / manual_compaction_start",
+        "auto_compaction_end / manual_compaction_end"
+      ]
+    },
+    {
+      "id": "compaction-auto-failed",
+      "group": "9-notes",
+      "prompts": [
+        "Tell me about bonds",
+        "And about stocks",
+        "And what about rates?"
+      ],
+      "expects": [
+        "working",
+        "note"
+      ],
+      "rows": [
+        "auto_compaction_end / manual_compaction_end"
+      ]
+    },
+    {
+      "id": "helper-tools",
+      "group": "7-helpers",
+      "prompts": [
+        "Please have a helper count the lines"
+      ],
+      "expects": [
+        "helpers",
+        "toolEnd"
+      ],
+      "rows": [
+        "subagent_progress",
+        "helpers cost/requests"
+      ]
+    },
+    {
+      "id": "helper-failed",
+      "group": "7-helpers",
+      "prompts": [
+        "Please have a helper count the lines"
+      ],
+      "expects": [
+        "helpers"
+      ],
+      "rows": [
+        "subagent_lifecycle (started/running/pending/completed/failed/aborted)"
+      ]
+    },
+    {
+      "id": "helper-stopped",
+      "group": "7-helpers",
+      "prompts": [
+        "Please have a helper write a long report"
+      ],
+      "expects": [
+        "helpers"
+      ],
+      "rows": [
+        "subagent_lifecycle (started/running/pending/completed/failed/aborted)",
+        "get_subagents / cancel_subagent / steer_subagent"
+      ]
+    },
+    {
+      "id": "tool-eval",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "What is the average price?",
+        "Which is the highest?",
+        "And one that cannot work"
+      ],
+      "expects": [
+        "toolStart",
+        "toolEnd"
+      ],
+      "rows": [
+        "eval (python/js)"
+      ]
+    },
+    {
+      "id": "tool-web-parallel",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "What do these eight say?"
+      ],
+      "expects": [
+        "toolStart",
+        "toolEnd"
+      ],
+      "rows": []
+    },
+    {
+      "id": "tool-web-search",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "What does copper cost today?"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "web_search"
+      ]
+    },
+    {
+      "id": "tool-ast",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "Where is the console used?",
+        "Use the logger instead",
+        "And a shorter name"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "grep / ast_grep / search",
+        "edit / ast_edit",
+        "reject / resolve",
+        "PM4 `resolve` / `reject`"
+      ]
+    },
+    {
+      "id": "tool-wait",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "Start the long job",
+        "Wait for it"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "wait"
+      ]
+    },
+    {
+      "id": "tool-memory",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "The office in Pune closes at 18:00 on Fridays",
+        "When does it close?",
+        "What do you know about it?",
+        "Quote prices per tonne from now on"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "retain / recall / reflect / memory_edit / learn"
+      ]
+    },
+    {
+      "id": "tool-browser",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "What does the price page say?"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "browser"
+      ]
+    },
+    {
+      "id": "tool-lsp",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "Is anything wrong in prices.notes?",
+        "What is price?",
+        "Where does it come from?"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "lsp / debug"
+      ]
+    },
+    {
+      "id": "tool-checkpoint",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "Find the second letter, then come back"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "checkpoint / rewind / context_notes / new_context"
+      ]
+    },
+    {
+      "id": "tool-skill",
+      "group": "3-tools-by-group",
+      "prompts": [
+        "Remember how we write prices as a skill"
+      ],
+      "expects": [
+        "toolEnd",
+        "commandsChanged"
+      ],
+      "rows": [
+        "manage_skill",
+        "available_commands_update"
+      ]
+    },
+    {
+      "id": "commands",
+      "group": "9-notes",
+      "prompts": [
+        "/jobs",
+        "/tools",
+        "/shake",
+        "/perf",
+        "/prewalk",
+        "/no-such-command",
+        "/add-dir /no/such/folder"
+      ],
+      "expects": [
+        "commandOutput"
+      ],
+      "rows": [
+        "command_output",
+        "notice (other source/level)",
+        "G5 /prewalk",
+        "G12 /perf",
+        "G16 /shake"
+      ]
+    },
+    {
+      "id": "spend",
+      "group": "9-notes",
+      "prompts": [
+        "What is a bond?",
+        "And a stock?",
+        "And a share?"
+      ],
+      "expects": [
+        "usageWarning",
+        "promptResult"
+      ],
+      "rows": [
+        "notice (cost-gate warning)",
+        "prompt_result (cost refusal)"
+      ]
+    },
+    {
+      "id": "intent-and-stop",
+      "group": "2-tools",
+      "prompts": [
+        "What does the second line say?",
+        "Write the price list"
+      ],
+      "expects": [
+        "toolDraft",
+        "promptResult"
+      ],
+      "rows": [
+        "intent field on start",
+        "message_update: toolcall_start / toolcall_delta / toolcall_end",
+        "prompt_result (aborted/error/other)"
+      ]
+    },
+    {
+      "id": "extension-error",
+      "group": "9-notes",
+      "prompts": [
+        "What is a bond?"
+      ],
+      "expects": [
+        "note"
+      ],
+      "rows": [
+        "extension_error"
+      ]
+    },
+    {
+      "id": "picture-by-the-model",
+      "group": "1-lifecycle",
+      "prompts": [
+        "Draw the four prices as bars"
+      ],
+      "expects": [
+        "picture"
+      ],
+      "rows": [
+        "message_update: image_end"
+      ]
+    },
+    {
+      "id": "settings-warning",
+      "group": "9-notes",
+      "prompts": [
+        "What is a bond?"
+      ],
+      "expects": [
+        "note"
+      ],
+      "rows": [
+        "config_warnings_changed"
+      ]
+    },
+    {
+      "id": "tool-debug",
+      "group": "3-tools",
+      "prompts": [
+        "Please TOOLCALL:call:debug {\"action\":\"launch\",\"adapter\":\"gdb\",\"program\":\"prices\"}",
+        "Please TOOLCALL:call:debug {\"action\":\"set_breakpoint\",\"file\":\"prices.c\",\"line\":3}",
+        "Please TOOLCALL:call:debug {\"action\":\"continue\"}",
+        "Please TOOLCALL:call:debug {\"action\":\"stack_trace\"}",
+        "Please TOOLCALL:call:debug {\"action\":\"variables\",\"variable_ref\":7}",
+        "Please TOOLCALL:call:debug {\"action\":\"terminate\"}"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "lsp / debug"
+      ]
+    },
+    {
+      "id": "tool-forges",
+      "group": "3-tools",
+      "prompts": [
+        "Please TOOLCALL:call:github {\"op\":\"repo_view\",\"repo\":\"example/prices\"}",
+        "Please TOOLCALL:call:github {\"op\":\"search_issues\",\"query\":\"zinc\",\"repo\":\"example/prices\"}",
+        "Please TOOLCALL:call:github {\"op\":\"file_read\",\"repo\":\"example/prices\",\"path\":\"no-such-file.md\"}",
+        "Please TOOLCALL:call:gitlab {\"op\":\"repo_view\",\"repo\":\"example/prices\"}"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "github / gitlab"
+      ]
+    },
+    {
+      "id": "tool-memory-edit",
+      "group": "3-tools",
+      "prompts": [
+        "Keep that the office in Pune closes at 18:00 on Fridays",
+        "When does the Pune office close?",
+        "It is 17:00 now",
+        "Forget it",
+        "And forget the other one"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "retain / recall / reflect / memory_edit / learn"
+      ]
+    },
+    {
+      "id": "tool-context-notes",
+      "group": "3-tools",
+      "prompts": [
+        "Note that zinc is still missing",
+        "What did you note?",
+        "Start with a fresh memory"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "checkpoint / rewind / context_notes / new_context"
+      ]
+    },
+    {
+      "id": "tool-security-scan",
+      "group": "3-tools",
+      "prompts": [
+        "Plan a security scan of this folder",
+        "How is the scan going?"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "security_scan"
+      ]
+    },
+    {
+      "id": "tool-web-page",
+      "group": "3-tools",
+      "prompts": [
+        "Open the price page"
+      ],
+      "expects": [
+        "toolEnd"
+      ],
+      "rows": [
+        "fetch / web_fetch"
+      ]
+    },
+    {
+      "id": "questions",
+      "group": "4-dialogs",
+      "prompts": [
+        "/questions"
+      ],
+      "expects": [
+        "dialog",
+        "dialogClosed",
+        "progress"
+      ],
+      "rows": [
+        "select (plain)",
+        "confirm",
+        "input",
+        "editor",
+        "4:ask",
+        "4:cancel",
+        "(dialog timeout)",
+        "ask via `ask` request (extensions, /ratchet)",
+        "ask answered / cancelled",
+        "ask timeout"
+      ]
+    },
+    {
+      "id": "chat-facts",
+      "group": "10-session",
+      "prompts": [
+        "What is a bond?",
+        "/rename Prices of copper",
+        "/effort low",
+        "/model fixture/lios-fixture",
+        "/fast on",
+        "/slow on",
+        "And what is a share?"
+      ],
+      "expects": [
+        "sessionChanged",
+        "commandOutput"
+      ],
+      "rows": [
+        "session_info_update (title, model, thinking)",
+        "config_update (model, thinking_level)",
+        "model_changed",
+        "thinking_level_changed",
+        "new / clear context",
+        "set_thinking_level / cycle",
+        "fast / slow mode"
+      ]
+    },
+    {
+      "id": "sent-instead",
+      "group": "10-session",
+      "prompts": [
+        "SLOWREPLY please write a long answer"
+      ],
+      "expects": [
+        "promptResult",
+        "assistantDelta"
+      ],
+      "rows": [
+        "abort / abort_and_prompt"
+      ]
+    },
+    {
+      "id": "helper-told",
+      "group": "7-helpers",
+      "prompts": [
+        "Please STARTHELPER:-|slow|SLOWREPLY write a long report"
+      ],
+      "expects": [
+        "helpers"
+      ],
+      "rows": [
+        "get_subagents / cancel_subagent / steer_subagent"
+      ]
+    }
+  ]
+}

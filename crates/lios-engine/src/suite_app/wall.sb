@@ -1,0 +1,16 @@
+; macOS wall around a Suite that is an app of its own (suite_app.rs), beside the preload guard: whatever the app's code calls, the system
+; refuses it. It may listen on this computer and answer; it may call nothing, start no program but the runtime, write only in its data folder,
+; and read nothing of the person's own files. Parameters: ENGINE, APP, DATA, LAYER, HOME (all real paths).
+(version 1)
+(allow default)
+(deny network-outbound)
+(deny network-bind)
+(deny network-inbound)
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(deny process-exec*)
+(allow process-exec* (literal (param "ENGINE")))
+(deny file-write*)
+(allow file-write* (subpath (param "DATA")) (subpath (param "LAYER")) (literal "/dev/null"))
+(deny file-read-data (subpath (param "HOME")) (subpath "/Users") (subpath "/Volumes"))
+(allow file-read-data (subpath (param "APP")) (subpath (param "DATA")) (subpath (param "LAYER")) (literal (param "ENGINE")))

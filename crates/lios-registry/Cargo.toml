@@ -1,0 +1,27 @@
+[package]
+name = "lios-registry"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "The Suite directory client: fetches and verifies the signed index, downloads a Suite package with resume, cancel and a disk check, and hands the verified zip on. Nothing here runs a downloaded program."
+
+[dependencies]
+lios-engine = { path = "../lios-engine" }
+ed25519-dalek.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+libc.workspace = true
+# HTTPS: ureq 3 + rustls with the `ring` provider (the same stack lios-company uses; the default aws-lc needs cmake).
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+zip = { workspace = true, optional = true }
+
+[features]
+# Making and signing an index (the publisher's tool, `lios-sign`). The app does not need it.
+publish = ["dep:zip"]
+
+[dev-dependencies]
+lios-registry = { path = ".", features = ["publish"] }
+serde_json.workspace = true

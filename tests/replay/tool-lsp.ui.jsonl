@@ -1,0 +1,61 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":19}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":205}
+{"event":{"kind":"commandsChanged"},"t":206}
+{"event":{"kind":"agentStart"},"t":1853}
+{"event":{"args":"action:","done":false,"id":"id4","kind":"toolDraft","name":"lsp"},"t":1911}
+{"event":{"args":"action: diagnostics\nfile: prices.notes","done":true,"id":"id4","kind":"toolDraft","name":"lsp"},"t":2048}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"lsp","view":{"args":{"action":"diagnostics","file":"prices.notes"}}},"t":2052}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"lsp","view":{"result":{"content":[{"text":"1 warning(s):\n# prices.notes\n  2:1 [warning] [notes] Something is still to do here","type":"text"}],"details":{"action":"diagnostics","serverName":"notes","success":true},"isError":false}}},"t":2548}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":2550}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"Synthetic "},"t":2562}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"reply. "},"t":2580}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"You "},"t":2601}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"said: "},"t":2614}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"Please "},"t":2633}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"TOOLCALL:call:lsp "},"t":2648}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"{\"action\":\"diagnostics\",\"file\":\"prices.notes\"}"},"t":2685}
+{"event":{"cost":0.0,"elapsedMs":2568,"input":1200,"kind":"turnTook","output":34},"t":2685}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":2685}
+{"event":{"kind":"agentEnd"},"t":2689}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":2690}
+{"event":{"error":null,"id":"id10","kind":"promptResult","settled":true,"status":"completed"},"t":2690}
+{"event":{"kind":"sessionSettled"},"t":2690}
+{"event":{"kind":"agentStart"},"t":2693}
+{"event":{"args":"action:","done":false,"id":"id12","kind":"toolDraft","name":"lsp"},"t":2733}
+{"event":{"args":"action: hover\nfile: prices.notes\nline: 3\nsymbol: price","done":true,"id":"id12","kind":"toolDraft","name":"lsp"},"t":2928}
+{"event":{"id":"id12","intent":null,"kind":"toolStart","name":"lsp","view":{"args":{"action":"hover","file":"prices.notes","line":3,"symbol":"price"}}},"t":2931}
+{"event":{"id":"id12","isError":false,"kind":"toolEnd","name":"lsp","view":{"result":{"content":[{"text":"**price** (number): dollars per tonne","type":"text"}],"details":{"action":"hover","request":{"action":"hover","file":"prices.notes","line":3,"symbol":"price"},"serverName":"notes","success":true},"isError":false}}},"t":4146}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":4148}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"Synthetic "},"t":4156}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"reply. "},"t":4174}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"You "},"t":4189}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"said: "},"t":4208}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"Please "},"t":4226}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"TOOLCALL:call:lsp "},"t":4242}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"{\"action\":\"hover\",\"file\":\"prices.notes\",\"line\":3,\"symbol\":\"price\"}"},"t":4282}
+{"event":{"cost":0.0,"elapsedMs":1587,"input":1200,"kind":"turnTook","output":34},"t":4282}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":4283}
+{"event":{"kind":"agentEnd"},"t":4284}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":4285}
+{"event":{"error":null,"id":"id17","kind":"promptResult","settled":true,"status":"completed"},"t":4285}
+{"event":{"kind":"sessionSettled"},"t":4285}
+{"event":{"kind":"agentStart"},"t":4288}
+{"event":{"args":"action:","done":false,"id":"id19","kind":"toolDraft","name":"lsp"},"t":4332}
+{"event":{"args":"action: definition\nfile: prices.notes\nline: 3\nsymbol: price","done":true,"id":"id19","kind":"toolDraft","name":"lsp"},"t":4528}
+{"event":{"id":"id19","intent":null,"kind":"toolStart","name":"lsp","view":{"args":{"action":"definition","file":"prices.notes","line":3,"symbol":"price"}}},"t":4533}
+{"event":{"id":"id19","isError":false,"kind":"toolEnd","name":"lsp","view":{"result":{"content":[{"text":"Found 1 definition(s):\n  prices.notes:1:1\n    1: price = 9812\n    2: TODO ask for the zinc price","type":"text"}],"details":{"action":"definition","request":{"action":"definition","file":"prices.notes","line":3,"symbol":"price"},"serverName":"notes","success":true},"isError":false}}},"t":4534}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":4537}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"Synthetic "},"t":4543}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"reply. "},"t":4559}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"You "},"t":4575}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"said: "},"t":4598}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"Please "},"t":4613}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"TOOLCALL:call:lsp "},"t":4632}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"{\"action\":\"definition\",\"file\":\"prices.notes\",\"line\":3,\"symbol\":\"price\"}"},"t":4668}
+{"event":{"cost":0.0,"elapsedMs":379,"input":1200,"kind":"turnTook","output":34},"t":4668}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":4669}
+{"event":{"kind":"agentEnd"},"t":4669}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":4671}
+{"event":{"error":null,"id":"id24","kind":"promptResult","settled":true,"status":"completed"},"t":4671}
+{"event":{"kind":"sessionSettled"},"t":4672}
+{"event":{"kind":"closed"},"t":4672}

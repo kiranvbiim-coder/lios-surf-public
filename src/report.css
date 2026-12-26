@@ -1,0 +1,42 @@
+/* The session info box and what a typed command answers. Tokens only. */
+.info { display: flex; flex-direction: column; gap: var(--space-6); font-size: var(--size-label); }
+.info-who { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--s2)); }
+.info-field { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: var(--s3); padding: var(--s1) var(--s2); border: 0; border-radius: var(--s2); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.info-field:hover { background: var(--surface-2); }
+.info-field:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.info-label { color: var(--muted); }
+.info-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: var(--size-label); }
+.info-copy { color: var(--accent-ink); opacity: 0; }
+.info-field:is(:hover, :focus-visible) .info-copy { opacity: 1; }
+.info-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--s5) var(--s6); }
+.info section { min-width: 0; }
+.info [data-wide] { grid-column: 1 / -1; }
+.info [data-wide] dl > div { justify-content: flex-start; }
+.info [data-wide] dd { text-align: left; }
+.info h4 { margin: 0 0 var(--space-2); font-size: var(--size-heading); font-weight: var(--weight-label); }
+.info dl, .report dl { margin: 0; }
+.info dl > div { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--border-subtle); }
+.info dt, .report dt { color: var(--text-secondary); }
+.info dd { margin: 0; text-align: right; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--size-label); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.info-total dt, .info-total dd { color: var(--text-primary); font-weight: var(--weight-strong); }
+
+.meter p { display: flex; justify-content: space-between; gap: var(--s4); margin: 0 0 var(--s2); }
+.meter-n { color: var(--muted); font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--size-small); }
+.meter-n strong { margin-left: var(--s2); color: var(--text); }
+.meter-bar { height: 6px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden; }
+.meter-bar svg { display: block; width: 100%; height: 100%; fill: var(--text-primary); }
+.report-share i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.meter-bar[data-tone="warn"] svg { fill: var(--status-warning-fg); }
+.meter-bar[data-tone="bad"] svg { fill: var(--status-danger-fg); }
+
+.report { width: 100%; box-sizing: border-box; margin: 0; padding: var(--s3) var(--s4); border-radius: var(--r-control); background: var(--surface); color: var(--text); font-family: var(--font); font-size: var(--size-code); line-height: 1.5; }
+.report.written { max-height: 420px; overflow: auto; overflow-wrap: anywhere; }
+pre.report { max-height: 420px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.report.columns { white-space: pre; font-family: var(--font-mono); font-size: var(--size-code); }
+.report .report-rows { margin-top: var(--s3); }
+.report-rows > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 5rem 3.5rem; align-items: center; gap: var(--s3); padding: var(--s1) 0; }
+.report-rows dd { margin: 0; text-align: right; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--size-code); font-variant-numeric: tabular-nums; }
+.report-rows .report-share { height: 4px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden; }
+.report-rows [data-spare] :is(.report-share i) { background: var(--line-strong); }
+.report-rows [data-spare] dd { color: var(--muted); }
+.report p.fine { margin: var(--s1) 0 0; }

@@ -1,0 +1,35 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":852}
+{"event":{"kind":"commandsChanged"},"t":852}
+{"event":{"kind":"agentStart"},"t":1607}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"Synthetic "},"t":1609}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"reply. "},"t":1610}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"You "},"t":1610}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"said: "},"t":1610}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":" "},"t":1611}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"assets "},"t":1611}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"and "},"t":1611}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"templates; "},"t":1612}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"run "},"t":1612}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"scripts "},"t":1613}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"with "},"t":1613}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"the "},"t":1613}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"terminal "},"t":1614}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"tool "},"t":1614}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"when "},"t":1615}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"skill "},"t":1615}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"instructions "},"t":1616}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"call "},"t":1616}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"for "},"t":1617}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"it.\nUser: "},"t":1617}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"please "},"t":1618}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"do "},"t":1618}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"the "},"t":1619}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"thing"},"t":1621}
+{"event":{"cost":0.0,"elapsedMs":1304,"input":1200,"kind":"turnTook","output":34},"t":1621}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":1621}
+{"event":{"kind":"agentEnd"},"t":1622}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":1623}
+{"event":{"error":null,"id":"id7","kind":"promptResult","settled":true,"status":"completed"},"t":1623}
+{"event":{"kind":"sessionSettled"},"t":1623}
+{"event":{"kind":"closed"},"t":1623}

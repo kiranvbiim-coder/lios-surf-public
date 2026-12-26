@@ -1,0 +1,17 @@
+// usage: osascript -l JavaScript ax-dump.jxa <pid>   Prints role | name | description | title | value for every element of window 1.
+ObjC.import("stdlib");
+function run(argv) {
+  const se = Application("System Events");
+  const p = se.processes.whose({ unixId: Number(argv[0]) })[0];
+  p.frontmost = true;
+  try { p.attributes.byName("AXEnhancedUserInterface").value = true; } catch (e) {}
+  try { p.attributes.byName("AXManualAccessibility").value = true; } catch (e) {}
+  delay(1.5);
+  const out = [];
+  const els = p.windows[0].entireContents();
+  for (const e of els) {
+    const get = (f) => { try { const v = f(); return v == null ? "" : String(v); } catch (x) { return ""; } };
+    out.push([get(() => e.role()), get(() => e.name()), get(() => e.description()), get(() => e.title()), get(() => e.value())].join(" | "));
+  }
+  return out.join("\n");
+}

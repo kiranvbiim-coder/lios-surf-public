@@ -1,0 +1,83 @@
+/* The message box: one piece of glass, on Home 84 high, in the rail 76. `.composer-ghost` (ViewChange.tsx) is the same glass
+ * stretched while the window goes from Home to work. */
+.composer-ghost, .rail .composer form { border-radius: var(--radius-box); background: var(--glass-box); box-shadow: var(--glass-rim), 0 0 0 1px var(--glass-edge), var(--shadow-ambient); }
+.composer-ghost { position: absolute; inset: 0; opacity: 0; transform-origin: 0 100%; pointer-events: none; }
+.rail .composer { position: relative; border: 0; }
+.rail .composer form { position: relative; display: grid; align-content: space-between; gap: 8px; min-height: 76px; padding: 11px 8px 8px 14px; border: 0; }
+.frame[data-view="home"] .rail .composer form { min-height: 84px; }
+.rail .composer form:focus-within { box-shadow: var(--glass-rim), 0 0 0 1px var(--border-strong), var(--shadow-ambient); }
+.rail .composer .box-wrap { min-width: 0; }
+.rail .composer form textarea { display: block; width: 100%; box-sizing: border-box; max-height: 240px; padding: 0 12px 0 0; border: 0; border-radius: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: var(--size-body); line-height: 23px; letter-spacing: -.01em; resize: none; outline: none; caret-color: var(--light); }
+.frame[data-view="home"] .rail .composer form textarea { font-size: var(--size-lead); line-height: 1.55; }
+/* The grey words lie in the same letters and lines as the box, under it. */
+.box-wrap > .suggested { position: absolute; inset: 0; overflow: hidden; padding: 0 12px 0 0; color: transparent; font-size: var(--size-body); line-height: 23px; letter-spacing: -.01em; white-space: pre-wrap; overflow-wrap: break-word; pointer-events: none; }
+.suggested > em { color: var(--text-muted); font-style: normal; }
+.frame[data-view="home"] .suggested { font-size: var(--size-lead); line-height: 1.55; }
+.rail .composer form textarea::placeholder { color: var(--text-muted); opacity: 1; text-indent: 0; }
+.box-foot { display: flex; align-items: flex-end; gap: 2px; min-width: 0; margin-left: -8px; }
+.box-foot .attach-wrap { flex: none; order: 2; }
+.box-foot .under-box { order: 1; }
+.box-foot > :not(.attach-wrap, .under-box) { order: 3; }
+.rail .composer .clip.iconbtn { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); }
+.rail .composer .clip.iconbtn:hover:not(:disabled) { background: var(--fill-hover); color: var(--text-primary); }
+.composer .clip.rec { width: auto; padding: 0 10px; border: 0; background: var(--status-danger-bg); color: var(--on-danger); }
+.rail .send-round { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-left: 4px; padding: 0; border: 0; border-radius: var(--radius-button); background: var(--text-primary); color: var(--bg-stage); transition: transform var(--dur-press) ease-out; }
+.rail .send-round:hover:not(:disabled) { background: var(--light-core); }
+.rail .send-round:active:not(:disabled) { transform: scale(.95); }
+.rail .send-round:disabled { background: var(--fill-press); color: var(--text-muted); opacity: 1; }
+.rail .send-round.stop { background: var(--fill-press); color: var(--text-primary); }
+/* The line under the box takes a second row where it is narrow; nothing in it goes away or is cut to a sign. */
+.under-box { flex: 1; min-width: 0; }
+.under-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; min-width: 0; }
+/* In a small window the line takes the whole width, and only its last row leaves room for the two round buttons: three rows, not five, so a card above keeps its answers in sight. */
+@media (max-width: 760px) {
+  .box-foot > .under-box { margin-right: -62px; }
+  .box-foot > .under-box > .under-line::after { content: ""; flex: none; width: 60px; height: 28px; }
+  .box-foot > :not(.under-box) { position: relative; }
+}
+.line-button, .under-line > .chip.link { display: flex; align-items: center; gap: var(--space-1); flex: none; max-width: 100%; height: 24px; padding: 0 6px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); font-size: var(--size-label); font-weight: var(--weight-text); white-space: nowrap; }
+.line-button:hover:not(:disabled), .under-line > .chip.link:hover:not(:disabled), .line-button[aria-expanded="true"] { background: var(--fill-hover); color: var(--text-primary); }
+.line-button:disabled, .under-line > .chip.link:disabled { color: var(--text-disabled); cursor: default; }
+/* The words that belong together stand together: where the line wraps, they wrap as one, and where even they have no room, each for itself. */
+.under-group { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 0 2px; max-width: 100%; min-width: 0; }
+.line-rest { display: flex; flex: 1 1 64px; align-items: center; min-width: 64px; height: 24px; overflow: hidden; } .line-rest .line-item { flex: 0 1 auto; }
+/* Three words stand on one line at every width: what the AI may do gives way first, its sign and the whole words on hover stay. */
+.under-line.calm { flex-wrap: nowrap; }
+.box-foot > .under-box > .under-line.calm::after { content: none; }
+.box-foot > .under-box:has(> .calm) { margin-right: 0; }
+.under-line.calm > .line-rest:empty { display: none; }
+.under-line.calm > .may { flex: 0 1 auto; min-width: 44px; }
+.under-line.calm > .may > .line-word { min-width: 0; }
+.line-button svg { display: none; }
+.line-button:is([data-testid="more-button"], .may) svg, .line-button .line-more { display: block; flex: none; }
+.line-pre { color: var(--text-muted); }
+/* Without a model there is one word more on the line: in a small window "Thinking:" gives way to it, or the round buttons lie on •••. */
+@media (max-width: 760px) { .under-line.calm:has(> .choose) .line-pre { display: none; } .under-line.calm:has(> .choose) > .thinks > svg:first-child { display: block; flex: none; } }
+.line-button.choose, .line-button.free, .under-line > .chip.choose { color: var(--text-primary); }
+/* What the AI may do: as wide as the widest of its words (ComposerBar.tsx). The pause has the most to say: whole, in two lines of the same button. */
+.line-button.free { font-weight: var(--weight-strong); }
+.frame .jump { bottom: calc(100% + 12px); }
+.under-box .narrow, .under-box .word.short { display: none; }
+.under-box .chip-name { color: inherit; }
+.line-item { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 220px; min-height: 24px; padding: 0 8px; color: var(--text-muted); font-size: var(--size-label); }
+.line-item.ellipsis { display: block; line-height: 24px; }
+.line-item:has(.k-select) { max-width: none; }
+.line-full { width: 56px; height: 4px; border-radius: var(--radius-full); } .line-full rect { fill: var(--border-strong); } .line-full rect + rect { fill: var(--text-secondary); }
+.under-box .figures { font-variant-numeric: tabular-nums; }
+.rail .composer > .fine { margin: var(--space-2) 0 0 14px; color: var(--text-secondary); font-size: var(--size-label); }
+
+/* What is offered while typing (/ @ ^ #). */
+.commands { position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; z-index: var(--z-pop); max-height: 300px; margin: 0; padding: 5px; overflow: auto; list-style: none; border-radius: var(--radius-words); background: var(--pop-ground); -webkit-backdrop-filter: var(--pop-blur); backdrop-filter: var(--pop-blur); box-shadow: var(--pop-shadow); }
+.commands li { padding: 4px 8px; border-radius: var(--radius-sm); font-size: var(--size-label); line-height: 1.42; overflow-wrap: anywhere; }
+.commands li.on { background: linear-gradient(180deg, var(--fill-press), var(--fill-hover)); box-shadow: var(--glass-rim); }
+.commands li.cmd-more, .cmd-hint { color: var(--text-muted); }
+.commands li.cmd-more { font-size: var(--size-kicker); }
+.cmd-desc { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--text-secondary); font-size: var(--size-small); line-height: 1.4; }
+.attached { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 0 var(--space-2); }
+.thumb { position: relative; }
+.thumb img { display: block; height: 56px; border-radius: var(--radius-sm); box-shadow: 0 0 0 1px var(--border-strong); }
+.thumb button { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--radius-full); background: var(--text-primary); color: var(--bg-stage); font-size: var(--size-kicker); line-height: 1; }
+@media (forced-colors: active) { .rail .composer form, .commands { border: 1px solid CanvasText; } }
+/* Beside an open page, and in a small window, the whole line is written one step smaller, all of it alike: it stays within three rows. */
+.frame:not([data-alone]) .under-line :is(.line-button, .line-item, .chip.link) { font-size: var(--size-small); padding-inline: 5px; }
+@media (max-width: 760px) { .under-line :is(.line-button, .line-item, .chip.link) { font-size: var(--size-small); padding-inline: 5px; } }

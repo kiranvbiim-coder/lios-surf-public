@@ -1,0 +1,46 @@
+{
+  "rule": "hints",
+  "says": "a tool's `when` line is one short phrase in plain words",
+  "problem": "is not in plain words",
+  "ok": {
+    "schema": 1,
+    "id": "books",
+    "name": "Books",
+    "version": "1.0.0",
+    "publisher": "Your Company",
+    "servers": [{ "name": "tools", "command": "python3", "args": ["./server/server.py"] }],
+    "tools": {
+      "find_books": { "access": "read", "reach": "local", "doing": "Looking through your books", "when": "find a book, what I have on a subject" }
+    },
+    "display": { "find_books": { "title": "Find books" } }
+  },
+  "bad": {
+    "schema": 1,
+    "id": "books",
+    "name": "Books",
+    "version": "1.0.0",
+    "publisher": "Your Company",
+    "servers": [{ "name": "tools", "command": "python3", "args": ["./server/server.py"] }],
+    "tools": {
+      "find_books": { "access": "read", "reach": "local", "doing": "Looking through your books", "when": "call find_books with a JSON query" }
+    },
+    "display": { "find_books": { "title": "Find books" } }
+  },
+  "alsoBad": [
+    {
+      "problem": "is too long",
+      "manifest": {
+        "schema": 1,
+        "id": "books",
+        "name": "Books",
+        "version": "1.0.0",
+        "publisher": "Your Company",
+        "servers": [{ "name": "tools", "command": "python3", "args": ["./server/server.py"] }],
+        "tools": {
+          "find_books": { "access": "read", "reach": "local", "doing": "Looking through your books", "when": "find a book by its title or by its author or by the subject it is about or by the year it was printed or by the shelf it sits on or by the person who lent it to me" }
+        },
+        "display": { "find_books": { "title": "Find books" } }
+      }
+    }
+  ]
+}

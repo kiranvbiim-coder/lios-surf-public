@@ -1,0 +1,176 @@
+{
+  "rule": "provides",
+  "says": "capabilities are written noun.what and listed once; the finance. family belongs to the Suite finance, so a pack that re-provides it fails",
+  "ok": {
+    "schema": 1,
+    "id": "notes",
+    "name": "Notes",
+    "version": "1.0.0",
+    "publisher": "Your Company",
+    "servers": [
+      {
+        "name": "tools",
+        "command": "python3",
+        "args": [
+          "./server/server.py"
+        ]
+      }
+    ],
+    "tools": {
+      "find_notes": {
+        "access": "read",
+        "reach": "local",
+        "doing": "Looking through your notes"
+      },
+      "add_note": {
+        "access": "write",
+        "reach": "local",
+        "confirm": "Add the note {title}",
+        "affects": [
+          "document"
+        ],
+        "undo": {
+          "tool": "remove_note",
+          "args": {
+            "id": "$result.id"
+          }
+        }
+      },
+      "remove_note": {
+        "access": "write",
+        "reach": "local",
+        "undo": "none"
+      }
+    },
+    "display": {
+      "find_notes": {
+        "title": "Find notes"
+      },
+      "add_note": {
+        "title": "Add a note"
+      },
+      "remove_note": {
+        "title": "Remove a note"
+      }
+    }
+  },
+  "bad": {
+    "schema": 1,
+    "id": "notes",
+    "name": "Notes",
+    "version": "1.0.0",
+    "publisher": "Your Company",
+    "servers": [
+      {
+        "name": "tools",
+        "command": "python3",
+        "args": [
+          "./server/server.py"
+        ]
+      }
+    ],
+    "tools": {
+      "find_notes": {
+        "access": "read",
+        "reach": "local",
+        "doing": "Looking through your notes"
+      },
+      "add_note": {
+        "access": "write",
+        "reach": "local",
+        "confirm": "Add the note {title}",
+        "affects": [
+          "document"
+        ],
+        "undo": {
+          "tool": "remove_note",
+          "args": {
+            "id": "$result.id"
+          }
+        }
+      },
+      "remove_note": {
+        "access": "write",
+        "reach": "local",
+        "undo": "none"
+      }
+    },
+    "display": {
+      "find_notes": {
+        "title": "Find notes"
+      },
+      "add_note": {
+        "title": "Add a note"
+      },
+      "remove_note": {
+        "title": "Remove a note"
+      }
+    },
+    "provides": [
+      "Notes"
+    ]
+  },
+  "problem": "provides[0]: 'Notes'",
+  "alsoBad": [
+    {
+      "problem": "provides[0]: 'finance.calc' belongs to the Suite 'finance'",
+      "manifest": {
+        "schema": 1,
+        "id": "finance-pack",
+        "name": "Finance pack",
+        "version": "1.0.0",
+        "publisher": "Your Company",
+        "servers": [
+          {
+            "name": "tools",
+            "command": "python3",
+            "args": [
+              "./server/server.py"
+            ]
+          }
+        ],
+        "tools": {
+          "find_notes": {
+            "access": "read",
+            "reach": "local",
+            "doing": "Looking through your notes"
+          },
+          "add_note": {
+            "access": "write",
+            "reach": "local",
+            "confirm": "Add the note {title}",
+            "affects": [
+              "document"
+            ],
+            "undo": {
+              "tool": "remove_note",
+              "args": {
+                "id": "$result.id"
+              }
+            }
+          },
+          "remove_note": {
+            "access": "write",
+            "reach": "local",
+            "undo": "none"
+          }
+        },
+        "display": {
+          "find_notes": {
+            "title": "Find notes"
+          },
+          "add_note": {
+            "title": "Add a note"
+          },
+          "remove_note": {
+            "title": "Remove a note"
+          }
+        },
+        "provides": [
+          "finance.calc",
+          "finance.filings"
+        ]
+      }
+    }
+  ]
+}

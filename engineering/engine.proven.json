@@ -1,0 +1,5 @@
+{
+  "lockSha256": "f32a5754833bfda339ebf6287fea251bd8dad98b2203e063c88add744c1a1ea9",
+  "provedBy": "scripts/on-pin-change.sh",
+  "at": "2026-12-20"
+}

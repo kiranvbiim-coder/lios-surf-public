@@ -1,0 +1,33 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":638}
+{"event":{"kind":"commandsChanged"},"t":638}
+{"event":{"kind":"agentStart"},"t":1222}
+{"event":{"kind":"thinkingDelta","messageId":"id5","text":"Let "},"t":16852}
+{"event":{"kind":"thinkingDelta","messageId":"id5","text":"me "},"t":16865}
+{"event":{"kind":"thinkingDelta","messageId":"id5","text":"consider "},"t":16884}
+{"event":{"kind":"thinkingDelta","messageId":"id5","text":"what "},"t":16903}
+{"event":{"kind":"thinkingDelta","messageId":"id5","text":"is "},"t":16918}
+{"event":{"kind":"thinkingDelta","messageId":"id5","text":"being "},"t":16938}
+{"event":{"kind":"thinkingDelta","messageId":"id5","text":"asked. "},"t":16955}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"Synthetic "},"t":16975}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"reply. "},"t":16991}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"You "},"t":17009}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"said: "},"t":17028}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"THINK "},"t":17046}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"about "},"t":17061}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"what "},"t":17080}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"a "},"t":17099}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"bond "},"t":17118}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"is, "},"t":17135}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"then "},"t":17154}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"answer "},"t":17172}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"in "},"t":17187}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"one "},"t":17206}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"sentence"},"t":17246}
+{"event":{"cost":0.0,"elapsedMs":17171,"input":1200,"kind":"turnTook","output":34},"t":17246}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":17249}
+{"event":{"kind":"agentEnd"},"t":17260}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":17261}
+{"event":{"error":null,"id":"id7","kind":"promptResult","settled":true,"status":"completed"},"t":17261}
+{"event":{"kind":"sessionSettled"},"t":17261}
+{"event":{"kind":"closed"},"t":17261}

@@ -1,0 +1,63 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":648}
+{"event":{"kind":"commandsChanged"},"t":648}
+{"event":{"kind":"agentStart"},"t":1230}
+{"event":{"args":"context: \ntasks: [{\"name\":\"\",\"solutionSpace\":\"the files in this\",\"task\":\"do the\"}]","done":false,"id":"id4","kind":"toolDraft","name":"task"},"t":19905}
+{"event":{"args":"context: scripted\ntasks: [{\"name\":\"counter\",\"solutionSpace\":\"the files in this folder\",\"task\":\"do the work\"}]","done":true,"id":"id4","kind":"toolDraft","name":"task"},"t":19907}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"task","view":{"args":{"context":"scripted","tasks":[{"agent":"task","name":"counter","solutionSpace":"the files in this folder","task":"do the work"}]}}},"t":19910}
+{"event":{"dialog":{"detail":"Allow tool: task\nContext:\nscripted\nBatch agents: task ×1\nName: counter\nAgent: task\nTask:\ndo the work","options":["Approve","Approve task for this session","Deny"],"tool":"task","toolCallId":"id4","type":"approval"},"id":"id7","kind":"dialog"},"t":19911}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Spawned agent ","type":"text"}],"details":{"async":{"jobId":"counter","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"do the work","cost":0,"durationMs":0,"id":"counter","index":0,"recentOutput":[],"recentTools":[],"requests":0,"status":"pending","task":"Complete assignment thoroughly:\n\ndo the work","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":1},"isError":false}}},"t":19914}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running background task ","type":"text"}],"details":{"async":{"jobId":"counter","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"do the work","cost":0,"durationMs":0,"id":"counter","index":0,"recentOutput":[],"recentTools":[],"requests":0,"status":"running","task":"Complete assignment thoroughly:\n\ndo the work","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":1},"isError":false}}},"t":19915}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"task","view":{"result":{"content":[{"text":"Spawned agent `counter` (job `counter`).\nread proc:// lists jobs/services; read proc://<id> inspects status/output without consuming delivery; write proc://<id>/kill with empty `content` cancels/stops.\nJob IDs are process-local; delivered results expire shortly (~30s), unconsumed results within ~5min. Agent output/transcripts remain readable at agent://<id> / history://<id>. write agent://<id> messages a live agent.","type":"text"}],"details":{"async":{"jobId":"counter","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"do the work","cost":0,"durationMs":0,"id":"counter","index":0,"recentOutput":[],"recentTools":[],"requests":0,"status":"pending","task":"Complete assignment thoroughly:\n\ndo the work","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":1},"isError":false}}},"t":19915}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":19918}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"Synthetic "},"t":19941}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"reply. "},"t":19959}
+{"event":{"helpers":[{"agent":"task","canStop":true,"contextTokens":null,"contextWindow":null,"cost":0.0,"elapsedMs":0,"id":"counter","intent":null,"job":"task","model":null,"name":"counter","result":null,"retry":null,"status":"working","steps":[],"stopReason":null,"tokens":0,"tool":null,"toolCount":0,"toolStartedAt":null}],"kind":"helpers"},"t":19973}
+{"event":{"agent":"task","description":null,"id":"counter","kind":"subagent","status":"started"},"t":19973}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"You "},"t":19975}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running agent ","type":"text"}],"details":{"async":{"jobId":"counter","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"do the work","contextWindow":200000000,"cost":0,"durationMs":0,"id":"counter","index":0,"recentOutput":[],"recentTools":[],"requests":0,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"running","task":"Complete assignment thoroughly:\n\ndo the work","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":88},"isError":false}}},"t":20002}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"said: "},"t":20003}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"Please "},"t":20014}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"STARTHELPER:-|counter|do "},"t":20029}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"the "},"t":20047}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"work"},"t":20081}
+{"event":{"cost":0.0,"elapsedMs":20010,"input":1200,"kind":"turnTook","output":34},"t":20081}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":20081}
+{"event":{"awaitingBackgroundWork":true,"kind":"agentYielded"},"t":20089}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":20090}
+{"event":{"error":null,"id":"id12","kind":"promptResult","settled":false,"status":"completed"},"t":20090}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running agent ","type":"text"}],"details":{"async":{"jobId":"counter","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"do the work","contextWindow":200000000,"cost":0,"durationMs":0,"id":"counter","index":0,"recentOutput":["do the ","Synthetic reply. You said: Complete assignment thoroughly:"],"recentTools":[],"requests":0,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"running","task":"Complete assignment thoroughly:\n\ndo the work","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":239},"isError":false}}},"t":20153}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running agent ","type":"text"}],"details":{"async":{"jobId":"counter","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"do the work","contextTokens":1234,"contextWindow":200000000,"cost":0,"durationMs":0,"id":"counter","index":0,"recentOutput":["do the work","Synthetic reply. You said: Complete assignment thoroughly:"],"recentTools":[],"requests":1,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"running","task":"Complete assignment thoroughly:\n\ndo the work","tokens":1234,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":273},"isError":false}}},"t":20186}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running agent ","type":"text"}],"details":{"async":{"jobId":"counter","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"do the work","contextTokens":1234,"contextWindow":200000000,"cost":0,"durationMs":0,"id":"counter","index":0,"recentOutput":["do the work","Synthetic reply. You said: Complete assignment thoroughly:"],"recentTools":[],"requests":1,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"running","task":"Complete assignment thoroughly:\n\ndo the work","tokens":1234,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":274},"isError":false}}},"t":20187}
+{"event":{"helpers":[{"agent":"task","canStop":false,"contextTokens":1234,"contextWindow":200000000,"cost":0.0,"elapsedMs":0,"id":"counter","intent":null,"job":"do the work","model":"fixture/lios-fixture","name":"counter","result":"Synthetic reply. You said: Complete assignment thoroughly:\ndo the work","retry":null,"status":"done","steps":[],"stopReason":null,"tokens":1234,"tool":null,"toolCount":0,"toolStartedAt":null}],"kind":"helpers"},"t":20188}
+{"event":{"helpers":[{"agent":"task","canStop":false,"contextTokens":1234,"contextWindow":200000000,"cost":0.0,"elapsedMs":0,"id":"counter","intent":null,"job":"do the work","model":"fixture/lios-fixture","name":"counter","result":"Synthetic reply. You said: Complete assignment thoroughly:\ndo the work","retry":null,"status":"done","steps":[],"stopReason":null,"tokens":1234,"tool":null,"toolCount":0,"toolStartedAt":null}],"kind":"helpers"},"t":20189}
+{"event":{"agent":"task","description":null,"id":"counter","kind":"subagent","status":"completed"},"t":20189}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Background task counter ","type":"text"}],"details":{"async":{"jobId":"counter","state":"completed","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"do the work","contextTokens":1234,"contextWindow":200000000,"cost":0,"durationMs":257,"id":"counter","index":0,"recentOutput":["do the work","Synthetic reply. You said: Complete assignment thoroughly:"],"recentTools":[],"requests":1,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"completed","task":"Complete assignment thoroughly:\n\ndo the work","tokens":1234,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":274},"isError":false}}},"t":20189}
+{"event":{"kind":"agentStart"},"t":21193}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"Synthetic "},"t":21707}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"reply. "},"t":21725}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"You "},"t":21742}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"said: "},"t":21760}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"nter "},"t":21779}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"is "},"t":21798}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"now "},"t":21817}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"idle "},"t":21836}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"— "},"t":21852}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"message "},"t":21870}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"it "},"t":21886}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"via "},"t":21904}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"`write "},"t":21924}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"agent://counter` "},"t":21943}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"to "},"t":21961}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"follow "},"t":21980}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"up; "},"t":21998}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"transcript "},"t":22017}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"at "},"t":22036}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"history://counter\n"},"t":22054}
+{"event":{"kind":"assistantDelta","messageId":"id14","text":"</system-notice>"},"t":22074}
+{"event":{"cost":0.0,"elapsedMs":22003,"input":1200,"kind":"turnTook","output":34},"t":22074}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":22074}
+{"event":{"kind":"agentEnd"},"t":22074}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":22075}
+{"event":{"kind":"sessionSettled"},"t":22075}
+{"event":{"kind":"closed"},"t":22075}

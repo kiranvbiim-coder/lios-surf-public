@@ -1,0 +1,139 @@
+/* The team's screens (team/ui) in LiOS-Surf's look: their tokens, given in ours, and the place they stand in. Nothing in team/ui is changed for it.
+ * Two classes twice, so that this wins over the screens' own values whatever comes first. */
+.teampart.teampart .team.team {
+  --font: var(--font-ui); --t12: var(--size-kicker); --t13: var(--size-small); --t14: var(--size-label); --t15: var(--size-body); --t16: var(--size-lead); --t18: var(--size-title); --t20: var(--size-title); --t28: calc(var(--size-title) * 1.5);
+  --lh-ui: 1.35; --lh-answer: 1.6;
+  --s1: var(--space-1); --s2: var(--space-2); --s3: var(--space-3); --s4: var(--space-4); --s5: var(--space-6); --s6: var(--space-8); --s7: var(--space-12);
+  --r-part: var(--radius-sm); --r-control: var(--radius-md); --r-card: var(--radius-lg); --r-composer: var(--radius-box); --r-pill: var(--radius-full);
+  --control: var(--control-h); --in: var(--dur-press); --dur-1: var(--dur-press); --dur-2: var(--dur-snappy); --ease: var(--ease-smooth-fallback); --col: var(--read-w); --column: var(--read-w);
+  --bg: var(--bg-stage); --surface: transparent; --surface-2: var(--fill-press); --soft: var(--fill-hover);
+  --text: var(--text-primary); --text-2: var(--text-secondary); --muted: var(--text-muted);
+  --accent: var(--light); --accent-text: var(--on-light); --accent-ink: var(--light); --accent-wash: var(--light-wash);
+  --danger: var(--status-danger-fg); --warn: var(--text-primary); --ok: var(--status-success-fg);
+  --line: var(--border-subtle); --line-strong: var(--border-strong); --edge: var(--border-control);
+  --shadow: inset 0 0 0 1px var(--border-subtle); --shadow-float: inset 0 0 0 1px var(--border-strong), var(--shadow-contact), var(--shadow-ambient);
+  /* One person, one quiet colour: a family of light, dimmed. */
+  --hue-0: color-mix(in oklab, var(--family-violet) 30%, var(--bg-elevated)); --hue-1: color-mix(in oklab, var(--family-aurora) 26%, var(--bg-elevated)); --hue-2: color-mix(in oklab, var(--family-indigo) 32%, var(--bg-elevated)); --hue-3: color-mix(in oklab, var(--family-bone) 30%, var(--bg-elevated));
+  --hue-4: color-mix(in oklab, var(--family-rose) 32%, var(--bg-elevated)); --hue-5: color-mix(in oklab, var(--family-indigo) 18%, var(--bg-overlay)); --hue-6: color-mix(in oklab, var(--family-aurora) 14%, var(--bg-overlay)); --hue-7: color-mix(in oklab, var(--family-rose) 16%, var(--bg-overlay)); --on-hue: var(--text-primary);
+  color-scheme: dark; display: flex; flex-direction: column; height: 100%; background: none; font-size: var(--size-label);
+}
+
+/* The new look is light: scrollbars, date fields, selects and the controls' own words too (documents and sheets inside stand in here). */
+html[data-look="new"] .teampart.teampart, html[data-look="new"] .teampart.teampart .team.team { color-scheme: light; }
+
+/* It stands under the bar of the window, over the chat and the list, and the light of the land runs along its edge. */
+.teampart { position: fixed; inset: calc(var(--titlebar-h) + var(--space-1)) var(--space-2) var(--space-2); z-index: var(--z-dock); overflow: hidden; border-radius: var(--radius-xl); background: var(--bg-stage); box-shadow: inset 0 0 0 1px var(--frame-line), inset 0 1px 0 var(--light-ring), var(--shadow-ambient); }
+.teampart::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 260px at 82% 0, var(--light-wash), transparent); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-motion="off"]) .teampart { animation: stage-in 220ms ease-out; } }
+
+.teampart-top { display: flex; align-items: center; gap: var(--space-2); flex: none; min-height: var(--head-h); padding: 0 var(--space-3); border-bottom: 1px solid var(--border-subtle); }
+.teampart-top > .k-tabs { flex: 1; min-width: 0; border: 0; }
+.teampart-teams { display: flex; gap: var(--space-1); min-width: 0; }
+.teampart-screen { flex: 1; min-height: 0; }
+.teampart-line { display: flex; align-items: center; gap: var(--space-3); flex: none; margin: 0; padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: var(--size-small); }
+.teampart-line { flex-wrap: wrap; }
+.teampart-line > p { min-width: min(260px, 100%); flex: 1; margin: 0; color: var(--text-primary); }
+.teampart-middle { display: grid; justify-items: start; gap: var(--space-4); max-width: 520px; margin: auto; padding: var(--space-6); color: var(--text-read); font-size: var(--size-body); line-height: 24px; }
+
+/* Their big titles speak in our page voice. */
+.teampart .startcard h1, .teampart-middle h1 { font-size: calc(var(--size-title) * 1.5); font-weight: var(--weight-hero); line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+.teampart .startcard { font-size: var(--size-body); line-height: 24px; color: var(--text-read); }
+.teampart .startcard .code { background: var(--bg-canvas); box-shadow: inset 0 0 0 1px var(--light-ring); font-family: var(--font-mono); font-size: calc(var(--size-title) * 1.5); font-weight: var(--weight-figures); color: var(--text-primary); }
+.teampart .team .k-button.way { background: var(--fill-hover); font-size: var(--size-label); line-height: 1.42; }
+.teampart .team .k-button.way:hover { background: var(--fill-press); }
+.teampart .team dialog { background: var(--bg-elevated); }
+.teampart .team dialog::backdrop { background: var(--veil); }
+.teampart .team .t-composer { background: var(--glass-box); }
+.teampart .team .field > :is(input, textarea), .teampart .team :is(.t-input, .invite) { background: var(--bg-canvas); font-size: var(--size-body); }
+.teampart .team .roomb[aria-current] { background: var(--fill-chosen); }
+
+/* Whole rows that are pressed: no outline of a button around them. */
+.teampart .team .k-button:is(.prow, .open), .teampart .team .t-menu .k-button { box-shadow: none; }
+.teampart .team .prow { padding-inline: var(--space-2); }
+.teampart .team .sheet-body > section { grid-template-columns: minmax(0, 1fr); }
+.teampart .team .titles button { min-height: 24px; }
+/* While the helper is away the line at the top says it, with its button; once is enough. */
+.teampart[data-away] .room > .k-notice { display: none; }
+
+/* The rescue key: taken out once, on paper or a stick. */
+.teampart-first { display: flex; flex-direction: column; }
+.teampart-first[hidden] { display: none; }
+.teampart-first > :first-child { flex: 1; min-height: 0; height: auto; }
+.teampart-foot { flex: none; margin: 0; padding: var(--space-3) var(--space-6); color: var(--text-secondary); font-size: var(--size-small); text-align: center; }
+.teampart-roll { display: flex; flex-direction: column; overflow: auto; }
+.teampart-screen > .rescue { max-width: 560px; }
+.rescue > p, .rescue form > p { margin: 0; }
+.rescue .mut { color: var(--text-secondary); font-size: var(--size-label); line-height: 1.42; }
+.rescue [role="alert"] { color: var(--text-primary); }
+.rescue form { display: grid; gap: var(--space-3); width: 100%; margin-top: var(--space-2); }
+.rescue .t-input { max-width: 220px; font-family: var(--font-mono); letter-spacing: .08em; }
+.rescue-ways { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.rescue-paper { display: none; }
+@media print {
+  /* Only the paper: black on white, nothing of the window. */
+  body:has(.rescue) :not(:has(.rescue-paper), .rescue-paper, .rescue-paper *) { display: none; }
+  .teampart:has(.rescue), .teampart:has(.rescue) :has(.rescue-paper) { position: static; display: block; height: auto; max-width: none; margin: 0; padding: 0; overflow: visible; background: none; box-shadow: none; animation: none; }
+  .teampart:has(.rescue)::before { display: none; }
+  .rescue-paper { display: block; color: CanvasText; color-scheme: light; font: 12pt/1.5 var(--font-ui); }
+  .rescue-paper svg { display: block; width: 70mm; height: 70mm; margin: 8mm 0; fill: CanvasText; }
+  .rescue-paper pre { font: 11pt/1.5 var(--font-mono); white-space: pre; }
+  .rescue-paper b { font: 600 18pt var(--font-mono); letter-spacing: .1em; }
+}
+
+/* In a small window the list stands alone, and what this computer waits for stood only in the conversation nobody had opened yet: here it comes above the list. */
+.teampart .team .room > .ask { flex: none; width: calc(100% - 2 * var(--space-4)); max-width: var(--read-w); margin: var(--space-3) auto 0; }
+@container talk (max-width: 760px) {
+  .teampart .team .talk-parts:not(.open):has(> .room > :is(.k-notice, .ask)) { grid-template: "note" auto "room" minmax(0, 1fr) / minmax(0, 1fr); }
+  .teampart .team .talk-parts:not(.open) > .room:has(> :is(.k-notice, .ask)) { grid-area: note; display: block; }
+  .teampart .team .talk-parts:not(.open) > .room > :not(.k-notice, .ask) { display: none; }
+}
+.teampart .team .ask { font-size: var(--size-label); }
+.teampart .team .ask .mut { color: var(--text-secondary); }
+
+/* The documents. In the list a whole row is pressed; what is to be known of it stands beside it, in a small window under it. */
+.teampart .team .k-button.docopen { box-shadow: none; }
+.teampart .team .k-button.docopen:hover { background: var(--fill-hover); }
+.teampart .team .docopen b { font-weight: var(--weight-label); }
+@media (max-width: 760px) {
+  .teampart .team .k-button.docopen { flex-basis: calc(100% - var(--control-h) - var(--space-2)); }
+  .teampart .team .docrow > .badge { order: 1; margin: 0 0 var(--space-3) var(--space-2); }
+}
+/* The open one: its bar is as high as the bar of what stands beside it, and begins where every title does. */
+.teampart .team .bar { min-height: var(--h-bar); padding-inline: var(--space-4) var(--space-2); }
+.teampart .team .tb { padding-inline: var(--space-2); }
+.teampart .team .tb button { border-radius: var(--radius-sm); }
+.teampart .team .tb select { appearance: none; height: var(--control-h); min-height: 0; padding: 0 28px 0 var(--space-3); border-radius: var(--radius-sm); color: var(--text-primary); font-size: var(--size-label);
+  background: var(--fill-hover); background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%), linear-gradient(-45deg, transparent 50%, var(--text-secondary) 50%); background-position: right 15px center, right 10px center; background-size: 5px 5px; background-repeat: no-repeat; }
+.teampart .team .tb select:hover:not(:disabled) { background-color: var(--fill-press); }
+/* What stands beside it fills its place. */
+.teampart .team .pane-body > :is(form, .k-notice, .ask, .props, .hist, .then) { align-self: stretch; }
+.teampart .team .pane-body > form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+/* One of several: our dot. Theirs has no class of its own. */
+.teampart .team .k-radio input { flex: none; appearance: none; width: 16px; height: 16px; margin: 2px 0; border: 0; border-radius: var(--radius-full); background: transparent; box-shadow: inset 0 0 0 1px var(--border-control); }
+.teampart .team .k-radio input:checked { box-shadow: inset 0 0 0 5px var(--light); }
+.teampart .team .k-radio input:disabled { box-shadow: inset 0 0 0 1px var(--border-strong); }
+/* Four parts of a team in the smallest window: closer together, so that none is cut off. */
+@media (max-width: 760px) {
+  .teampart-top { gap: var(--space-1); padding-inline: var(--space-1) var(--space-2); }
+  .teampart .team .teampart-top > .k-button { flex: none; padding-inline: var(--space-2); }
+  .teampart-top .k-tabs { gap: 0; }
+  .teampart-top .k-tab { padding-inline: var(--space-2); }
+  .teampart-top .k-select { max-width: 134px; }
+  .teampart .team .tb select { width: 116px; }
+}
+/* Where somebody else writes: their colour is a quiet one, and a line of it alone would not be seen. */
+.teampart .team .t-caret { border-left-color: color-mix(in oklab, var(--who) 40%, var(--text-primary)); }
+.teampart .team .t-caret::before { background: color-mix(in oklab, var(--who) 40%, var(--text-primary)); }
+.teampart .team .t-caret i { color: var(--on-hue); }
+/* A question above the list stands in from the edge like everything else. */
+.teampart .team .doclist > :is(.ask, .k-notice) { flex: none; margin: var(--space-3) var(--space-4) 0; }
+.teampart .team .sheet-body > :is([aria-label="Leaving"], [aria-label="Deleting"]) > .k-button { justify-self: start; }
+
+/* The new look: titles as on the other pages, rows and task cards as white rounded cards. */
+html[data-look="new"] .teampart .team .topbar :is(h1, h2) { font-size: var(--size-head); font-weight: var(--weight-800); }
+html[data-look="new"] .teampart .team :is(.plist, .docs-body ul:not(.ticks)) { display: grid; gap: var(--space-2); }
+html[data-look="new"] .teampart .team :is(.plist, .docs-body ul:not(.ticks)) > li { padding: var(--space-1) var(--space-4); border: 0; border-radius: var(--radius-lg); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .teampart .team .t-card { border-radius: var(--radius-lg); background: var(--bg-elevated); }
+html[data-look="new"] .teampart .team .t-dialog { border-radius: var(--radius-xl); }
+html[data-look="new"] .teampart .team :is(input:not([type=checkbox], [type=radio]), textarea):not(:focus-visible) { background-color: var(--bg-elevated); border-color: var(--border-subtle); }
+html[data-look="new"] .teampart .team h1 { font-weight: var(--weight-800); }

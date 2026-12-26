@@ -1,0 +1,504 @@
+{
+  "engine": "v19.8.14",
+  "note": "Every OMP protocol command and slash command, and where LiOS Pi surfaces it. \"not-yet\" means no control yet: say so, never hide it. \"refused\" means not offered on purpose: the typed line is stopped. A test compares protocol with the vendored wire and the slash menu with the live engine.",
+  "protocol": {
+    "abort": {
+      "status": "ui",
+      "where": "Stop button"
+    },
+    "abort_and_deliver_queue": {
+      "status": "ui",
+      "where": "More > Queue"
+    },
+    "abort_and_prompt": {
+      "status": "internal",
+      "where": "the Stop button aborts, then the message is sent"
+    },
+    "abort_and_restore_queue": {
+      "status": "ui",
+      "where": "More > Queue"
+    },
+    "abort_bash": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "abort_branch_summary": {
+      "status": "console",
+      "where": "More > Console (all commands, parameters as JSON)"
+    },
+    "abort_retry": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "bash": {
+      "status": "ui",
+      "where": "More > Run a command"
+    },
+    "branch": {
+      "status": "ui",
+      "where": "More > Branches"
+    },
+    "btw": {
+      "status": "ui",
+      "where": "More > Side question"
+    },
+    "btw_cancel": {
+      "status": "ui",
+      "where": "More > Side question"
+    },
+    "cancel_subagent": {
+      "status": "ui",
+      "where": "composer: Subagents > Cancel"
+    },
+    "clear_context": {
+      "status": "ui",
+      "where": "composer: Clear"
+    },
+    "compact": {
+      "status": "ui",
+      "where": "composer: Compact"
+    },
+    "cycle_model": {
+      "status": "ui",
+      "where": "More > Chat"
+    },
+    "cycle_thinking_level": {
+      "status": "ui",
+      "where": "More > Chat"
+    },
+    "dictation_start": {
+      "status": "ui",
+      "where": "the microphone button beside the message box"
+    },
+    "dictation_stop": {
+      "status": "ui",
+      "where": "the microphone button beside the message box"
+    },
+    "export_html": {
+      "status": "internal",
+      "where": "never sent: its page is unmasked; /export and the chat menu save our own page (session_html)"
+    },
+    "follow_up": {
+      "status": "ui",
+      "where": "Queue button"
+    },
+    "fork": {
+      "status": "ui",
+      "where": "composer: Fork"
+    },
+    "get_available_commands": {
+      "status": "ui",
+      "where": "slash menu"
+    },
+    "get_available_models": {
+      "status": "ui",
+      "where": "model popup"
+    },
+    "get_available_thinking_levels": {
+      "status": "ui",
+      "where": "composer: Thinking"
+    },
+    "get_branch_messages": {
+      "status": "console",
+      "where": "More > Console (all commands, parameters as JSON)"
+    },
+    "get_btw_history": {
+      "status": "ui",
+      "where": "More > Side question"
+    },
+    "get_entries": {
+      "status": "console",
+      "where": "More > Console (all commands, parameters as JSON)"
+    },
+    "get_last_assistant_text": {
+      "status": "ui",
+      "where": "composer: Copy reply"
+    },
+    "get_login_providers": {
+      "status": "ui",
+      "where": "account popup"
+    },
+    "get_logout_accounts": {
+      "status": "ui",
+      "where": "account popup"
+    },
+    "get_messages": {
+      "status": "ui",
+      "where": "chat history on reopen"
+    },
+    "get_messages_page": {
+      "status": "ui",
+      "where": "chat history on reopen"
+    },
+    "get_model_picker": {
+      "status": "ui",
+      "where": "model popup"
+    },
+    "get_session_lease": {
+      "status": "internal",
+      "where": "host plumbing"
+    },
+    "get_session_stats": {
+      "status": "ui",
+      "where": "composer: Stats"
+    },
+    "get_state": {
+      "status": "ui",
+      "where": "composer bar (model, context meter, tasks)"
+    },
+    "get_subagent_messages": {
+      "status": "console",
+      "where": "More > Console (all commands, parameters as JSON)"
+    },
+    "get_subagents": {
+      "status": "ui",
+      "where": "composer: Subagents"
+    },
+    "get_tree": {
+      "status": "ui",
+      "where": "More > Branches"
+    },
+    "goal": {
+      "status": "ui",
+      "where": "More > Goal"
+    },
+    "handoff": {
+      "status": "slash",
+      "where": "/handoff"
+    },
+    "live_connect": {
+      "status": "terminal",
+      "where": "the app uses live_start (the engine listens through this computer's microphone); the browser-peer form is for web hosts"
+    },
+    "live_mute": {
+      "status": "ui",
+      "where": "the Live / End / Mute buttons beside the message box"
+    },
+    "live_start": {
+      "status": "ui",
+      "where": "the Live / End / Mute buttons beside the message box"
+    },
+    "live_stop": {
+      "status": "ui",
+      "where": "the Live / End / Mute buttons beside the message box"
+    },
+    "login": {
+      "status": "ui",
+      "where": "account popup"
+    },
+    "logout": {
+      "status": "ui",
+      "where": "account popup"
+    },
+    "navigate_tree": {
+      "status": "ui",
+      "where": "More > Branches"
+    },
+    "negotiate_protocol": {
+      "status": "internal",
+      "where": "handshake"
+    },
+    "new_session": {
+      "status": "ui",
+      "where": "sidebar: New chat"
+    },
+    "open_session": {
+      "status": "ui",
+      "where": "sidebar: open or new chat"
+    },
+    "predict_word": {
+      "status": "terminal",
+      "where": "voice and prediction need the terminal: More > Chat > Continue in the full terminal (support build only)"
+    },
+    "predict_word_feedback": {
+      "status": "terminal",
+      "where": "voice and prediction need the terminal: More > Chat > Continue in the full terminal (support build only)"
+    },
+    "promote_queued_message": {
+      "status": "ui",
+      "where": "More > Queue"
+    },
+    "prompt": {
+      "status": "ui",
+      "where": "chat send"
+    },
+    "remove_queued_message": {
+      "status": "ui",
+      "where": "More > Queue"
+    },
+    "resume": {
+      "status": "ui",
+      "where": "sidebar: open chat"
+    },
+    "set_ask_dialog": {
+      "status": "internal",
+      "where": "host plumbing (dialogs)"
+    },
+    "set_auto_compaction": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "set_auto_retry": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "set_cache_warming": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "set_event_filter": {
+      "status": "internal",
+      "where": "host plumbing"
+    },
+    "set_fast_mode": {
+      "status": "ui",
+      "where": "composer: Fast"
+    },
+    "set_follow_up_mode": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "set_host_tools": {
+      "status": "internal",
+      "where": "host plumbing"
+    },
+    "set_host_uri_schemes": {
+      "status": "internal",
+      "where": "host plumbing"
+    },
+    "set_interrupt_mode": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "set_label": {
+      "status": "ui",
+      "where": "More > Branches"
+    },
+    "set_model": {
+      "status": "ui",
+      "where": "composer: model popup"
+    },
+    "set_session_name": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "set_slow_mode": {
+      "status": "ui",
+      "where": "composer: Slow"
+    },
+    "set_steering_mode": {
+      "status": "ui",
+      "where": "composer: Session options"
+    },
+    "set_subagent_subscription": {
+      "status": "internal",
+      "where": "the app subscribes to subagent events itself"
+    },
+    "set_thinking_level": {
+      "status": "ui",
+      "where": "composer: Thinking"
+    },
+    "set_todos": {
+      "status": "console",
+      "where": "More > Console (all commands, parameters as JSON)"
+    },
+    "steer": {
+      "status": "ui",
+      "where": "Steer button"
+    },
+    "steer_subagent": {
+      "status": "ui",
+      "where": "More > Subagents > Message"
+    },
+    "switch_session": {
+      "status": "ui",
+      "where": "sidebar: open chat"
+    }
+  },
+  "terminalOnlySlash": {
+    "text-tools": {
+      "status": "refused",
+      "where": "not offered: tool calls written as text stay refused"
+    },
+    "collab": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "join": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "leave": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "copy": {
+      "status": "ui",
+      "where": "More > Chat > Copy last reply"
+    },
+    "open": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "live": {
+      "status": "ui",
+      "where": "the Live button beside the message box"
+    },
+    "record": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "pause": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "quit": {
+      "status": "ui",
+      "where": "close the window"
+    },
+    "new": {
+      "status": "ui",
+      "where": "sidebar: New chat"
+    },
+    "clear": {
+      "status": "ui",
+      "where": "More > Chat > Clear"
+    },
+    "delete": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "resume": {
+      "status": "ui",
+      "where": "sidebar"
+    },
+    "btw": {
+      "status": "ui",
+      "where": "More > Side question"
+    },
+    "tan": {
+      "status": "ui",
+      "where": "message box: /tan and what is to be done"
+    },
+    "omfg": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "cleanse": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "debug": {
+      "status": "ui",
+      "where": "More > Stats and Console"
+    },
+    "exit": {
+      "status": "ui",
+      "where": "close the window"
+    },
+    "restart": {
+      "status": "ui",
+      "where": "open the chat again from the list"
+    },
+    "settings": {
+      "status": "ui",
+      "where": "composer: All settings"
+    },
+    "setup": {
+      "status": "ui",
+      "where": "account popup"
+    },
+    "plan": {
+      "status": "ui",
+      "where": "composer: Permissions = Read-only (the app refuses changes; the engine's own plan mode needs the terminal)"
+    },
+    "plan-review": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "vibe": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "precise": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "goal": {
+      "status": "ui",
+      "where": "More > Goal (for guided-goal, ask in the chat)"
+    },
+    "guided-goal": {
+      "status": "ui",
+      "where": "More > Goal (for guided-goal, ask in the chat)"
+    },
+    "loop": {
+      "status": "ui",
+      "where": "More > Goal (Repeat)"
+    },
+    "queue": {
+      "status": "ui",
+      "where": "More > Queue"
+    },
+    "secrets": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "schedule": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "wrapped": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "hotkeys": {
+      "status": "ui",
+      "where": "More > Shortcuts"
+    },
+    "extensions": {
+      "status": "ui",
+      "where": "/extensions opens the Skills & extensions screen (everything available, by source, with the switches for where skills load from)"
+    },
+    "agents": {
+      "status": "ui",
+      "where": "More > Subagents"
+    },
+    "git": {
+      "status": "ui",
+      "where": "/git opens the Git screen (changes, diff, stage, discard, commit)"
+    },
+    "local": {
+      "status": "terminal",
+      "where": "More > Chat > Continue in the full terminal (support build only)"
+    },
+    "hub": {
+      "status": "ui",
+      "where": "More > Subagents"
+    },
+    "branch": {
+      "status": "ui",
+      "where": "More > Branches / Fork"
+    },
+    "fork": {
+      "status": "ui",
+      "where": "More > Branches / Fork"
+    },
+    "tree": {
+      "status": "ui",
+      "where": "More > Branches / Fork"
+    },
+    "login": {
+      "status": "ui",
+      "where": "account popup"
+    },
+    "logout": {
+      "status": "ui",
+      "where": "account popup"
+    },
+    "skills": {
+      "status": "ui",
+      "where": "/skills opens the Skills & extensions screen (everything available, by source, with the switches for where skills load from)"
+    }
+  }
+}

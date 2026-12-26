@@ -1,0 +1,60 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":8}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":142}
+{"event":{"kind":"commandsChanged"},"t":142}
+{"event":{"kind":"agentStart"},"t":3013}
+{"event":{"args":"context:","done":false,"id":"id4","kind":"toolDraft","name":"task"},"t":3202}
+{"event":{"args":"context: scripted\ntasks: [{\"name\":\"broken\",\"solutionSpace\":\"the files in this folder\",\"task\":\"HTTPERR:400 count the lines\"}]","done":true,"id":"id4","kind":"toolDraft","name":"task"},"t":3268}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"task","view":{"args":{"context":"scripted","tasks":[{"agent":"task","name":"broken","solutionSpace":"the files in this folder","task":"HTTPERR:400 count the lines"}]}}},"t":3281}
+{"event":{"dialog":{"detail":"Allow tool: task\nContext:\nscripted\nBatch agents: task ×1\nName: broken\nAgent: task\nTask:\nHTTPERR:400 count the lines","options":["Approve","Approve task for this session","Deny"],"tool":"task","toolCallId":"id4","type":"approval"},"id":"id7","kind":"dialog"},"t":3288}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Spawned agent ","type":"text"}],"details":{"async":{"jobId":"id8","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"HTTPERR:400 count the lines","cost":0,"durationMs":0,"id":"id8","index":0,"recentOutput":[],"recentTools":[],"requests":0,"status":"pending","task":"Complete assignment thoroughly:\n\nHTTPERR:400 count the lines","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":3},"isError":false}}},"t":3327}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running background task ","type":"text"}],"details":{"async":{"jobId":"id8","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"HTTPERR:400 count the lines","cost":0,"durationMs":0,"id":"id8","index":0,"recentOutput":[],"recentTools":[],"requests":0,"status":"running","task":"Complete assignment thoroughly:\n\nHTTPERR:400 count the lines","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":4},"isError":false}}},"t":3329}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"task","view":{"result":{"content":[{"text":"Spawned agent `broken` (job `broken`).\nread proc:// lists jobs/services; read proc://<id> inspects status/output without consuming delivery; write proc://<id>/kill with empty `content` cancels/stops.\nJob IDs are process-local; delivered results expire shortly (~30s), unconsumed results within ~5min. Agent output/transcripts remain readable at agent://<id> / history://<id>. write agent://<id> messages a live agent.","type":"text"}],"details":{"async":{"jobId":"id8","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"HTTPERR:400 count the lines","cost":0,"durationMs":0,"id":"id8","index":0,"recentOutput":[],"recentTools":[],"requests":0,"status":"pending","task":"Complete assignment thoroughly:\n\nHTTPERR:400 count the lines","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":3},"isError":false}}},"t":3331}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":3338}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"Synthetic "},"t":3368}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"reply. "},"t":3372}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"You "},"t":3410}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"said: "},"t":3411}
+{"event":{"helpers":[{"agent":"task","canStop":true,"contextTokens":null,"contextWindow":null,"cost":0.0,"elapsedMs":0,"id":"id8","intent":null,"job":"task","model":null,"name":"id8","result":null,"retry":null,"status":"working","steps":[],"stopReason":null,"tokens":0,"tool":null,"toolCount":0,"toolStartedAt":null}],"kind":"helpers"},"t":3422}
+{"event":{"agent":"task","description":null,"id":"id8","kind":"subagent","status":"started"},"t":3422}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"Please "},"t":3436}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running agent ","type":"text"}],"details":{"async":{"jobId":"id8","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"HTTPERR:400 count the lines","contextWindow":200000000,"cost":0,"durationMs":0,"id":"id8","index":0,"recentOutput":[],"recentTools":[],"requests":0,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"running","task":"Complete assignment thoroughly:\n\nHTTPERR:400 count the lines","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":104},"isError":false}}},"t":3438}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"STARTHELPER:-|broken|HTTPERR:400 "},"t":3441}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running agent ","type":"text"}],"details":{"async":{"jobId":"id8","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"HTTPERR:400 count the lines","contextWindow":200000000,"cost":0,"durationMs":0,"id":"id8","index":0,"recentOutput":[],"recentTools":[],"requests":1,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"running","task":"Complete assignment thoroughly:\n\nHTTPERR:400 count the lines","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":121},"isError":false}}},"t":3446}
+{"event":{"helpers":[{"agent":"task","canStop":false,"contextTokens":null,"contextWindow":200000000,"cost":0.0,"elapsedMs":0,"id":"id8","intent":null,"job":"HTTPERR:400 count the lines","model":"fixture/lios-fixture","name":"id8","result":null,"retry":null,"status":"failed","steps":[],"stopReason":null,"tokens":0,"tool":null,"toolCount":0,"toolStartedAt":null}],"kind":"helpers"},"t":3448}
+{"event":{"helpers":[{"agent":"task","canStop":false,"contextTokens":null,"contextWindow":200000000,"cost":0.0,"elapsedMs":0,"id":"id8","intent":null,"job":"HTTPERR:400 count the lines","model":"fixture/lios-fixture","name":"id8","result":null,"retry":null,"status":"failed","steps":[],"stopReason":null,"tokens":0,"tool":null,"toolCount":0,"toolStartedAt":null}],"kind":"helpers"},"t":3449}
+{"event":{"agent":"task","description":null,"id":"id8","kind":"subagent","status":"failed"},"t":3449}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Running agent ","type":"text"}],"details":{"async":{"jobId":"id8","state":"running","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"HTTPERR:400 count the lines","contextWindow":200000000,"cost":0,"durationMs":0,"id":"id8","index":0,"recentOutput":[],"recentTools":[],"requests":1,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"running","task":"Complete assignment thoroughly:\n\nHTTPERR:400 count the lines","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":124},"isError":false}}},"t":3449}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Background task broken ","type":"text"}],"details":{"async":{"jobId":"id8","state":"failed","type":"task"},"progress":[{"agent":"task","agentSource":"bundled","assignment":"HTTPERR:400 count the lines","contextWindow":200000000,"cost":0,"durationMs":99,"id":"id8","index":0,"recentOutput":[],"recentTools":[],"requests":1,"resolvedModel":"fixture/lios-fixture","resolvedModelIdentity":"fixture/lios-fixture","status":"failed","task":"Complete assignment thoroughly:\n\nHTTPERR:400 count the lines","tokens":0,"toolCount":0}],"projectAgentsDir":null,"results":[],"totalDurationMs":125},"isError":false}}},"t":3451}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"count "},"t":3454}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"the "},"t":3470}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"lines"},"t":3508}
+{"event":{"cost":0.0,"elapsedMs":3393,"input":1200,"kind":"turnTook","output":34},"t":3508}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":3509}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"Synthetic "},"t":3517}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"reply. "},"t":3532}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"You "},"t":3551}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"said: "},"t":3568}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"broken "},"t":3584}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"is "},"t":3600}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"now "},"t":3625}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"idle "},"t":3638}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"— "},"t":3657}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"message "},"t":3674}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"it "},"t":3694}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"via "},"t":3708}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"`write "},"t":3728}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"agent://broken` "},"t":3747}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"to "},"t":3759}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"follow "},"t":3777}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"up; "},"t":3795}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"transcript "},"t":3811}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"at "},"t":3830}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"history://broken\n"},"t":3847}
+{"event":{"kind":"assistantDelta","messageId":"id12","text":"</system-notice>"},"t":3869}
+{"event":{"cost":0.0,"elapsedMs":3752,"input":1200,"kind":"turnTook","output":34},"t":3869}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":3870}
+{"event":{"kind":"agentEnd"},"t":3871}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":3877}
+{"event":{"error":null,"id":"id14","kind":"promptResult","settled":true,"status":"completed"},"t":3877}
+{"event":{"kind":"sessionSettled"},"t":3877}
+{"event":{"kind":"closed"},"t":3877}

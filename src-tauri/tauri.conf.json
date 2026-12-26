@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LiOS-Surf",
+  "version": "0.1.0",
+  "identifier": "com.examplecompany.lios-surf",
+  "build": {
+    "beforeDevCommand": "corepack pnpm@10 dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "corepack pnpm@10 build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "LiOS-Surf",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 640,
+        "minHeight": 600
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src ipc: http://ipc.localhost; frame-src suite: http://*.suite.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "macOS": { "entitlements": "Entitlements.plist" },
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "resources": {
+      "../docs/OMP-AXE-CORE-NOTICE-CORRECTION.md": "notices/OMP-AXE-CORE-NOTICE-CORRECTION.md",
+      "../resources/library/": "library/",
+      "../docs/TOOL-VIEWS-NOTICE.md": "notices/TOOL-VIEWS-NOTICE.md",
+      "../docs/GIT-NOTICE.md": "notices/GIT-NOTICE.md",
+      "../docs/FONTS-NOTICE.md": "notices/FONTS-NOTICE.md",
+      "../docs/OFFICE-NOTICE.md": "notices/OFFICE-NOTICE.md"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

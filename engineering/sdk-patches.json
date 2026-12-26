@@ -1,0 +1,24 @@
+{
+  "about": "Files of the vendored engine SDK that we changed on purpose. verify-vendor accepts exactly these contents, on top of exactly these upstream files; any other change fails. On a pin bump apply each change again or drop it.",
+  "files": {
+    "src/client.rs": {
+      "upstreamGitBlobSha1": "2b3d94caa5b2c297c7255a75411bd03a24facb04",
+      "patchedGitBlobSha1": "c5a2f4045051d0e4fbfadd9453d8835904b43eeb",
+      "why": "The reader uses frame::parse_frame, so one reply it cannot parse fails that call and not the connection; Client::call_within gives a long command its own deadline; send_value answers a question the wire types could not read; prompt_and_wait_noting says when the engine has taken a message, so that a Stop can be asked again behind it; prompt_and_wait does not keep the pieces of a message (H14).",
+      "commits": [
+        "f55d9b9",
+        "2588e17",
+        "fe6b37e5",
+        "b9ef27eb"
+      ]
+    },
+    "src/frame.rs": {
+      "upstreamGitBlobSha1": "120ba8ff1cb255ade361587cdb575f74363d0bcc",
+      "patchedGitBlobSha1": "74a271d2100ad66f1ee615fdedd790b9975a0ba7",
+      "why": "parse_frame: a reply nested deeper than the JSON reader's limit is skipped with a plain error for its own call (get_tree on a long chat closed the connection).",
+      "commits": [
+        "f55d9b9"
+      ]
+    }
+  }
+}

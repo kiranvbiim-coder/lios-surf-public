@@ -1,0 +1,12 @@
+[package]
+name = "lios-listen"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Records the microphone to a file (docs/M-MICROPHONE.md)"
+
+[dependencies]
+
+# The server that compile-checks has no sound libraries; the app is built for these two.
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+cpal = "=0.18.2"

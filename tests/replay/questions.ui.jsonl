@@ -1,0 +1,19 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":5}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":357}
+{"event":{"kind":"commandsChanged"},"t":391}
+{"event":{"dialog":{"details":["the usual one","twice as large"],"initialIndex":1,"marker":"radio","options":["A4","A3"],"title":"Which paper?","type":"select"},"id":"id3","kind":"dialog"},"t":409}
+{"event":{"dialog":{"message":"Twelve pages go to the printer in the office.","title":"Print now?","type":"confirm"},"id":"id4","kind":"dialog"},"t":426}
+{"event":{"dialog":{"placeholder":"a name","secret":false,"title":"Who is it for?","type":"input"},"id":"id5","kind":"dialog"},"t":437}
+{"event":{"dialog":{"placeholder":"","secret":true,"title":"The code of the printer","type":"input"},"id":"id6","kind":"dialog"},"t":448}
+{"event":{"dialog":{"prefill":"With best wishes","title":"A word for the cover","type":"editor"},"id":"id7","kind":"dialog"},"t":461}
+{"event":{"dialog":{"questions":[{"header":"Sides","id":"id9","multi":false,"options":[{"label":"One"},{"description":"saves paper","label":"Two"}],"question":"One side or two?","recommended":1},{"id":"id10","multi":true,"options":[{"label":"Staple"},{"label":"Holes"}],"question":"What else?"}],"type":"ask"},"id":"id8","kind":"dialog"},"t":476}
+{"event":{"kind":"progress","level":"info","message":"Paper A3, print true, for Asha, code of 4 letters, \"With best wishes, and thank you\", Two; Staple and Holes"},"t":487}
+{"event":{"dialog":{"message":"This question ends by itself.","timeoutMs":1500,"title":"Still there?","type":"confirm"},"id":"id12","kind":"dialog"},"t":487}
+{"event":{"id":"id12","kind":"dialogClosed"},"t":1987}
+{"event":{"dialog":{"options":["Upper","Lower"],"timeoutMs":1500,"title":"Which tray?","type":"select"},"id":"id14","kind":"dialog"},"t":1987}
+{"event":{"id":"id14","kind":"dialogClosed"},"t":3489}
+{"event":{"dialog":{"questions":[{"id":"id17","multi":false,"options":[{"label":"1"},{"label":"2"}],"question":"How many copies?","recommended":0}],"timeoutMs":1500,"type":"ask"},"id":"id16","kind":"dialog"},"t":3489}
+{"event":{"id":"id16","kind":"dialogClosed"},"t":4990}
+{"event":{"kind":"progress","level":"warning","message":"Nobody answered: false, undefined, 1"},"t":4990}
+{"event":{"error":null,"id":"id20","kind":"promptResult","settled":true,"status":"completed"},"t":4990}
+{"event":{"kind":"closed"},"t":4990}

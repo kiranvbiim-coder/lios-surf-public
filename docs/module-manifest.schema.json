@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/lios-module-1.json",
+  "title": "LiOS module manifest (module.json), format 1",
+  "description": "A module is a folder <app data>/modules/<id>/ containing module.json. Unknown fields are rejected at every level.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "version",
+    "publisher",
+    "servers"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1,
+      "description": "Manifest format. Always 1 for this version."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+      "description": "Stable identifier; must equal the folder name."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Shown to the person."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-.+)?$",
+      "description": "major.minor.patch, optional -prerelease."
+    },
+    "description": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "minAppVersion": {
+      "type": "string",
+      "description": "The oldest LiOS Pi that can run this module (major.minor.patch)."
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the module may reach. Shown at install; enforced by the host as it grows.",
+      "properties": {
+        "network": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Host names (data.sec.gov, *.example.com). Empty or missing: no network."
+        },
+        "files": {
+          "enum": [
+            "none",
+            "module-data",
+            "project"
+          ],
+          "description": "none: its own folder only (replaced on update); module-data: also a data folder that survives updates and removal, passed as LIOS_MODULE_DATA; project: also the open project."
+        },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]{1,80}$"
+          },
+          "description": "Names of secrets (API keys) it asks for."
+        }
+      }
+    },
+    "licence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "free",
+            "licensed"
+          ],
+          "description": "free: included with the app; licensed: needs a licence file, checked offline."
+        },
+        "product": {
+          "type": "string",
+          "description": "Product name in the licence file; required when kind is licensed."
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "description": "How the window words each tool's work and result, keyed by the tool's own name. Optional.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "maxLength": 60, "description": "What the tool does, as a noun phrase: Bond price." },
+          "headline": {
+            "type": "array",
+            "maxItems": 4,
+            "description": "Result fields shown first; the rest go under More detail.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["field", "label"],
+              "properties": {
+                "field": { "type": "string" },
+                "label": { "type": "string", "maxLength": 40 },
+                "unit": { "type": "string", "maxLength": 30 },
+                "decimals": { "type": "integer", "minimum": 0, "maximum": 8 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "description": "Contract v2: what each tool does to the person's things, keyed by the tool's own name, or prefix* for a family, or * for the rest. A Suite without this block is contract v1 and every tool is treated as a change that reaches outside the computer.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "access": { "enum": ["read", "write"], "description": "read looks only; write changes things. Missing = write." },
+          "reach": { "enum": ["local", "network", "outside-world"], "description": "How far it reaches with the person's data. Missing = outside-world." },
+          "confirm": { "type": "string", "description": "The approval card text for a change, filled from the arguments: Create invoice for {client.label}, {amount}." },
+          "doing": { "type": "string", "description": "Shown while it runs: Working out the bond price." },
+          "done": { "type": "string", "description": "Shown after it ran: Worked out the bond price." },
+          "examples": { "type": "array", "items": { "type": "string" }, "description": "Requests a person could type." },
+          "when": { "type": "string", "maxLength": 120, "description": "The ways a person asks for what this tool does, in their own words: DCF, discounted cash flow, enterprise value. The host tells the AI 'Use <Suite> for: ...' from these." },
+          "affects": { "type": "array", "items": { "type": "string" }, "description": "What a change touches: [\"invoice\"]." },
+          "undo": {
+            "description": "Required on every write tool: none, a version restore, or a tool that takes it back (declared in tools, and itself a write).",
+            "oneOf": [
+              { "const": "none" },
+              { "type": "object", "additionalProperties": false, "required": ["restore"], "properties": { "restore": { "type": "string" } } },
+              { "type": "object", "additionalProperties": false, "required": ["tool"], "properties": { "tool": { "type": "string" }, "args": {}, "until": { "type": "string" } } }
+            ]
+          }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Requests that show what the Suite is for (the empty-state suggestions)."
+    },
+    "provides": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}(\\.[a-z0-9][a-z0-9-]{0,39})+$", "maxLength": 60 },
+      "description": "Capabilities this Suite is the one provider of (notes.store). If another enabled Suite already provides one, this Suite cannot be switched on and the person is told why, with a 'Use this one instead' swap; the first keeps it. The finance. family is kept for the Suite whose id is finance: any other package that claims one fails conform."
+    },
+    "screens": {
+      "type": "array",
+      "description": "The Suite's own screens and what each lets a person do. Every action names the tool the AI would use for the same thing, or says in plain words why only a person may. A screen can never do what no tool can.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+          "title": { "type": "string", "minLength": 1, "description": "What a person calls the screen: Invoices." },
+          "panel": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["entry"],
+            "description": "A page the host shows beside the chat for this screen, as a tab named by the screen's title. It runs in a sandbox with no network and no access to the app, and can only ask the host to run this screen's actions' tools, through the same checks, approval cards, Pause AI and audit as the AI. Optional: a screen without one is unchanged. At most 4 per Suite.",
+            "properties": {
+              "entry": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+\\.html?$", "description": "The page, relative to the Suite's folder and inside a sub-folder of it (panel/index.html). Only that sub-folder is ever shown; no '..', no leading slash." }
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "title"],
+              "oneOf": [ { "required": ["tool"] }, { "required": ["humanOnly"] } ],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+                "title": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The button words, in plain words: New invoice." },
+                "tool": { "type": "string", "description": "A tool declared in tools (no wildcards)." },
+                "humanOnly": { "type": "string", "minLength": 1, "maxLength": 160, "description": "Why no tool may do this, one sentence in plain words (no tool names, code, paths or machinery words): Only the client can accept a quote." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "secrets": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Keys the Suite needs the person to give it (an API key). Saved only in the computer's password store (never a file, never the AI's view); the Suite's server receives each as the environment variable named by id when it starts. A required key that is not saved means the Suite is not started and the Suites screen says 'Needs a key'.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9_]{1,80}$", "description": "The environment variable name: NOTES_API_KEY. Not a name the app uses itself (PATH, HOME, LIOS_*), not set in a server's env, listed once." },
+          "label": { "type": "string", "minLength": 1, "maxLength": 80, "description": "What a person calls it: Notes service key." },
+          "help": { "type": "string", "maxLength": 300, "description": "Where to find it, one sentence." },
+          "required": { "type": "boolean", "description": "Default true. false: the Suite works without it."
+            },
+            "agree": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Words the person must tick before the key can be saved: My plan is a paid one. One line."
+            }
+        }
+      }
+    },
+    "warm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command"],
+      "description": "First-run preparation, run after the person said yes (never before). Each worker gets two extra arguments: its index and the number of workers.",
+      "properties": {
+        "command": { "type": "string" },
+        "args": { "type": "array", "items": { "type": "string" } },
+        "env": { "type": "object", "additionalProperties": { "type": "string" } },
+        "workers": { "type": "integer", "minimum": 1, "maximum": 6 }
+      }
+    },
+    "servers": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Tool servers (MCP over stdio) the host starts for the engine. The AI sees their tools as ordinary tools named mcp__<module>_<server>_<tool>. Keep a server at 12 tools or fewer so they stay typed tools.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "command"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+          },
+          "command": {
+            "type": "string",
+            "description": "A program on PATH, or ./path inside the module folder."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Arguments; a value starting with ./ is a file in the module folder."
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Extra environment. Names starting LIOS_MODULE_, LIOS_FROM_ or LIOS_TO_ are set by the app and may not be used."
+          }
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command"
+      ],
+      "description": "Run once when an update replaces an older version, before the new version goes live. The data folder is backed up first; if this fails or runs out of time, the update is undone and the data restored. Receives LIOS_FROM_VERSION, LIOS_TO_VERSION and LIOS_MODULE_DATA.",
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600,
+          "description": "Default 120."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schema": 1,
+      "id": "finance",
+      "name": "LiOS Finance",
+      "version": "0.1.0",
+      "description": "Valuation, risk, portfolio and fixed-income calculations, and SEC EDGAR data.",
+      "publisher": "Example Company",
+      "minAppVersion": "0.1.0",
+      "permissions": {
+        "network": [
+          "data.sec.gov",
+          "www.sec.gov",
+          "efts.sec.gov"
+        ],
+        "files": "module-data",
+        "secrets": []
+      },
+      "licence": {
+        "kind": "free"
+      },
+      "tools": {
+        "bond_price": { "access": "read", "reach": "local", "doing": "Working out the bond price", "done": "Worked out the bond price" },
+        "save_note": {
+          "access": "write",
+          "reach": "local",
+          "confirm": "Save the note {title}",
+          "affects": ["document"],
+          "undo": { "tool": "delete_note", "args": { "id": "$result.id" } },
+          "examples": ["Save a note called Call Acme"]
+        },
+        "delete_note": { "access": "write", "reach": "local", "undo": "none" }
+      },
+      "provides": ["notes.store"],
+      "secrets": [
+        { "id": "FMP_API_KEY", "label": "Market data key", "help": "Copy it from your market data account, under Developer settings." }
+      ],
+      "screens": [
+        { "id": "notes", "title": "Notes", "panel": { "entry": "panel/index.html" }, "actions": [
+          { "id": "save-note", "title": "Save note", "tool": "save_note" },
+          { "id": "accept-terms", "title": "Accept the terms", "humanOnly": "Only the person can accept terms." }
+        ] }
+      ],
+      "examples": ["What is the price of a 5 year 4% bond yielding 5%?"],
+      "warm": { "command": "./bin/warm", "workers": 2 },
+      "display": {
+        "save_note": { "title": "Save a note" },
+        "delete_note": { "title": "Delete a note" },
+        "bond_price": {
+          "title": "Bond price",
+          "headline": [
+            { "field": "cleanPricePct", "label": "Price", "unit": "% of face value", "decimals": 2 }
+          ]
+        }
+      },
+      "servers": [
+        {
+          "name": "calc",
+          "command": "./runtime/bin/python",
+          "args": [
+            "./server/server.py"
+          ]
+        },
+        {
+          "name": "data",
+          "command": "./bin/lios-finance-data",
+          "env": {
+            "LIOS_SEC_IDENTITY": ""
+          }
+        }
+      ],
+      "migration": {
+        "command": "./bin/migrate",
+        "args": [
+          "--quiet"
+        ],
+        "timeoutSeconds": 120
+      }
+    }
+  ]
+}

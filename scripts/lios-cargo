@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs a command under the one-build-at-a-time lock with every worktree building into the main checkout's target folder (disk is tight).
+# Usage: sh scripts/lios-cargo cargo test -p lios-engine --lib
+main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+[ -n "$main" ] || { echo "not inside a git checkout" >&2; exit 2; }
+export CARGO_TARGET_DIR="$main/target"
+# Said to the build script, which refuses a shipping build without the lock.
+export LIOS_BUILD_LOCK=held
+# Our own crates have the same name and hash in every worktree, and cargo judges by file times: without this a test here could be linked with the code of
+# another worktree and be green for the wrong code. When the worktree is another one than last time, our crates are built anew (the others stay).
+exec lockf /tmp/lios-build.lock sh -c '
+  here=$(git rev-parse --show-toplevel); last="$CARGO_TARGET_DIR/.last-worktree"
+  if [ "$(cat "$last" 2>/dev/null)" != "$here" ]; then
+    rm -rf "$CARGO_TARGET_DIR"/*/.fingerprint/lios-* "$CARGO_TARGET_DIR"/*/.fingerprint/omp-*
+    mkdir -p "$CARGO_TARGET_DIR"; printf %s "$here" > "$last"
+  fi
+  exec "$@"' lios-cargo "$@"

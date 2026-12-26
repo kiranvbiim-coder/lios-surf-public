@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "windows-title-bar",
+  "description": "Windows only: the title bar is drawn by the app, so its three buttons and the snap area over the middle one need these.",
+  "windows": ["main"],
+  "platforms": ["windows"],
+  "permissions": ["core:window:allow-minimize", "core:window:allow-toggle-maximize", "core:window:allow-close", "snap-layout:default"]
+}

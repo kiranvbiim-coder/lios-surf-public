@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; }
+body { margin: 0; padding: 14px; background: var(--lios-bg, #fff); color: var(--lios-text, #16181d); font: 13px/1.4 -apple-system, system-ui, sans-serif; }
+h1 { font-size: 16px; margin: 0 0 10px; }
+ul { list-style: none; margin: 0 0 12px; padding: 0; border: 1px solid var(--lios-line, #e6e8ec); border-radius: 10px; background: var(--lios-surface, #f7f8fa); }
+li { padding: 8px 10px; border-bottom: 1px solid var(--lios-line, #e6e8ec); }
+li:last-child { border-bottom: 0; }
+.quiet { color: var(--lios-muted, #5e6470); }
+.row { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--lios-line-strong, #d3d6dc); border-radius: 8px; background: var(--lios-bg, #fff); color: inherit; font: inherit; }
+button { padding: 7px 12px; border: 0; border-radius: 8px; background: var(--lios-accent, #2457d6); color: var(--lios-accent-text, #fff); font: inherit; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }

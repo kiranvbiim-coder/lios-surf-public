@@ -1,0 +1,76 @@
+/* Steps, questions, files, changes, tips (work.tsx). */
+.k-figure { font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--size-label); line-height: 16px; font-weight: var(--weight-figures); font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+
+.k-step { position: relative; min-width: 0; border-radius: var(--radius-lg); }
+.k-step-line { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-3); width: 100%; min-height: var(--row-h); padding: 6px 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-secondary); font-size: var(--size-step); line-height: 1.42; letter-spacing: 0; text-align: left; cursor: default; }
+.k-step-title { min-width: 0; overflow-wrap: anywhere; }
+button.k-step-line:hover, .k-step[data-open] > .k-step-line { color: var(--text-primary); }
+.k-step-line:focus-visible { outline-offset: 3px; }
+.k-step-line > .k-figure { color: var(--text-muted); font-size: var(--size-time); }
+.k-step-word { margin-left: var(--space-2); color: var(--text-muted); font-size: var(--size-label); }
+/* The sign turns into an arrow where a press opens something. */
+.k-step-sign { display: grid; place-items: center; width: 16px; height: 16px; }
+.k-step-sign > * { grid-area: 1 / 1; transition: opacity var(--dur-press) ease-out, transform var(--dur-snappy) var(--spring-snappy); }
+.k-step-sign > .k-turns { opacity: 0; }
+button.k-step-line:is(:hover, :focus-visible, [aria-expanded="true"]) .k-step-sign > .k-turns { opacity: 1; }
+button.k-step-line:is(:hover, :focus-visible, [aria-expanded="true"]) .k-step-sign > :not(.k-turns):not(:only-child) { opacity: 0; }
+button.k-step-line[aria-expanded="true"] .k-turns { transform: rotate(90deg); }
+.k-step.s-failed > .k-step-line > .k-step-sign { color: var(--status-danger-fg); }
+.k-step.s-waits > .k-step-line > .k-step-sign { color: var(--ask-fg); }
+.k-step.s-next > .k-step-line { color: var(--text-muted); }
+.k-still { width: 7px; height: 7px; border-radius: var(--radius-full); box-shadow: 0 0 0 1px var(--border-control); }
+.k-live { width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--light); box-shadow: 0 0 12px 2px var(--light-ring); }
+.k-step > .k-step-live { margin: -4px 0 6px 28px; overflow: hidden; color: var(--text-muted); font-family: var(--font-mono); font-size: var(--size-kicker); line-height: 18px; letter-spacing: 0; text-overflow: ellipsis; white-space: nowrap; }
+.k-step.s-failed > .k-step-live { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-ui); font-size: var(--size-label); white-space: normal; overflow-wrap: anywhere; }
+.k-step-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin: var(--space-1) 0 var(--space-3) 28px; }
+.k-step.s-group > .k-step-in { gap: 0; margin-bottom: 0; }
+.k-step-ends { display: flex; flex-wrap: wrap; align-items: center; margin: -4px 0 var(--space-1) 20px; }
+.k-step-ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2) 28px; font-size: var(--size-label); line-height: 18px; }
+.k-step-ask p { flex: 1 0 100%; margin: 0; }
+.k-result .k-step-ask { margin-left: 0; }
+
+/* The one that runs. */
+.k-step.s-running { margin: var(--space-2) 0; padding: 9px 18px; background: var(--glass-run); }
+.k-step.s-running > .k-step-line { grid-template-columns: minmax(0, 1fr) auto; min-height: 34px; color: var(--text-primary); font-size: var(--size-body); font-weight: var(--weight-label); }
+.k-step.s-running > .k-step-line > .k-step-sign { display: none; }
+.k-step.s-running > .k-step-line > .k-figure { color: var(--light); }
+.k-step.s-running > :is(p.k-step-live, .k-step-in, .k-step-ends) { margin-left: 0; }
+/* ---- A question: amber glass, the only amber there is */
+.k-question { container-type: inline-size; border-radius: var(--radius-xl); background: var(--glass-ask); box-shadow: var(--glass-ask-glow), 0 0 0 1px var(--glass-ask-edge); }
+.k-question-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: 22px; }
+.k-question h3 { margin: 0; font-size: clamp(var(--size-lead), 6.6cqi, var(--size-title)); line-height: 1.217; font-weight: var(--weight-label); letter-spacing: -.028em; text-wrap: balance; overflow-wrap: anywhere; }
+.k-grave { display: flex; align-items: center; gap: 6px; margin: 0 0 calc(-1 * var(--space-1)); color: var(--ask-fg); font-size: var(--size-label); line-height: 18px; font-weight: var(--weight-strong); }
+.k-question.lost { box-shadow: 0 0 0 1px var(--status-danger-fg); }
+.k-question.lost .k-grave { color: var(--status-danger-fg); }
+.k-exact { max-height: 176px; margin: 0; padding: 10px var(--space-3); overflow: auto; overscroll-behavior: contain; border-radius: var(--radius-md); background: var(--bg-canvas); box-shadow: 0 0 0 1px var(--border-subtle); color: var(--text-primary); font-family: var(--font-mono); font-size: var(--size-kicker); line-height: 18px; font-weight: var(--weight-code); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.k-exact .prompt-label { color: var(--text-muted); }
+.k-back { margin: 0; color: var(--text-ask); font-size: var(--size-label); line-height: 1.42; }
+.k-question .k-actions { margin-top: 6px; }
+.k-question .k-actions > .k-button.quiet { margin-left: -12px; }
+.k-question .k-button.quiet { color: var(--text-ask); }
+.k-question .k-button.quiet:hover { color: var(--text-primary); }
+
+
+
+.k-diff { margin: 0; border-radius: var(--radius-lg); background: var(--bg-canvas); box-shadow: 0 0 0 1px var(--border-subtle); overflow: hidden; }
+.k-diff > figcaption { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 var(--space-4); border-bottom: 1px solid var(--border-subtle); background: var(--bg-elevated); font-size: var(--size-label); }
+.k-diff > figcaption > .icon { color: var(--text-secondary); }
+.k-diff > figcaption > strong { font-weight: var(--weight-label); }
+.k-diff > figcaption > span { color: var(--text-secondary); }
+.k-diff-lines { overflow-x: auto; font-family: var(--font-mono); font-size: var(--size-code); line-height: 1.42; letter-spacing: 0; }
+.k-diff-lines > div { display: grid; grid-template-columns: 44px 20px max-content; min-width: max-content; padding-right: var(--space-4); }
+.k-diff-lines > div > span:first-child { padding-right: var(--space-3); text-align: right; color: var(--text-muted); user-select: none; }
+.k-diff-lines code { white-space: pre; }
+.k-diff-lines > .added { background: var(--diff-added); } .k-diff-lines > .removed { background: var(--diff-removed); }
+.k-diff-lines:focus-visible { outline-offset: -2px; }
+
+.k-tip { position: fixed; display: flex; width: max-content; z-index: var(--z-note); height: 28px; padding: 0 10px; border-radius: var(--radius-md); background: var(--text-primary); color: var(--bg-stage); font-size: var(--size-small); line-height: 1.55; font-weight: var(--weight-label); letter-spacing: 0; white-space: nowrap; pointer-events: none; animation: k-veil var(--dur-press) linear; }
+.k-tip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.k-source { padding: 0 0 1px; border: 0; border-bottom: 1px dashed var(--border-control); border-radius: 0; background: none; color: inherit; font-variant-numeric: tabular-nums; cursor: default; }
+.k-source:hover { border-bottom-style: solid; border-bottom-color: currentColor; }
+
+@media (forced-colors: active) {
+  .k-exact, .k-question, .k-step.s-running, .k-diff, .k-tip { border: 1px solid transparent; }
+  .k-live, .k-beam::before { forced-color-adjust: none; background: Highlight; }
+}
+

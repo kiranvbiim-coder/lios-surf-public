@@ -1,0 +1,4 @@
+/* Placement only: the look is the kit's. */
+.link-offers { position: fixed; left: var(--s4); bottom: var(--s4); z-index: var(--z-note); display: grid; gap: var(--s2); justify-items: start; max-width: min(360px, 90vw); }
+.link-offers > .k-notice, .link-add { background: var(--surface); box-shadow: var(--shadow-float); }
+.link-add { display: grid; gap: var(--s2); padding: var(--s3); border-radius: var(--r-control); }

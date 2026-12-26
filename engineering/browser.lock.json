@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "note": "The hidden browser (Chrome for Testing) LiOS fetches into its own folder after the person's yes (video_tool.rs); the engine is pointed at it, so it fetches none itself. The version is the one of the engine's puppeteer (25.18.1); renew both together. SHA-256 and size were taken on 26 Dec 2026 from each file as fetched, its MD5 matching the one Google states for it. Windows on arm64 takes the x64 build.",
+  "version": "157.0.8103.78",
+  "source": "https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.78",
+  "builds": [
+    { "os": "macos", "arch": "aarch64", "file": "mac-arm64/chrome-mac-arm64.zip", "size": 196634479, "sha256": "bf3b49d0fe62a62397e98641aa736ef813c46014f03ec13d4913442e6966c7fc" },
+    { "os": "macos", "arch": "x86_64", "file": "mac-x64/chrome-mac-x64.zip", "size": 207246731, "sha256": "8f9590a4e011ba4ea135f50c711f8bf2c7f32b1fac20de68d1b85f010f095ab3" },
+    { "os": "linux", "arch": "x86_64", "file": "linux64/chrome-linux64.zip", "size": 203266906, "sha256": "9223832977a13db3646201b1341c1f9cf08afa3ceae92540116d7b0c062364fb" },
+    { "os": "linux", "arch": "aarch64", "file": "linux-arm64/chrome-linux-arm64.zip", "size": 203144198, "sha256": "f354d666822a11d8fe99e923c44be77dd226fab2750c5b5947e6318818bf10f1" },
+    { "os": "windows", "arch": "x86_64", "file": "win64/chrome-win64.zip", "size": 209854321, "sha256": "5f6ec40206407112702e163bf694d07f9fdc8ccbd346c70ce61fa62f716493f9" },
+    { "os": "windows", "arch": "aarch64", "file": "win64/chrome-win64.zip", "size": 209854321, "sha256": "5f6ec40206407112702e163bf694d07f9fdc8ccbd346c70ce61fa62f716493f9" }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "id": "example",
+  "name": "Example module",
+  "version": "0.1.0",
+  "publisher": "Your Company",
+  "minAppVersion": "0.1.0",
+  "description": "A small notes Suite that shows every part of the module contract.",
+  "permissions": {
+    "network": [],
+    "files": "module-data",
+    "secrets": []
+  },
+  "licence": {
+    "kind": "free"
+  },
+  "servers": [
+    {
+      "name": "tools",
+      "command": "python3",
+      "args": [
+        "./server/server.py"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  ],
+  "provides": [
+    "example.notes"
+  ],
+  "tools": {
+    "add": {
+      "access": "read",
+      "reach": "local",
+      "doing": "Adding the numbers",
+      "done": "Added the numbers",
+      "examples": [
+        "What is 1234.5 plus 6789.25?"
+      ]
+    },
+    "find_notes": {
+      "access": "read",
+      "reach": "local",
+      "doing": "Looking through your notes",
+      "done": "Looked through your notes",
+      "examples": [
+        "What notes do I have about Acme?"
+      ]
+    },
+    "add_note": {
+      "access": "write",
+      "reach": "local",
+      "confirm": "Save a note called {title}",
+      "doing": "Saving the note",
+      "done": "Saved the note",
+      "affects": [
+        "note"
+      ],
+      "undo": {
+        "tool": "remove_note",
+        "args": {
+          "id": "$result.id"
+        }
+      },
+      "examples": [
+        "Save a note called Call Acme about the renewal"
+      ]
+    },
+    "remove_note": {
+      "access": "write",
+      "reach": "local",
+      "confirm": "Remove a note",
+      "doing": "Removing the note",
+      "done": "Removed the note",
+      "affects": [
+        "note"
+      ],
+      "undo": "none"
+    }
+  },
+  "display": {
+    "add": {
+      "title": "Sum of two numbers",
+      "headline": [
+        {
+          "field": "sum",
+          "label": "Sum",
+          "decimals": 2
+        }
+      ]
+    },
+    "find_notes": {
+      "title": "Find notes"
+    },
+    "add_note": {
+      "title": "Save a note"
+    },
+    "remove_note": {
+      "title": "Remove a note"
+    }
+  },
+  "examples": [
+    "What is 1234.5 plus 6789.25?",
+    "Save a note called Call Acme about the renewal",
+    "What notes do I have about Acme?"
+  ],
+  "screens": [
+    {
+      "id": "notes",
+      "title": "Notes",
+      "actions": [
+        {
+          "id": "new-note",
+          "title": "New note",
+          "tool": "add_note"
+        },
+        {
+          "id": "find-notes",
+          "title": "Find a note",
+          "tool": "find_notes"
+        },
+        {
+          "id": "share-notes",
+          "title": "Share my notes",
+          "humanOnly": "Only the person can decide to share their notes outside this computer."
+        }
+      ]
+    }
+  ]
+}

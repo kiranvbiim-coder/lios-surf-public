@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "ledger-v1",
+  "name": "Ledger (contract v1)",
+  "version": "0.1.0",
+  "description": "Frozen: a manifest written before the tools block existed (contract v1). The host must keep reading it, treating every tool as a change that reaches outside the computer.",
+  "publisher": "Limuria Intelligence LLP",
+  "minAppVersion": "0.1.0",
+  "permissions": { "network": ["data.sec.gov"], "files": "module-data", "secrets": [] },
+  "licence": { "kind": "free" },
+  "display": {
+    "bond_price": {
+      "title": "Bond price",
+      "headline": [ { "field": "cleanPricePct", "label": "Price", "unit": "% of face value", "decimals": 2 } ]
+    }
+  },
+  "servers": [
+    { "name": "calc", "command": "./runtime/bin/python", "args": ["./server/server.py"] }
+  ]
+}

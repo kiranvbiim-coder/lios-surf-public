@@ -1,0 +1,21 @@
+# The desktop-control helper: a program of its own, started beside the app, with its own lock file. The app never links it and it never opens a network connection.
+# Mouse, keyboard, window and accessibility calls are cua's (MIT), at one pinned commit; only these two of its crates are used.
+[package]
+name = "lios-desk"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+lios-desk-rules = { path = "../lios-desk-rules" }
+serde_json = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+base64 = "0.22"
+core-foundation = "0.10"
+libc = "0.2"
+security-framework = "3"
+platform-macos = { git = "https://github.com/trycua/cua", rev = "e3120f6f1cf15e0a6e91f2fe3755686135a92610" }
+cua-driver-core = { git = "https://github.com/trycua/cua", rev = "e3120f6f1cf15e0a6e91f2fe3755686135a92610" }
+
+[workspace]

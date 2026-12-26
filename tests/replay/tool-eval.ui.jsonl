@@ -1,0 +1,89 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":3}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":105}
+{"event":{"kind":"commandsChanged"},"t":105}
+{"event":{"kind":"agentStart"},"t":2025}
+{"event":{"args":"code:\n\nrows = [(\"Copper\", 9812, 1.2),","done":false,"id":"id4","kind":"toolDraft","name":"eval"},"t":2076}
+{"event":{"args":"code:\n\nrows = [(\"Copper\", 9812, 1.2), (\"Zinc\", 2730, -0.4), (\"Nickel\", 15120, 0.3)]\nprint(\"Metal    Price  Week\")\nfor name, price, week in rows:\n    print(f\"{name:<8} {price:>6}","done":false,"id":"id4","kind":"toolDraft","name":"eval"},"t":2176}
+{"event":{"args":"code:\n\nrows = [(\"Copper\", 9812, 1.2), (\"Zinc\", 2730, -0.4), (\"Nickel\", 15120, 0.3)]\nprint(\"Metal    Price  Week\")\nfor name, price, week in rows:\n    print(f\"{name:<8} {price:>6} {week:>5}%\")\nsum(price for _, price, _ in rows) / len(rows)\n\nlanguage: py\ntitle: Average","done":false,"id":"id4","kind":"toolDraft","name":"eval"},"t":2308}
+{"event":{"args":"code:\n\nrows = [(\"Copper\", 9812, 1.2), (\"Zinc\", 2730, -0.4), (\"Nickel\", 15120, 0.3)]\nprint(\"Metal    Price  Week\")\nfor name, price, week in rows:\n    print(f\"{name:<8} {price:>6} {week:>5}%\")\nsum(price for _, price, _ in rows) / len(rows)\n\nlanguage: py\ntitle: Average price","done":true,"id":"id4","kind":"toolDraft","name":"eval"},"t":2308}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"eval","view":{"args":{"code":"\nrows = [(\"Copper\", 9812, 1.2), (\"Zinc\", 2730, -0.4), (\"Nickel\", 15120, 0.3)]\nprint(\"Metal    Price  Week\")\nfor name, price, week in rows:\n    print(f\"{name:<8} {price:>6} {week:>5}%\")\nsum(price for _, price, _ in rows) / len(rows)\n","language":"py","title":"Average price"}}},"t":2316}
+{"event":{"dialog":{"detail":"Allow tool: eval\nLanguage: python\nCode:\n\nrows = [(\"Copper\", 9812, 1.2), (\"Zinc\", 2730, -0.4), (\"Nickel\", 15120, 0.3)]\nprint(\"Metal    Price  Week\")\nfor name, price, week in rows:\n    print(f\"{name:<8} {price:>6} {week:>5}%\")\nsum(price for _, price, _ in rows) / len(rows)\n","options":["Approve","Approve eval for this session","Deny"],"tool":"eval","toolCallId":"id4","type":"approval"},"id":"id7","kind":"dialog"},"t":2317}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"","type":"text"}],"details":{"cells":[{"code":"\nrows = [(\"Copper\", 9812, 1.2), (\"Zinc\", 2730, -0.4), (\"Nickel\", 15120, 0.3)]\nprint(\"Metal    Price  Week\")\nfor name, price, week in rows:\n    print(f\"{name:<8} {price:>6} {week:>5}%\")\nsum(price for _, price, _ in rows) / len(rows)\n","index":0,"language":"python","output":"","status":"running","title":"Average price"}],"language":"python","languages":["python"]},"isError":false}}},"t":2434}
+{"event":{"id":"id4","kind":"toolUpdate","view":{"result":{"content":[{"text":"Metal    Price  Week\nCopper     9812   1.2%\nZinc       2730  -0.4%\nNickel    15120   0.3%\n9220.666666666666\n","type":"text"}],"details":{"cells":[{"code":"\nrows = [(\"Copper\", 9812, 1.2), (\"Zinc\", 2730, -0.4), (\"Nickel\", 15120, 0.3)]\nprint(\"Metal    Price  Week\")\nfor name, price, week in rows:\n    print(f\"{name:<8} {price:>6} {week:>5}%\")\nsum(price for _, price, _ in rows) / len(rows)\n","index":0,"language":"python","output":"Metal    Price  Week\nCopper     9812   1.2%\nZinc       2730  -0.4%\nNickel    15120   0.3%\n9220.666666666666\n","status":"running","title":"Average price"}],"language":"python","languages":["python"]},"isError":false}}},"t":2724}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"eval","view":{"result":{"content":[{"text":"Metal    Price  Week\nCopper     9812   1.2%\nZinc       2730  -0.4%\nNickel    15120   0.3%\n9220.666666666666","type":"text"}],"details":{"cells":[{"code":"\nrows = [(\"Copper\", 9812, 1.2), (\"Zinc\", 2730, -0.4), (\"Nickel\", 15120, 0.3)]\nprint(\"Metal    Price  Week\")\nfor name, price, week in rows:\n    print(f\"{name:<8} {price:>6} {week:>5}%\")\nsum(price for _, price, _ in rows) / len(rows)\n","durationMs":342,"exitCode":0,"index":0,"language":"python","output":"Metal    Price  Week\nCopper     9812   1.2%\nZinc       2730  -0.4%\nNickel    15120   0.3%\n9220.666666666666","status":"complete","title":"Average price"}],"language":"python","languages":["python"]},"isError":false}}},"t":2730}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":2738}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"Synthetic "},"t":2742}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"reply. "},"t":2758}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"You "},"t":2777}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"said: "},"t":2793}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"<8} "},"t":2811}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"{price:>6} "},"t":2827}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"{week:>5}%\\\")\\nsum(price "},"t":2844}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"for "},"t":2860}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"_, "},"t":2878}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"price, "},"t":2896}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"_ "},"t":2915}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"in "},"t":2932}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"rows) "},"t":2950}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"/ "},"t":2966}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"len(rows)\\n\",\"language\":\"py\",\"title\":\"Average "},"t":2985}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"price\"}"},"t":3023}
+{"event":{"cost":0.0,"elapsedMs":2947,"input":1200,"kind":"turnTook","output":34},"t":3023}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":3024}
+{"event":{"kind":"agentEnd"},"t":3025}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":3029}
+{"event":{"error":null,"id":"id11","kind":"promptResult","settled":true,"status":"completed"},"t":3029}
+{"event":{"kind":"sessionSettled"},"t":3029}
+{"event":{"kind":"agentStart"},"t":3031}
+{"event":{"args":"code: const","done":false,"id":"id13","kind":"toolDraft","name":"eval"},"t":3075}
+{"event":{"args":"code: const prices = [9812, 2730,","done":false,"id":"id13","kind":"toolDraft","name":"eval"},"t":3185}
+{"event":{"args":"code:\nconst prices = [9812, 2730, 15120];\nprint(Math.max(...prices));\nlanguage: js","done":true,"id":"id13","kind":"toolDraft","name":"eval"},"t":3321}
+{"event":{"id":"id13","intent":null,"kind":"toolStart","name":"eval","view":{"args":{"code":"const prices = [9812, 2730, 15120];\nprint(Math.max(...prices));","language":"js"}}},"t":3325}
+{"event":{"dialog":{"detail":"Allow tool: eval\nLanguage: javascript\nCode:\nconst prices = [9812, 2730, 15120];\nprint(Math.max(...prices));","options":["Approve","Approve eval for this session","Deny"],"tool":"eval","toolCallId":"id13","type":"approval"},"id":"id15","kind":"dialog"},"t":3326}
+{"event":{"id":"id13","kind":"toolUpdate","view":{"result":{"content":[{"text":"","type":"text"}],"details":{"cells":[{"code":"const prices = [9812, 2730, 15120];\nprint(Math.max(...prices));","index":0,"language":"js","output":"","status":"running"}],"language":"js","languages":["js"]},"isError":false}}},"t":3379}
+{"event":{"id":"id13","kind":"toolUpdate","view":{"result":{"content":[{"text":"15120\n","type":"text"}],"details":{"cells":[{"code":"const prices = [9812, 2730, 15120];\nprint(Math.max(...prices));","index":0,"language":"js","output":"15120\n","status":"running"}],"language":"js","languages":["js"]},"isError":false}}},"t":3412}
+{"event":{"id":"id13","isError":false,"kind":"toolEnd","name":"eval","view":{"result":{"content":[{"text":"15120","type":"text"}],"details":{"cells":[{"code":"const prices = [9812, 2730, 15120];\nprint(Math.max(...prices));","durationMs":84,"exitCode":0,"index":0,"language":"js","output":"15120","status":"complete"}],"language":"js","languages":["js"]},"isError":false}}},"t":3415}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":3419}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"Synthetic "},"t":3423}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"reply. "},"t":3440}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"You "},"t":3456}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"said: "},"t":3471}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"Please "},"t":3490}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"TOOLCALL:call:eval "},"t":3506}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"{\"code\":\"const "},"t":3525}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"prices "},"t":3543}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"= "},"t":3560}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"[9812, "},"t":3579}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"2730, "},"t":3603}
+{"event":{"kind":"assistantDelta","messageId":"id17","text":"15120];\\nprint(Math.max(...prices));\",\"language\":\"js\"}"},"t":3643}
+{"event":{"cost":0.0,"elapsedMs":607,"input":1200,"kind":"turnTook","output":34},"t":3643}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":3645}
+{"event":{"kind":"agentEnd"},"t":3646}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":3650}
+{"event":{"error":null,"id":"id19","kind":"promptResult","settled":true,"status":"completed"},"t":3650}
+{"event":{"kind":"sessionSettled"},"t":3651}
+{"event":{"kind":"agentStart"},"t":3659}
+{"event":{"args":"code:","done":false,"id":"id21","kind":"toolDraft","name":"eval"},"t":3722}
+{"event":{"args":"code: print(1 / 0)\nlanguage:","done":false,"id":"id21","kind":"toolDraft","name":"eval"},"t":3839}
+{"event":{"args":"code: print(1 / 0)\nlanguage: py","done":true,"id":"id21","kind":"toolDraft","name":"eval"},"t":3839}
+{"event":{"id":"id21","intent":null,"kind":"toolStart","name":"eval","view":{"args":{"code":"print(1 / 0)","language":"py"}}},"t":3841}
+{"event":{"dialog":{"detail":"Allow tool: eval\nLanguage: python\nCode:\nprint(1 / 0)","options":["Approve","Approve eval for this session","Deny"],"tool":"eval","toolCallId":"id21","type":"approval"},"id":"id23","kind":"dialog"},"t":3842}
+{"event":{"id":"id21","kind":"toolUpdate","view":{"result":{"content":[{"text":"Traceback (most recent call last):\n  File \"<cell-5>\", line 1, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n","type":"text"}],"details":{"cells":[{"code":"print(1 / 0)","index":0,"language":"python","output":"Traceback (most recent call last):\n  File \"<cell-5>\", line 1, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n","status":"running"}],"language":"python","languages":["python"]},"isError":false}}},"t":3868}
+{"event":{"id":"id21","isError":true,"kind":"toolEnd","name":"eval","view":{"result":{"content":[{"text":"Traceback (most recent call last):\n  File \"<cell-5>\", line 1, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n\n[exit code 1]","type":"text"}],"details":{"cells":[{"code":"print(1 / 0)","durationMs":24,"exitCode":1,"index":0,"language":"python","output":"Traceback (most recent call last):\n  File \"<cell-5>\", line 1, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero","status":"error"}],"isError":true,"language":"python","languages":["python"]},"isError":true}}},"t":3871}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":3876}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"Synthetic "},"t":3879}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"reply. "},"t":3895}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"You "},"t":3912}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"said: "},"t":3931}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"Please "},"t":3948}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"TOOLCALL:call:eval "},"t":3964}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"{\"code\":\"print(1 "},"t":3983}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"/ "},"t":4000}
+{"event":{"kind":"assistantDelta","messageId":"id25","text":"0)\",\"language\":\"py\"}"},"t":4037}
+{"event":{"cost":0.0,"elapsedMs":382,"input":1200,"kind":"turnTook","output":34},"t":4037}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":4037}
+{"event":{"kind":"agentEnd"},"t":4038}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":4040}
+{"event":{"error":null,"id":"id27","kind":"promptResult","settled":true,"status":"completed"},"t":4041}
+{"event":{"kind":"sessionSettled"},"t":4041}
+{"event":{"kind":"closed"},"t":4041}

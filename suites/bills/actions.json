@@ -1,0 +1,47 @@
+{
+  "list_bills": {
+    "description": "The bills made in this app, newest first: number, client, date, total, tax, paid amount and status. `search` keeps those containing the words.",
+    "list": "/api/bills",
+    "fields": ["id", "invoiceDate", "clientName", "invoiceType", "currency", "totalAmount", "totalTaxAmount", "paidAmount", "status"]
+  },
+  "get_bill": {
+    "description": "One bill in full, by its number (the `id` of list_bills).",
+    "one": "/api/bills",
+    "required": ["id"]
+  },
+  "list_clients": { "description": "Clients. `search` keeps those containing the words.", "list": "/api/clients" },
+  "list_products": { "description": "Products and services.", "list": "/api/products" },
+  "list_expenses": { "description": "Expenses, newest first.", "list": "/api/expenses" },
+  "list_purchases": { "description": "Purchase bills from suppliers, newest first.", "list": "/api/purchases" },
+  "list_receipts": { "description": "Money received from clients.", "list": "/api/receipts" },
+  "list_suppliers": { "description": "Suppliers.", "list": "/api/suppliers" },
+  "save_client": {
+    "description": "Adds a client, or changes one (give its `id`; fields not given stay as they are).",
+    "save": "/api/clients",
+    "args": { "name": "string", "phone": "string", "email": "string", "address": "string", "city": "string", "state": "string", "pin": "string", "gstin": "string" },
+    "required": ["name"]
+  },
+  "save_supplier": {
+    "description": "Adds a supplier, or changes one (give its `id`).",
+    "save": "/api/suppliers",
+    "args": { "name": "string", "phone": "string", "email": "string", "address": "string", "state": "string", "gstin": "string" },
+    "required": ["name"]
+  },
+  "save_product": {
+    "description": "Adds a product or service, or changes one (give its `id`). `rate` is the selling price before tax, `taxPercent` the GST percent.",
+    "save": "/api/products",
+    "args": { "name": "string", "hsn": "string", "unit": "string", "rate": "number", "taxPercent": "number", "kind": "string" },
+    "required": ["name"]
+  },
+  "save_expense": {
+    "description": "Adds an expense, or changes one (give its `id`). `date` is YYYY-MM-DD.",
+    "save": "/api/expenses",
+    "args": { "date": "string", "category": "string", "amount": "number", "vendorName": "string", "vendorGstin": "string", "gstPercent": "number", "invoiceNo": "string", "note": "string", "paymentMode": "string" },
+    "required": ["date", "amount"]
+  },
+  "bin_bill": {
+    "description": "Moves a bill to the app's bin, where it stays 30 days and can be brought back. Nothing is deleted for good here.",
+    "bin": "/api/bills",
+    "required": ["id"]
+  }
+}

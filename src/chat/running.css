@@ -1,0 +1,26 @@
+/* Commands that go on in the background (Running.tsx): over the message box, on a ground of their own, as wide as the message box, with a hairline all round; the chat ends above it. From five on a heading and a scroll of their own after four rows. */
+.running { position: relative; margin: 0 0 8px; padding: 0 14px 0 16px; border-radius: var(--radius-box); background: var(--hud-scrim); box-shadow: 0 0 0 1px var(--border-strong); overflow: hidden; }
+.running h3 { margin: 0; padding: 6px 0 2px 28px; color: var(--text-secondary); font-size: var(--size-label); font-weight: var(--weight-label); line-height: 18px; }
+.running ul { display: grid; max-height: 124px; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.running li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; align-items: center; gap: 0 var(--space-2); min-height: 30px; padding: 2px 0; color: var(--text-secondary); font-size: var(--size-label); }
+.running li > svg { width: 16px; height: 16px; fill: none; stroke: var(--border-control); stroke-width: 2; }
+.running .lit { stroke: var(--light); }
+.running-what { line-height: 18px; overflow-wrap: anywhere; }
+.running code { color: var(--text-primary); font-family: var(--font-mono); font-size: var(--size-code); }
+.running-what > button { max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 18px; text-align: left; text-decoration: none; overflow-wrap: anywhere; }
+.running-what > button:hover, .running-what > button[aria-expanded=true] { color: var(--text-primary); text-decoration: none; }
+.running-what svg { width: 12px; height: 12px; margin-left: var(--space-1); stroke: currentColor; vertical-align: -1px; }
+.running-what > button[aria-expanded=true] svg { transform: rotate(90deg); }
+/* Six lines, always that high; what does not fit goes out at the top, the newest line stays. */
+.running-lines { display: flex; grid-column: 2 / -1; flex-direction: column; justify-content: flex-end; height: 112px; margin: 2px 0 var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--fill-hover); overflow: hidden; }
+.running-lines pre { flex: none; margin: 0; color: var(--text-primary); font-family: var(--font-mono); font-size: var(--size-code); line-height: 17px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.running-lines span { margin: auto 0; }
+.running ul:has(.running-lines) { max-height: 248px; }
+.running time { color: var(--text-secondary); font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--size-kicker); font-variant-numeric: tabular-nums; }
+.running-end > button { height: 22px; min-width: 48px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: var(--fill-hover); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-primary); font-size: var(--size-label); font-weight: var(--weight-label); text-decoration: none; opacity: 1; }
+.running-end > button:hover:not(:disabled) { background: var(--fill-press); text-decoration: none; }
+.running-end > button:active:not(:disabled) { transform: scale(.97); }
+.running-end > button:disabled { padding: 0; background: none; box-shadow: none; color: var(--text-secondary); }
+.running-end { color: var(--text-primary); text-align: right; }
+.running p { grid-column: 2 / -1; margin: 0 0 var(--space-2); color: var(--status-danger-fg); line-height: 18px; }
+@media (forced-colors: active) { .running .lit { stroke: Highlight; } .running-end > button { border: 1px solid ButtonText; } }

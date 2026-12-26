@@ -1,0 +1,3 @@
+/* The team's editor in an Office screen. Its tokens come from src/teampart/teampart.css (.teampart .team), which also places the team's own screen; here it only fills. */
+.teampart.officedoc-wrap { position: static; inset: auto; z-index: auto; height: 100%; border-radius: var(--radius-md); box-shadow: none; animation: none; }
+.teampart.officedoc-wrap::before { display: none; }

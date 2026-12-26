@@ -1,0 +1,244 @@
+/* LiOS-Surf, all of its look as names: DESIGN.md (the contract) in values, taken from the approved film (film.html). Checked by
+ * scripts/design/check-apca.ts (every pair, in every state) and scripts/design/check-design.ts (the same values as DESIGN.md).
+ * No other file may hold a colour.
+ *
+ * There is one look, and it is dark. What changes is the LIGHT: the shell says on <html> what the AI does, data-state
+ * "rest", "write", "sent", "work", "done" (green), "ask" (amber: it waits for the person) or "fault" (grey: no connection, something failed).
+ * Everything that shines takes its colour from --light. src/theme.ts adds data-contrast "more", data-transparency "reduced",
+ * data-density "balanced" or "compact". */
+
+:root {
+  color-scheme: dark;
+
+  /* Type: one typewriter letter for everything, as in the terminal (the owner, 24 December 2026): the computer's own where it has a good one, else JetBrains Mono, which is bundled. Settings has two more
+   * (`data-letters`, below). Roles: src/base/type.css. */
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono Variable", Menlo, monospace; --font-ui: var(--font-mono); --font-answer: var(--font-ui); --font-big: var(--font-ui);
+  --size-hero: 84px; --size-page: 32px; --size-head: 18px; --size-title: 15px; --size-read: 15px; --size-lead: 13px; --size-heading: 13px; --size-body: 13px; --size-step: 12px; --size-label: 12px; --size-code: 12px; --size-small: 11px; --size-kicker: 11px; --size-time: 11px;
+  /* Five sizes and no more: 11 notes, 12 words and controls, 13 what is read, 15 titles, 18 the head of a page. The line an answer stands on. */
+  --line-body: 20px;
+  --weight-hero: 450; --weight-text: 400; --weight-label: 500; --weight-strong: 550; --weight-head: 600; --weight-code: 400; --weight-figures: 500; --track-text: 0;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --control-h: 28px; --control-dense: 24px; --control-big: 32px; --row-h: 26px; --titlebar-h: 44px; --head-h: 44px;
+  --rail-min: 380px; --rail-max: 540px; --read-w: 720px;
+
+  /* Corners, the bigger the thing the rounder: message box 14, question and words 12, running step 10, button and card 8, row and field 6. */
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 12px; --radius-button: 8px; --radius-words: 12px; --radius-box: 14px; --radius-full: 9999px;
+
+  --z-pane: 10; --z-dock: 20; --z-sheet: 50; --z-pop: 70; --z-note: 90;
+
+  /* The new look's own corners, weights and layers, named by what they are: its big rounded shapes and heavy words. */
+  --corner-5: 5px; --corner-6: 6px; --corner-10: 10px; --corner-12: 12px; --corner-14: 14px; --corner-16: 16px; --corner-18: 18px; --corner-20: 20px; --corner-22: 22px; --corner-24: 24px; --corner-26: 26px; --corner-28: 28px; --corner-30: 30px; --corner-32: 32px; --corner-34: 34px; --corner-99: 99px; --corner-half: 50%;
+  --weight-300: 300; --weight-340: 340; --weight-500: 500; --weight-550: 550; --weight-600: 600; --weight-650: 650; --weight-700: 700; --weight-750: 750; --weight-780: 780; --weight-800: 800; --weight-850: 850; --weight-860: 860;
+  --z-deep: -2; --z-under: -1; --z-office: 60; --size-part: .45em; --size-same: 1em;
+
+  /* Movement: transform and opacity only. The curves are springs where the engine can draw them (below). */
+  --dur-press: 120ms; --dur-snappy: 350ms; --dur-smooth: 390ms; --dur-bouncy: 500ms; --dur-light: 900ms; --dur-rise: 900ms;
+  --ease-snappy-fallback: cubic-bezier(0.22, 1, 0.36, 1); --ease-smooth-fallback: cubic-bezier(0.16, 1, 0.3, 1); --ease-bouncy-fallback: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --spring-snappy: var(--ease-snappy-fallback); --spring-smooth: var(--ease-smooth-fallback); --spring-bouncy: var(--ease-bouncy-fallback);
+
+  /* The ground. The scene lies on the canvas; what hides it is one of these. */
+  --bg-canvas: #000000;
+  --bg-rail: #050807;
+  --bg-stage: #070A0A;
+  --bg-elevated: #0D1212;
+  --bg-overlay: #141A19;
+
+  --text-primary: #F4F1EA;
+  --text-read: #D9DEDA;
+  --text-secondary: #B4C1BA;
+  --text-muted: #99A8A0;
+  --text-disabled: #8F9B95;
+
+  /* The colours of words, from the recorded sites: what a word is, its colour says. Mix: mint, cream, violet, sky and lime. Three more sets stand below (`data-words`). */
+  --word-title: #7DE8B9; --word-strong: #FFEDD5; --word-stress: #D4AAEF; --word-link: #8EC9F5; --word-code: #B9C1FF; --word-figure: #B9F27C;
+
+  /* The light, green at rest. As three numbers too, for a glow of any strength. */
+  --family-aurora: #5DDBA4; --family-violet: #D4AAEF; --family-indigo: #B0B3F6; --family-rose: #E5ABBC; --family-bone: #D2CDC4;
+  --light: var(--family-aurora); --light-rgb: 93, 219, 164;
+  --light-hover: #7DE8B9; --on-light: #04120B; --light-core: #FFFFFF;
+  --light-wash: rgba(93, 219, 164, .10); --light-ring: rgba(93, 219, 164, .42);
+
+  /* The words of a thing that waits, is wrong or right, and what a change adds or takes: these never change with the light. */
+  --status-success-fg: #5DDBA4;
+  /* Amber says one thing: the AI waits for this person's yes. A warning is ink with a sign. */
+  --ask-fg: #FFC173; --status-warning-fg: var(--text-primary);
+  --status-danger-fg: #FFB3A6; --status-danger-bg: #C93A2B; --on-danger: #FFF6F4;
+  --diff-added: rgba(93, 219, 164, .13); --diff-added-fg: #B5F0D3;
+  --diff-removed: rgba(255, 110, 90, .12); --diff-removed-fg: #FFB3A6;
+
+  --border-subtle: rgba(255, 255, 255, .10); --border-strong: rgba(255, 255, 255, .20);
+  --border-control: rgba(255, 255, 255, .40); /* the line of a field, a tick, a switch: 3 to 1 on every ground */
+  --fill-hover: rgba(255, 255, 255, .06); --fill-press: rgba(255, 255, 255, .11); --fill-chosen: rgba(255, 255, 255, .09); --pick: color-mix(in srgb, var(--light) 26%, transparent); /* the row under the pointer in a list that opens */
+
+  /* Glass. No blur, but in what opens for a moment (--glass-pop): the scene is sharp behind it, and dark enough where words stand. --scene-max is the brightest the scene may be behind glass
+   * (measured in the film, thin lines while it works; only the flash of sending is brighter, under one second; src/scene keeps to it); the words on every glass are checked over it and over black. */
+  --scene-max: #308A67; --scene-light: 0.16 0.66 0.45;
+  --glass-box: rgba(10, 15, 14, .90); --glass-words: rgba(31, 36, 34, .90); --glass-run: rgba(8, 12, 11, .90); --glass-ask: rgba(17, 12, 6, .92); --ask-ground: #120D07;
+  --glass-pop: rgba(17, 25, 23, .84); --pop-blur: blur(24px) saturate(1.5); --pop-sheen: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 46%);
+  --pop-ground: var(--pop-sheen), var(--glass-pop);
+  --glow-hover: 0 6px 22px -10px rgba(var(--light-rgb), .45); --glow-main: 0 8px 28px -8px rgba(var(--light-rgb), .6);
+  --pop-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 0 1px rgba(255, 255, 255, .11), inset 0 -20px 30px -26px rgba(var(--light-rgb), .5), 0 2px 6px rgba(0, 0, 0, .5), 0 28px 70px -14px #000000;
+  --glass-edge: rgba(255, 255, 255, .13); --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .12);
+  --glass-ask-edge: rgba(255, 190, 110, .30); --glass-ask-glow: 0 0 90px -10px rgba(255, 170, 70, .35);
+  --text-ask: #C9BBA8;
+  /* Words that stand in no glass (steps, answers) stand on this shade over the land. */
+  --shade: rgba(3, 6, 5, .78);
+  --frame-fill: rgba(7, 10, 10, .93); --frame-line: rgba(255, 255, 255, .09); --frame-glow: .20;
+  --hud-scrim: rgba(13, 18, 18, .96); --veil: rgba(0, 0, 0, .62);
+
+  /* A finished page, held in the light: the only bright surface there is. */
+  --paper: #F1F3EF; --on-paper: #121815; --on-paper-2: #39433E;
+
+  --shadow-contact: 0 1px 2px rgba(0, 0, 0, .5); --shadow-ambient: 0 30px 80px -20px #000000;
+}
+
+/* Light families: a folder may have its own light (data-light on <html>, src/light.ts). Steps of OKLCH, scripts/design/families.ts; --scene-light is the same light as three
+ * numbers for src/scene. They stand before the states: amber and grey win in every family. Never for text without meaning, borders or decoration. */
+[data-light="violet"] {
+  --light: var(--family-violet); --light-rgb: 212, 170, 239;
+  --light-hover: #E2C0F8; --on-light: #140B19; --light-core: #FCF9FE;
+  --light-wash: rgba(212, 170, 239, .10); --light-ring: rgba(212, 170, 239, .42); --scene-max: #703C97; --scene-light: 0.46 0.22 0.64;
+}
+[data-light="indigo"] {
+  --light: var(--family-indigo); --light-rgb: 176, 179, 246;
+  --light-hover: #C4C7FD; --on-light: #0D0E1C; --light-core: #F9FAFF;
+  --light-wash: rgba(176, 179, 246, .10); --light-ring: rgba(176, 179, 246, .42); --scene-max: #545DC7; --scene-light: 0.33 0.37 0.86;
+}
+[data-light="rose"] {
+  --light: var(--family-rose); --light-rgb: 229, 171, 188;
+  --light-hover: #F0C1CE; --on-light: #190A0F; --light-core: #FEF8FA;
+  --light-wash: rgba(229, 171, 188, .10); --light-ring: rgba(229, 171, 188, .42); --scene-max: #A05B68; --scene-light: 0.68 0.36 0.42;
+}
+[data-light="bone"] {
+  --light: var(--family-bone); --light-rgb: 210, 205, 196;
+  --light-hover: #E3DFD8; --on-light: #100F0D; --light-core: #FAFAF9;
+  --light-wash: rgba(210, 205, 196, .10); --light-ring: rgba(210, 205, 196, .42); --scene-max: #8F8C7B; --scene-light: 0.60 0.585 0.51;
+}
+
+/* One family by its name, whatever the light is now: a colour to choose, the sign of a helper. */
+[data-family="aurora"] { --family: var(--family-aurora); } [data-family="violet"] { --family: var(--family-violet); } [data-family="indigo"] { --family: var(--family-indigo); }
+[data-family="rose"] { --family: var(--family-rose); } [data-family="bone"] { --family: var(--family-bone); }
+
+/* It waits for the person. */
+[data-state="ask"] {
+  --light: #FFB864; --light-rgb: 255, 184, 100;
+  --light-hover: #FFD093; --on-light: #1D1003; --light-core: #FFF3E2;
+  --light-wash: rgba(255, 184, 100, .12); --light-ring: rgba(255, 184, 100, .45); --scene-max: #483829;
+}
+/* The light is out: something failed, or the person paused the AI. */
+[data-state="fault"], [data-state="paused"] {
+  --light: #AAB4AF; --light-rgb: 170, 180, 175;
+  --light-hover: #BEC7C2; --on-light: #0B0F0D; --light-core: #DDE3E0;
+  --light-wash: rgba(170, 180, 175, .10); --light-ring: rgba(170, 180, 175, .40); --scene-max: #4A524F;
+}
+
+/* The three springs, solved (mass 1): 580/42, 360/36, 420/27. At their end they are within 0.0015 of rest. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring-snappy: linear(0, 0.0059 1.3%, 0.0222 2.7%, 0.0912 5.8%, 0.5044 18.7%, 0.6798 25.2%, 0.7479 28.4%, 0.8077 31.7%, 0.8562 35.1%, 0.8983 38.7%, 0.9327 42.7%, 0.9601 47.2%, 0.9800 52.3%, 0.9931 57.9%, 1.0002 63.9%, 1.0034 71.6%, 1);
+    --spring-smooth: linear(0, 0.0058 1.5%, 0.0215 3.0%, 0.0859 6.5%, 0.4664 20.7%, 0.6338 28.0%, 0.7545 35.1%, 0.8036 38.7%, 0.8441 42.4%, 0.8839 46.9%, 0.9174 51.9%, 0.9441 57.4%, 0.9642 63.4%, 0.9784 69.9%, 0.9885 77.6%, 1);
+    --spring-bouncy: linear(0, 0.0068 1.2%, 0.0293 2.5%, 0.1167 5.3%, 0.6155 16.2%, 0.8118 21.4%, 0.8847 23.9%, 0.9466 26.5%, 0.9931 29.2%, 1.0259 31.9%, 1.0440 34.1%, 1.0556 36.2%, 1.0624 38.7%, 1.0638 41.4%, 1.0556 46.4%, 1.0153 60.6%, 1.0016 68.8%, 0.9960 80.3%, 1);
+  }
+}
+
+/* The other sets of words. More contrast keeps its own white below. */
+[data-words="ember"] { --text-primary: #FFEDD7; --text-read: #E8DACA; --text-secondary: #CEBEAD; --text-muted: #B2A293; --word-title: #F0A877; --word-strong: #FFE3BF; --word-stress: #D9B7E8; --word-link: #9BD0B4; --word-code: #F2C29B; --word-figure: #A9D9A2; }
+[data-words="mint"] { --text-primary: #E6FFEF; --text-read: #CDE6D8; --text-secondary: #A9C5B7; --text-muted: #8FAC9E; --word-title: #5EFF88; --word-strong: #C8FFD9; --word-stress: #98FEB8; --word-link: #7FE3E0; --word-code: #98FEB8; --word-figure: #5EFF88; }
+[data-words="violet"] { --text-primary: #F4EDFF; --text-read: #DDD5EA; --text-secondary: #C8BDD9; --text-muted: #AAA0BE; --word-title: #C9A5FF; --word-strong: #F0E4FF; --word-stress: #E5ABBC; --word-link: #9FC0FF; --word-code: #C6F58B; --word-figure: #C6F58B; }
+
+/* More contrast: neutral grounds without a tint, brighter lines, nothing see-through; the scene is a still picture (src/scene). */
+[data-contrast="more"] {
+  --bg-rail: #000000; --bg-stage: #000000; --bg-elevated: #0A0A0A; --bg-overlay: #121212;
+  --text-primary: #FFFFFF; --text-read: #FFFFFF; --text-secondary: #E2E2E2; --text-muted: #C6C6C6; --text-disabled: #8C8C8C; --text-ask: #F0E6D8; --word-strong: #FFFFFF;
+  --border-subtle: rgba(255, 255, 255, .30); --border-strong: rgba(255, 255, 255, .55); --border-control: rgba(255, 255, 255, .72);
+  --glass-edge: rgba(255, 255, 255, .55); --glass-ask-edge: #FFC173; --frame-line: rgba(255, 255, 255, .55); --frame-glow: 0;
+  --glass-pop: #121212; --pop-blur: none; --pop-sheen: none; --pop-shadow: inset 0 0 0 1px var(--border-strong), 0 28px 70px -14px #000000;
+  --glass-box: #0A0A0A; --glass-words: #1C1C1C; --glass-run: #0A0A0A; --glass-ask: #120D07; --shade: #000000; --frame-fill: #000000; --hud-scrim: #121212;
+}
+[data-contrast="more"], [data-contrast="more"][data-state="ask"], [data-contrast="more"]:is([data-state="fault"], [data-state="paused"]) { --diff-added: rgba(93, 219, 164, .24); --diff-removed: rgba(255, 110, 90, .28); }
+
+/* Nothing see-through: the person's setting everywhere, the computer's where it can say so. */
+[data-transparency="reduced"] { --glass-pop: #141A19; --pop-blur: none; --pop-sheen: none; --glass-box: #0C1111; --glass-words: #222725; --glass-run: #090E0D; --glass-ask: #120D07; --shade: #050807; --frame-fill: #070A0A; --hud-scrim: #0D1212; --frame-glow: 0; }
+
+/* How close rows stand: Calm (as above), Balanced, Compact. */
+[data-density="balanced"] { --row-h: 24px; }
+[data-density="compact"] { --row-h: 22px; --control-h: 24px; --control-dense: 22px; --control-big: 28px; }
+
+/* How large the words are: Normal (as above), Small, Large. */
+[data-text="small"] { --size-head: 17px; --size-title: 14px; --size-read: 14px; --size-lead: 12px; --size-heading: 12px; --size-body: 12px; --size-step: 11px; --size-label: 11px; --size-code: 11px; --size-small: 10.5px; --size-kicker: 10.5px; --size-time: 10.5px; --line-body: 18px; }
+[data-text="large"] { --size-head: 21px; --size-title: 18px; --size-read: 18px; --size-lead: 15px; --size-heading: 15px; --size-body: 15px; --size-step: 14px; --size-label: 14px; --size-code: 14px; --size-small: 13px; --size-kicker: 13px; --size-time: 13px; --line-body: 24px; --control-h: 30px; --control-dense: 28px; --row-h: 30px; }
+
+/* The letters: as above, the computer's own words, or those with book letters for what is read. Letters that are not of one width look a step smaller: they get it back. */
+[data-letters="plain"], [data-letters="book"] { --font-ui: system-ui, -apple-system, "Segoe UI Variable", "Inter Variable", sans-serif; --size-body: 14px; --size-lead: 14px; --size-label: 13px; --size-step: 13px; --size-small: 11.5px; --line-body: 22px; }
+[data-letters="book"] { --font-answer: ui-serif, "New York", Georgia, serif; --font-big: var(--font-answer); }
+
+/* --------------------------------------------------------------------------------------------------------------------------------------------
+ * OLD NAMES. For screens that were not rebuilt yet; a line goes when its last user is gone. */
+:root {
+  --accent-solid: var(--light); --accent-hover: var(--light-hover); --accent-text: var(--light); --on-accent: var(--on-light); --accent-wash: var(--light-wash); --ambient-wash: transparent;
+  --bg: var(--bg-stage); --surface: var(--bg-elevated); --surface-2: var(--bg-overlay); --text: var(--text-primary); --text-2: var(--text-secondary); --muted: var(--text-muted);
+  --accent: var(--light); --accent-ink: var(--light); --danger: var(--status-danger-fg); --warn: var(--status-warning-fg); --ok: var(--status-success-fg);
+  --line: var(--border-subtle); --line-strong: var(--border-strong); --edge: var(--border-control); --soft: var(--fill-hover); --hover: var(--fill-hover); --bad: var(--status-danger-fg);
+  --crosshair-ink: var(--border-strong); --card: var(--bg-elevated); --specular-top: var(--glass-rim); --specular-main: inset 0 1px 0 rgba(255, 255, 255, .5); --on-fill: rgba(0, 0, 0, .14); --glass-blur: none; --corner: round;
+  --focus-ring: 0 0 0 2px var(--bg-stage), 0 0 0 4px var(--light);
+  --shadow: 0 0 0 1px var(--border-subtle), var(--shadow-contact); --shadow-float: 0 0 0 1px var(--border-strong), var(--shadow-contact), var(--shadow-ambient);
+  --font: var(--font-ui); --lh-ui: 1.3; --lh-answer: 1.55;
+  --t12: var(--size-small); --t13: var(--size-label); --t14: var(--size-label); --t15: var(--size-body); --t16: var(--size-body); --t18: var(--size-lead); --t20: var(--size-title); --t28: var(--size-title);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-s: 10px; --r-part: 10px; --r-control: 12px; --r-card: 16px; --r-composer: 22px; --r-pill: 9999px;
+  --control: var(--control-h); --in: 120ms; --dur-1: 120ms; --dur-2: 180ms; --ease: var(--ease-smooth-fallback); --col: var(--read-w); --column: var(--read-w);
+}
+
+/* --------------------------------------------------------------------------------------------------------------------------------------------
+ * THE NEW LOOK (data-look="new", src/newlook/look.ts): light, quiet, one letter. It overrides values only; the names stay. */
+html[data-look="new"] {
+  color-scheme: light;
+  --bg-canvas: #EEF0F8; --bg-rail: #EEF0F8; --bg-stage: #F6F7FC; --bg-elevated: #FFFFFF; --bg-overlay: #FFFFFF;
+  --text-primary: #0A0C1C; --text-read: #20243A; --text-secondary: #464C68; --text-muted: #555B78; --text-disabled: #6C728C; --text-ask: #5A4420;
+  --word-title: #1A2FFB; --word-strong: #0A0C1C; --word-stress: #6B33C9; --word-link: #1B3AD6; --word-code: #38399E; --word-figure: #0B6674;
+  --family-aurora: #1A2FFB; --family-violet: #6B33C9; --family-indigo: #4146A8; --family-rose: #A32B59; --family-bone: #5C574C;
+  --light: var(--family-aurora); --light-rgb: 26, 47, 251; --light-hover: #0E1FC4; --on-light: #FFFFFF; --light-core: #FFFFFF;
+  --light-wash: rgba(26, 47, 251, .08); --light-ring: rgba(26, 47, 251, .40);
+  --status-success-fg: #0B6B45; --ask-fg: #8A4B00; --status-warning-fg: var(--text-primary);
+  --status-danger-fg: #A8261A; --status-danger-bg: #C93A2B; --on-danger: #FFF6F4;
+  --diff-added: rgba(16, 150, 96, .12); --diff-added-fg: #0A5C3B; --diff-removed: rgba(201, 58, 43, .10); --diff-removed-fg: #8F2015;
+  --border-subtle: rgba(10, 12, 28, .10); --border-strong: rgba(10, 12, 28, .20); --border-control: rgba(10, 12, 28, .50);
+  --fill-hover: rgba(10, 12, 28, .05); --fill-press: rgba(10, 12, 28, .10); --fill-chosen: rgba(26, 47, 251, .09); --pick: rgba(26, 47, 251, .09);
+  --scene-max: #EEF0F8;
+  --glass-box: #FFFFFF; --glass-words: #FFFFFF; --glass-run: #FFFFFF; --glass-ask: #FFF6E6; --ask-ground: #FFF6E6;
+  --glass-pop: rgba(255, 255, 255, .96); --pop-blur: blur(24px) saturate(1.4); --pop-sheen: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 46%);
+  --glow-hover: 0 8px 22px -12px rgba(26, 47, 251, .35); --glow-main: 0 10px 26px -12px rgba(26, 47, 251, .55);
+  --pop-shadow: inset 0 0 0 1px rgba(10, 12, 28, .08), 0 2px 6px rgba(10, 12, 28, .08), 0 28px 70px -18px rgba(30, 36, 96, .34);
+  --glass-edge: rgba(10, 12, 28, .08); --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .9);
+  --glass-ask-edge: rgba(168, 98, 0, .34); --glass-ask-glow: 0 18px 60px -24px rgba(196, 116, 0, .40);
+  --shade: rgba(238, 240, 248, .82); --frame-fill: #FFFFFF; --frame-line: rgba(10, 12, 28, .08); --frame-glow: 0;
+  --hud-scrim: rgba(255, 255, 255, .97); --veil: rgba(214, 219, 238, .72);
+  --paper: #FFFFFF; --on-paper: #0A0C1C; --on-paper-2: #39405A;
+  --shadow-contact: 0 1px 2px rgba(10, 12, 28, .08); --shadow-ambient: 0 30px 70px -30px rgba(30, 36, 96, .38);
+  --look-coral: #E9532D; --dial-red: color-mix(in srgb, var(--look-coral) 35%, #FF1493); --look-menu-shadow: 0 8px 18px -6px rgba(10, 14, 40, .22); --look-sign-top: #1A2FFB; --look-sign-foot: #17B9D6;
+  --lagoon: #17B9D6; --look-sky: #DCE1FA; --look-sea: #DCEFF4;
+  --radius-md: 10px; --radius-lg: 14px; --radius-xl: 18px; --radius-button: 999px; --radius-words: 16px; --radius-box: 24px;
+  --size-hero: 84px;
+}
+/* The letters of the new look, while the person chose no others. */
+html[data-look="new"]:not([data-letters]) { --font-mono: ui-monospace, "SF Mono", "JetBrains Mono Variable", Menlo, monospace; --font-ui: "LiOS Look", system-ui, sans-serif; --font-answer: var(--font-ui); --font-big: var(--font-ui); }
+/* Every size grows with the window (--k: one point of the guide, 1px on a laptop, up to 1.55px on a large screen) and with the chosen text size (--t). */
+html[data-look="new"] {
+  --k: clamp(1px, min(.07vw, .111vh), 1.55px); --t: 1;
+  --size-head: calc(18 * var(--k) * var(--t)); --size-title: calc(15 * var(--k) * var(--t)); --size-read: calc(15 * var(--k) * var(--t)); --size-lead: calc(14 * var(--k) * var(--t)); --size-heading: calc(13 * var(--k) * var(--t));
+  --size-body: calc(14 * var(--k) * var(--t)); --size-step: calc(13 * var(--k) * var(--t)); --size-label: calc(13 * var(--k) * var(--t)); --size-code: calc(12.5 * var(--k) * var(--t)); --size-small: calc(11.5 * var(--k) * var(--t)); --size-kicker: calc(11.5 * var(--k) * var(--t)); --size-time: calc(11.5 * var(--k) * var(--t));
+  --line-body: calc(22 * var(--k) * var(--t)); --control-h: calc(30 * var(--k)); --control-dense: calc(26 * var(--k)); --titlebar-h: calc(56 * var(--k)); --read-w: clamp(720px, 46vw, 1400px);
+}
+html[data-look="new"][data-text="small"] { --t: .92; }
+html[data-look="new"][data-text="large"] { --t: 1.18; }
+html[data-look="new"][data-light="violet"] { --light: var(--family-violet); --light-rgb: 107, 51, 201; --light-hover: #55259F; --on-light: #FFFFFF; --light-wash: rgba(107, 51, 201, .08); --light-ring: rgba(107, 51, 201, .40); }
+html[data-look="new"][data-light="indigo"] { --light: var(--family-indigo); --light-rgb: 65, 70, 168; --light-hover: #31357F; --on-light: #FFFFFF; --light-wash: rgba(65, 70, 168, .08); --light-ring: rgba(65, 70, 168, .40); }
+html[data-look="new"][data-light="rose"] { --light: var(--family-rose); --light-rgb: 163, 43, 89; --light-hover: #802146; --on-light: #FFFFFF; --light-wash: rgba(163, 43, 89, .08); --light-ring: rgba(163, 43, 89, .40); }
+html[data-look="new"][data-light="bone"] { --light: var(--family-bone); --light-rgb: 92, 87, 76; --light-hover: #46423A; --on-light: #FFFFFF; --light-wash: rgba(92, 87, 76, .08); --light-ring: rgba(92, 87, 76, .40); }
+html[data-look="new"]:is([data-state="fault"], [data-state="paused"]) { --light: #4F566B; --light-rgb: 79, 86, 107; --light-hover: #3B4154; --on-light: #FFFFFF; --light-wash: rgba(79, 86, 107, .10); --light-ring: rgba(79, 86, 107, .40); }
+html[data-look="new"][data-words="ember"] { --word-title: #9A4412; --word-strong: #3A1D06; --word-stress: #6B33C9; --word-link: #16674A; --word-code: #8A4314; --word-figure: #2E6B22; }
+html[data-look="new"][data-words="mint"] { --word-title: #0A6B3D; --word-strong: #05321D; --word-stress: #0F7A4A; --word-link: #0A6470; --word-code: #0F6B45; --word-figure: #0A6B3D; }
+html[data-look="new"][data-words="violet"] { --word-title: #5B2BB5; --word-strong: #21104A; --word-stress: #9A2C55; --word-link: #2A45B0; --word-code: #48690F; --word-figure: #48690F; }
+html[data-look="new"][data-contrast="more"] { --bg-canvas: #FFFFFF; --bg-stage: #FFFFFF; --text-primary: #000000; --text-read: #000000; --text-secondary: #1C1F2E; --text-muted: #33374A; --border-subtle: rgba(0, 0, 0, .40); --border-strong: rgba(0, 0, 0, .65); --border-control: rgba(0, 0, 0, .80); --shade: #FFFFFF; --look-sky: #FFFFFF; --look-sea: #FFFFFF; }
+html[data-look="new"][data-transparency="reduced"] { --glass-pop: #FFFFFF; --pop-blur: none; --pop-sheen: none; --shade: #EEF0F8; }

@@ -1,0 +1,6 @@
+.rolling { font-variant-numeric: tabular-nums; }
+.rolling > span { position: relative; display: inline-block; animation: digit-in var(--dur-smooth) cubic-bezier(.25, 1, .5, 1); }
+.rolling > span::before { content: attr(data-was) / ""; position: absolute; left: 0; top: -1em; opacity: 0; animation: digit-out var(--dur-smooth) ease-out; pointer-events: none; }
+@keyframes digit-in { from { transform: translate3d(0, .9em, 0); } }
+@keyframes digit-out { from { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rolling > span, .rolling > span::before { animation: none; } }

@@ -1,0 +1,32 @@
+/* The page of all parts (/?kit), in development only. */
+.kg { height: 100vh; overflow-y: auto; background: var(--bg-stage); }
+.kg-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); max-width: 1200px; margin: 0 auto; padding: var(--space-4) var(--space-6) var(--space-12); }
+.kg-bar { position: sticky; top: 0; z-index: var(--z-dock); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--border-subtle); background: var(--bg-canvas); font-size: var(--size-label); }
+.kg-bar label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.kg-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.kg p { margin: 0; }
+.kg-part > h2 { margin: 0; font-size: var(--size-heading); line-height: 1.42; letter-spacing: -.012em; }
+.kg-states { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-4); }
+.kg-states.two { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kg-states.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .kg-states { grid-template-columns: repeat(4, minmax(0, 1fr)); } .kg-states.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .kg-in { padding-inline: var(--space-4); } .kg-states { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kg-states.two, .kg-states.wide { grid-template-columns: minmax(0, 1fr); } }
+.kg-cell { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--space-1); min-width: 0; }
+.kg-cell > small { font-size: var(--size-small); line-height: 16px; color: var(--text-secondary); }
+.kg-cell > .kg-it { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; width: 100%; min-width: 0; }
+.kg-cell :is(.k-field, .k-fold, .k-row, .k-data, .k-tabs, .k-bar, .k-select, .k-notice) { width: 100%; }
+.kg-cell .k-field.short { width: 72px; }
+.kg-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.kg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: var(--space-2); font-size: var(--size-small); }
+.kg-swatches > div { display: grid; align-content: end; min-height: 56px; padding: var(--space-2); border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.kg-canvas { background: var(--bg-canvas); } .kg-rail { background: var(--bg-rail); } .kg-stage { background: var(--bg-stage); } .kg-elevated { background: var(--bg-elevated); } .kg-overlay { background: var(--bg-overlay); }
+.kg-solid { background: var(--light); color: var(--on-light); } .kg-danger { background: var(--status-danger-bg); color: var(--on-danger); }
+.kg-glass { display: grid; place-items: center; padding: var(--space-6); border-radius: var(--radius-lg); background-image: repeating-linear-gradient(90deg, var(--text-primary) 0 24px, var(--bg-canvas) 24px 48px); }
+.kg-glass > .hud-glass { display: flex; align-items: center; gap: var(--space-2); height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-full); font-size: var(--size-label); font-weight: var(--weight-label); }
+.kg-page { height: 280px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--border-subtle); overflow: hidden; }
+.kg-spring { display: grid; gap: var(--space-2); font-size: var(--size-small); }
+.kg-spring > div { width: 48px; height: 24px; border-radius: var(--radius-sm); background: var(--fill-press); }
+.kg-spring:hover > div, .kg-spring:focus-visible > div { transform: translateX(200px); }
+.kg-spring > div:nth-child(1) { transition: transform var(--dur-snappy) var(--spring-snappy); }
+.kg-spring > div:nth-child(2) { transition: transform var(--dur-smooth) var(--spring-smooth); }
+.kg-spring > div:nth-child(3) { transition: transform var(--dur-bouncy) var(--spring-bouncy); }

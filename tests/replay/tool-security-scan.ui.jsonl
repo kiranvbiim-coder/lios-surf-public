@@ -1,0 +1,44 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":4}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":455}
+{"event":{"kind":"commandsChanged"},"t":549}
+{"event":{"kind":"agentStart"},"t":5654}
+{"event":{"args":null,"done":false,"id":"id4","kind":"toolDraft","name":"security_scan"},"t":5711}
+{"event":{"args":"action: preflight\ntarget_kind: repository","done":true,"id":"id4","kind":"toolDraft","name":"security_scan"},"t":5861}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"security_scan","view":{"args":{"action":"preflight","target_kind":"repository"}}},"t":5882}
+{"event":{"dialog":{"detail":"Allow tool: security_scan\nArguments:\n{\n  \"action\": \"preflight\",\n  \"target_kind\": \"repository\"\n}","options":["Approve","Approve security_scan for this session","Deny"],"tool":"security_scan","toolCallId":"id4","type":"approval"},"id":"id9","kind":"dialog"},"t":5883}
+{"event":{"id":"id4","isError":true,"kind":"toolEnd","name":"security_scan","view":{"result":{"content":[{"text":"Security scans require a stored OAuth account for fixture","type":"text"}],"details":{},"isError":true}}},"t":5885}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":5887}
+{"event":{"kind":"assistantDelta","messageId":"id11","text":"Synthetic "},"t":5901}
+{"event":{"kind":"assistantDelta","messageId":"id11","text":"reply. "},"t":5914}
+{"event":{"kind":"assistantDelta","messageId":"id11","text":"You "},"t":5930}
+{"event":{"kind":"assistantDelta","messageId":"id11","text":"said: "},"t":5944}
+{"event":{"kind":"assistantDelta","messageId":"id11","text":"Please "},"t":5960}
+{"event":{"kind":"assistantDelta","messageId":"id11","text":"TOOLCALL:call:security_scan "},"t":5975}
+{"event":{"kind":"assistantDelta","messageId":"id11","text":"{\"action\":\"preflight\",\"target_kind\":\"repository\"}"},"t":6007}
+{"event":{"cost":0.0,"elapsedMs":5446,"input":1200,"kind":"turnTook","output":34},"t":6007}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":6008}
+{"event":{"kind":"agentEnd"},"t":6011}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":6012}
+{"event":{"error":null,"id":"id13","kind":"promptResult","settled":true,"status":"completed"},"t":6013}
+{"event":{"kind":"sessionSettled"},"t":6013}
+{"event":{"kind":"agentStart"},"t":6019}
+{"event":{"args":null,"done":false,"id":"id15","kind":"toolDraft","name":"security_scan"},"t":6058}
+{"event":{"args":"action: status\noperation_id: no-such-scan","done":true,"id":"id15","kind":"toolDraft","name":"security_scan"},"t":6208}
+{"event":{"id":"id15","intent":null,"kind":"toolStart","name":"security_scan","view":{"args":{"action":"status","operation_id":"no-such-scan"}}},"t":6211}
+{"event":{"dialog":{"detail":"Allow tool: security_scan\nArguments:\n{\n  \"action\": \"status\",\n  \"operation_id\": \"no-such-scan\"\n}","options":["Approve","Approve security_scan for this session","Deny"],"tool":"security_scan","toolCallId":"id15","type":"approval"},"id":"id19","kind":"dialog"},"t":6211}
+{"event":{"id":"id15","isError":true,"kind":"toolEnd","name":"security_scan","view":{"result":{"content":[{"text":"Unknown security operation: no-such-scan","type":"text"}],"details":{},"isError":true}}},"t":6214}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":6215}
+{"event":{"kind":"assistantDelta","messageId":"id21","text":"Synthetic "},"t":6226}
+{"event":{"kind":"assistantDelta","messageId":"id21","text":"reply. "},"t":6241}
+{"event":{"kind":"assistantDelta","messageId":"id21","text":"You "},"t":6256}
+{"event":{"kind":"assistantDelta","messageId":"id21","text":"said: "},"t":6271}
+{"event":{"kind":"assistantDelta","messageId":"id21","text":"Please "},"t":6286}
+{"event":{"kind":"assistantDelta","messageId":"id21","text":"TOOLCALL:call:security_scan "},"t":6302}
+{"event":{"kind":"assistantDelta","messageId":"id21","text":"{\"action\":\"status\",\"operation_id\":\"no-such-scan\"}"},"t":6333}
+{"event":{"cost":0.0,"elapsedMs":320,"input":1200,"kind":"turnTook","output":34},"t":6333}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":6334}
+{"event":{"kind":"agentEnd"},"t":6336}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":6337}
+{"event":{"error":null,"id":"id23","kind":"promptResult","settled":true,"status":"completed"},"t":6337}
+{"event":{"kind":"sessionSettled"},"t":6337}
+{"event":{"kind":"closed"},"t":6337}

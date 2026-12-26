@@ -1,0 +1,21 @@
+// Runs inside the eval tool (needs `browser`), mock backend on port 1421. A saved chat's menu, pinned group and delete confirmation.
+const { mkdirSync } = await import("node:fs");
+mkdirSync(OUT, { recursive: true });
+const tab = await browser.open({ name: "ui-chatmenu-" + THEME, url: "http://127.0.0.1:1421/?mock", app: "chromium", viewport: { width: 1000, height: 640, deviceScaleFactor: 2 } });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+await tab.evaluate(`localStorage.setItem("lios.layout.v1", JSON.stringify({left:300,right:340,leftOpen:true,rightOpen:false})); document.documentElement.setAttribute("data-theme", ${JSON.stringify(THEME)}); 1`);
+await tab.reload();
+await tab.waitForText("New chat", { timeout: 15000 });
+await tab.evaluate(`document.documentElement.setAttribute("data-theme", ${JSON.stringify(THEME)}); 1`);
+await tab.hover("text/Fix the report");
+await tab.click('button[aria-label="Options for Fix the report"]');
+await sleep(300);
+await tab.click("text/Pin");
+await sleep(500);
+await tab.hover("text/Fix the report");
+await tab.click('button[aria-label="Options for Fix the report"]');
+await sleep(300);
+await tab.screenshot({ path: `${OUT}/chatmenu-${THEME}-mock.png` });
+await tab.click("text/Delete");
+await sleep(300);
+await tab.screenshot({ path: `${OUT}/chatdelete-${THEME}-mock.png` });

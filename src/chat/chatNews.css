@@ -1,0 +1,10 @@
+/* In the bar: what a chat that is not on the screen has to say. */
+.chat-news { display: inline-flex; min-width: 0; }
+.chat-news button { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; max-width: 260px; height: 28px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--size-label); }
+.chat-news button:hover { background: var(--fill-hover); color: var(--text-primary); }
+.chat-news .news-asks { background: var(--fill-hover); color: var(--text-primary); }
+.chat-news .news-one { display: inline-flex; min-width: 0; }
+.chat-news .news-x { flex: none; padding: 0 var(--space-1); }
+.chat-news .bar-dot { position: static; flex: none; }
+@media (max-width: 800px) { .chat-news button { max-width: 150px; } }
+.read-bar b { display: block; max-width: 420px; font-weight: var(--weight-label); }

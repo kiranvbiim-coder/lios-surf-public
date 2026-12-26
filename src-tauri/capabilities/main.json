@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Main window: own commands only, no shell, filesystem or opener access. Of the window itself: moving it by its title bar, following the look chosen in Settings, and its icon when it needs the person: moving it, and the number of questions that wait.",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-start-dragging", "core:window:allow-set-theme", "core:window:allow-request-user-attention", "core:window:allow-set-badge-count", "dialog:allow-open", "dialog:allow-save"]
+}

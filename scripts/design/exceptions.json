@@ -1,0 +1,50 @@
+{
+  "allowed": {
+    "src/kit/work.tsx forbid-dom-props": {
+      "count": 1,
+      "why": "The place of a tip is measured from the thing it speaks of and from the words around it."
+    },
+    "src/devView.ts silent-failure": {
+      "count": 1,
+      "why": "Only in the driven test build; nobody reads it on the screen."
+    },
+    "src/ansi.ts colour-in-code": {
+      "count": 4,
+      "why": "The terminal's palette: a program chooses these colours by their numbers (16 names, the 6 by 6 by 6 cube, 24 greys, its own red, green and blue)."
+    },
+    "src/tour/Tour.tsx forbid-dom-props": {
+      "count": 2,
+      "why": "The card and the ring stand by the thing a chapter speaks of, which is measured."
+    },
+    "src/Plan.tsx forbid-dom-props": {
+      "count": 1,
+      "why": "The goal's needle turns to an angle worked out from how far the work is."
+    },
+    "src/newlook/newlook.css scale-unlimited/declaration-strict-value": {
+      "count": 2,
+      "why": "A font's own description (@font-face) cannot use a variable."
+    },
+    "src/board/save.ts colour-in-code": {
+      "count": 2,
+      "why": "A board saved out as a file carries its own colours: the window's tokens are not in it."
+    }
+  },
+  "old": {
+    "src/Accounts.tsx native-control": 2,
+    "src/App.tsx native-control": 1,
+    "src/chat.css declaration-property-value-disallowed-list": 4,
+    "src/chat.css scale-unlimited/declaration-strict-value": 19,
+    "src/CommandReport.tsx forbid-dom-props": 1,
+    "src/extras.css scale-unlimited/declaration-strict-value": 2,
+    "src/Extras.tsx forbid-dom-props": 1,
+    "src/Extras.tsx native-control": 1,
+    "src/Form.tsx native-control": 1,
+    "src/HistorySheet.tsx forbid-dom-props": 2,
+    "src/main.tsx forbid-dom-props": 2,
+    "src/Markdown.tsx forbid-dom-props": 1,
+    "src/Panes.tsx forbid-dom-props": 1,
+    "src/sessionTree.css scale-unlimited/declaration-strict-value": 6,
+    "src/Sidebar.tsx native-control": 1,
+    "src/styles.css scale-unlimited/declaration-strict-value": 24
+  }
+}

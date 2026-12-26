@@ -1,0 +1,24 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":2}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":236}
+{"event":{"kind":"commandsChanged"},"t":403}
+{"event":{"kind":"agentStart"},"t":5617}
+{"event":{"args":null,"done":false,"id":"id4","kind":"toolDraft","name":"read"},"t":5670}
+{"event":{"args":"path:","done":false,"id":"id4","kind":"toolDraft","name":"read"},"t":5790}
+{"event":{"args":"path: http://127.0.0.1:44087/page","done":true,"id":"id4","kind":"toolDraft","name":"read"},"t":5790}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"http://127.0.0.1:44087/page"}}},"t":5811}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"URL: http://127.0.0.1:44087/page\nContent-Type: text/html\nMethod: full\nNotes: HTML rendering produced no usable content; No remote reader returned the page\n\n---\n\n---\ntitle: Quarterly prices\n---\n\n# Quarterly prices\n\nCopper 9,812 per tonne. Zinc 2,730 per tonne.\n\nShow more","type":"text"}],"details":{"contentType":"text/html","finalUrl":"http://127.0.0.1:44087/page","kind":"url","meta":{"source":{"type":"url","value":"http://127.0.0.1:44087/page"}},"method":"full","notes":["HTML rendering produced no usable content","No remote reader returned the page"],"truncated":false,"url":"http://127.0.0.1:44087/page"},"isError":false}}},"t":6001}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":6006}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"Synthetic "},"t":6020}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"reply. "},"t":6034}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"You "},"t":6049}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"said: "},"t":6064}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"Please "},"t":6079}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"TOOLCALL:call:read "},"t":6095}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"{\"path\":\"http://127.0.0.1:44087/page\"}"},"t":6127}
+{"event":{"cost":0.0,"elapsedMs":5713,"input":1200,"kind":"turnTook","output":34},"t":6127}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":6128}
+{"event":{"kind":"agentEnd"},"t":6131}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":6132}
+{"event":{"error":null,"id":"id11","kind":"promptResult","settled":true,"status":"completed"},"t":6133}
+{"event":{"kind":"sessionSettled"},"t":6133}
+{"event":{"kind":"closed"},"t":6133}

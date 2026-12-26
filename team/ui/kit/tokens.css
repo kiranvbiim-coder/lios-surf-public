@@ -1,0 +1,47 @@
+/* LiOS-Surf src/tokens.css, 3535b1b71ae334f4cfbcd78aa0daf6f1f8f7ff3b; copied by tools/take-kit.ts */
+/* Design tokens (docs/design/BRIEF.md). Values follow LiOS Company's own tokens (lios-tokens.css / lios-themes.css: Ivory and
+ * Dark surfaces, the 12/13/14/16/20/28 type scale, 4 px grid, motion curve) so one family of products looks like one family.
+ * Light and dark follow the system unless the person chose one in Settings. The accent is a candidate: A (default), B, C. */
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../../design/assets/geist-latin-wght-normal.woff2") format("woff2-variations"), url("../../design/assets/geist-latin-wght-normal.woff2") format("woff2"); }
+
+.team {
+  --font: "Geist", -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  /* The scale: 12 small, 13 body in panels, 15 chat, 18 titles. 14, 16, 20 and 28 are left over from before and go as their screens move to src/kit. */
+  --t15: 15px; --t18: 18px;
+  --t12: 12px; --t13: 13px; --t14: 14px; --t16: 16px; --t20: 20px; --t28: 28px; /* px, not rem: the root size is 14 px */
+  --lh-ui: 1.3; --lh-answer: 1.6;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-part: 6px; --r-control: 10px; --r-card: 10px; --r-composer: 20px; --r-pill: 999px;
+  --control: 32px; --control-dense: 28px; --in: 120ms; /* a click area is never below 28 */
+  --dur-1: 120ms; --dur-2: 180ms; --ease: cubic-bezier(.16, 1, .3, 1);
+  --col: 720px; --column: 720px;
+
+  --bg: #ffffff; --surface: #f7f8fa; --surface-2: #eceef1; --text: #16181d; --text-2: #3e434c; --muted: #5e6470;
+  --accent: #2457d6; --accent-text: #ffffff; --accent-ink: #2457d6; --accent-wash: #e9effc;
+  --danger: #b3261e; --warn: #8a5300; --ok: #1f7a3d;
+  --line: #e6e8ec; --line-strong: #d3d6dc; --edge: #868c98; /* the line of a control: 3 to 1 */ --soft: rgba(22, 24, 29, .05);
+  --shadow: 0 0 0 1px rgba(16, 24, 40, .05), 0 1px 2px rgba(16, 24, 40, .04), 0 10px 24px -12px rgba(16, 24, 40, .14);
+  --shadow-float: 0 0 0 1px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .06), 0 18px 40px -12px rgba(16, 24, 40, .16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .team {
+    --bg: #171412; --surface: #1f1b18; --surface-2: #2b2622; --text: #f3eee7; --text-2: #d5cdc3; --muted: #a89e93;
+    --accent: #7ea2ff; --accent-text: #0e1a3a; --accent-ink: #9db7ff; --accent-wash: #1d2740;
+    --danger: #f2917e; --warn: #e3b861; --ok: #86cb9d;
+    --line: #302a25; --line-strong: #463e37; --edge: #7d7268; --soft: rgba(255, 255, 255, .06);
+    --shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px -12px rgba(0, 0, 0, .6);
+    --shadow-float: 0 0 0 1px rgba(255, 255, 255, .06), 0 4px 12px rgba(0, 0, 0, .4), 0 18px 40px -12px rgba(0, 0, 0, .6);
+  }
+}
+:root[data-theme="dark"] .team {
+  color-scheme: dark;
+  --bg: #171412; --surface: #1f1b18; --surface-2: #2b2622; --text: #f3eee7; --text-2: #d5cdc3; --muted: #a89e93;
+  --accent: #7ea2ff; --accent-text: #0e1a3a; --accent-ink: #9db7ff; --accent-wash: #1d2740;
+  --danger: #f2917e; --warn: #e3b861; --ok: #86cb9d;
+  --line: #302a25; --line-strong: #463e37; --edge: #7d7268; --soft: rgba(255, 255, 255, .06);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px -12px rgba(0, 0, 0, .6);
+  --shadow-float: 0 0 0 1px rgba(255, 255, 255, .06), 0 4px 12px rgba(0, 0, 0, .4), 0 18px 40px -12px rgba(0, 0, 0, .6);
+}
+:root[data-theme="light"] .team { color-scheme: light; }
+

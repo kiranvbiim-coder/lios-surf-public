@@ -1,0 +1,270 @@
+/* The new look: the panels at the right and what stands in them. */
+
+/* The panel is one large rounded pane: no curved tab, no line drawn round it, no light running on a line that is not there. */
+html[data-look="new"] .stage { grid-template-rows: auto minmax(0, 1fr); margin: 4px 14px 14px 6px; overflow: hidden; border-radius: var(--corner-34); background: var(--bg-stage); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-ambient); }
+html[data-look="new"] .stage > :is(.outline, .beam) { display: none; }
+
+/* Tabs as large calm words with small counts. */
+html[data-look="new"] .stage-bar { justify-self: stretch; max-width: 100%; height: auto; gap: var(--space-2); padding: 12px 18px 2px 24px; }
+html[data-look="new"] .stage-tabs { flex: 1; gap: 4px; }
+html[data-look="new"] .stage-tab { height: 36px; padding: 0 10px; border-radius: var(--radius-full); font-size: var(--size-title); font-weight: var(--weight-750); }
+html[data-look="new"] .stage-tab[aria-selected="true"] { color: var(--text-primary); background: var(--fill-chosen); }
+html[data-look="new"] .stage-count { color: var(--light); font-weight: var(--weight-700); }
+html[data-look="new"] .stage-leave { border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: var(--shadow-contact); height: 32px; }
+html[data-look="new"] .stage-more { opacity: 1; }
+
+/* A page's title: big and heavy. */
+html[data-look="new"] .stage .k-page > .k-head > h2 { font-size: calc(30 * var(--k) * var(--t)); line-height: calc(36 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.03em; color: var(--text-primary); }
+html[data-look="new"] .stage-body { padding-top: 20px; }
+html[data-look="new"] .stage-body:is([data-full], :has(> .k-page)) { padding: 4px 14px 10px; }
+
+/* Files: a big title, white rows with a sign, the name and the kind. */
+html[data-look="new"] .files-title { margin: 0 0 12px; font-size: calc(34 * var(--k) * var(--t)); line-height: calc(40 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.03em; color: var(--text-primary); }
+html[data-look="new"] .files .tree { display: grid; gap: 8px; }
+html[data-look="new"] .files .tree.inner { margin: 8px 0 0 28px; }
+html[data-look="new"] .files .tree > li:not(.k-says) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; min-height: 52px; padding: 4px 10px; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .files .tree > li > .tree-row { flex: 1; min-width: 0; background: none; font-size: var(--size-body); font-weight: var(--weight-750); }
+html[data-look="new"] .files .tree > li > .tree { flex-basis: 100%; }
+html[data-look="new"] .files-kind { color: var(--text-muted); font-size: var(--size-small); }
+html[data-look="new"] .files > .preview { border-radius: var(--corner-24); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+@container stage (min-width: 700px) { html[data-look="new"] .files[data-shows] { flex-direction: row; } html[data-look="new"] .files[data-shows] > .files-tree { flex: 1 1 40%; } }
+html[data-look="new"] .files-none { display: grid; justify-items: center; gap: 8px; margin: 0; padding: 48px 24px; border-radius: var(--corner-24); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-muted); text-align: center; }
+html[data-look="new"] .files-none b { color: var(--text-primary); font-size: var(--size-title); }
+html[data-look="new"] .files .tree > li.files-none { grid-column: 1 / -1; display: grid; }
+/* A wide pane shows the files in columns. */
+@container stage (min-width: 1200px) { html[data-look="new"] .files:not([data-shows]) .tree:not(.inner) { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); align-items: start; } }
+
+/* Settings: one ink colour for names, blue only for what is chosen. */
+html[data-look="new"] .sp [data-tone], html[data-look="new"] .sp[data-tone] { --tone: var(--light); }
+html[data-look="new"] .sp > header { padding: 8px 18px 10px 28px; }
+html[data-look="new"] .sp > header > h2 { color: var(--text-primary); font-size: calc(34 * var(--k) * var(--t)); line-height: calc(40 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.03em; }
+html[data-look="new"] .sp > header > h2 > small { font-size: var(--size-small); font-weight: var(--weight-500); font-stretch: normal; letter-spacing: 0; color: var(--text-muted); }
+html[data-look="new"] .sp-body { padding-inline: 28px; }
+html[data-look="new"] .sp-body > * { max-width: none; }
+/* It fills what it gets: the list takes more columns, the groups stand beside each other. */
+html[data-look="new"] .sp-words { grid-template-columns: minmax(0, 1fr); }
+@container stage (min-width: 800px) { html[data-look="new"] .sp-words { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container stage (min-width: 1200px) { html[data-look="new"] .sp-words { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html[data-look="new"] .sp-body .sp-word { min-height: calc(76 * var(--k)); }
+html[data-look="new"] .sp-body .sp-word > b { font-size: calc(17 * var(--k) * var(--t)); font-weight: var(--weight-700); }
+html[data-look="new"] .sp-side { display: none; }
+html[data-look="new"] .sp-side .k-field { margin-bottom: 8px; }
+html[data-look="new"] .sp-side .sp-word[aria-current="page"] { background: var(--fill-chosen); box-shadow: inset 0 0 0 1px var(--light); }
+html[data-look="new"] .sp-side .sp-word[aria-current="page"] > b { font-weight: var(--weight-850); }
+@container stage (min-width: 1200px) {
+  html[data-look="new"] .sp:has(> .sp-side) { display: grid; grid-template: "side head" auto "side body" minmax(0, 1fr) / 260px minmax(0, 1fr); }
+  html[data-look="new"] .sp:has(> .sp-side) > header { grid-area: head; }
+  html[data-look="new"] .sp:has(> .sp-side) > .sp-body { grid-area: body; }
+  html[data-look="new"] .sp-side { grid-area: side; display: block; min-height: 0; padding: 8px 4px 20px 24px; overflow-y: auto; overscroll-behavior: contain; }
+  html[data-look="new"] .sp-side .sp-words { grid-template-columns: minmax(0, 1fr); }
+  html[data-look="new"] .sp-side .sp-word > span { display: none; }
+  /* A wide page: groups and long cards stand in columns. */
+  html[data-look="new"] .sp-body .memories { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); align-items: start; }
+  html[data-look="new"] .sp-body .providers { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+  /* The parts of a page stand beside each other, so that no row runs from one edge to the other. */
+  html[data-look="new"] .sp-body section.k-stack, html[data-look="new"] .sp-body > .k-stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); align-items: start; }
+  html[data-look="new"] .sp-body :is(section.k-stack, .k-stack) > :is(h3, h4, p, .k-actions, .memories, .k-notice, .k-field, .k-bar) { grid-column: 1 / -1; }
+  /* Long cards in two level columns; a row is never much wider than it can be read. */
+  html[data-look="new"] .sp-body .k-card:has(> .k-row ~ .k-row ~ .k-row ~ .k-row ~ .k-row) { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); column-gap: 40px; align-content: start; }
+  /* Rows kept together in one part are rows of the grid like the others: the part must not be one tall cell with a gap beside it. */
+  html[data-look="new"] .sp-body .k-card:has(> .k-row ~ .k-row ~ .k-row ~ .k-row ~ .k-row) > [data-added]:has(> .k-row) { display: contents; }
+  html[data-look="new"] .sp-body .k-card .k-learnt { grid-column: 1 / -1; padding: var(--space-2) 0; }
+  html[data-look="new"] .sp-body .k-card:has(> .k-row ~ .k-row ~ .k-row ~ .k-row ~ .k-row) > .k-row { border-top: 0; border-bottom: 1px solid var(--border-subtle); }
+  html[data-look="new"] .sp-body .k-row { max-width: calc(720 * var(--k)); }
+  html[data-look="new"] .sp-body :is(.may-says, .k-card:not(:has(> .k-row ~ .k-row ~ .k-row ~ .k-row ~ .k-row))) { max-width: calc(760 * var(--k)); }
+}
+/* Back and close are round white buttons; the title stands close under the tabs. */
+html[data-look="new"] .sp > header { padding-top: 2px; }
+html[data-look="new"] .sp > header > .k-icon { background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp > header > .k-icon:first-child { margin: 0 8px 0 0; }
+html[data-look="new"] .sp-body .provider-line > span:first-child { font-weight: var(--weight-750); }
+html[data-look="new"] .sp-body .model-choice { padding: 8px 10px 8px 18px; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+
+/* The list: white rows that open, what is set at the right, then a chevron. */
+html[data-look="new"] .sp-words { gap: 8px; }
+html[data-look="new"] .sp-word { justify-content: flex-start; align-items: center; gap: var(--space-3); height: auto; min-height: 50px; padding: 0 18px; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); }
+html[data-look="new"] .sp-word:hover { box-shadow: inset 0 0 0 1px var(--border-strong), var(--glow-hover); }
+html[data-look="new"] .sp-word > b { width: auto; flex: 1 1 auto; font-size: var(--size-body); font-weight: var(--weight-750); line-height: 22px; }
+html[data-look="new"] .sp-word > span { flex: 0 1 auto; color: var(--text-muted); font-size: var(--size-label); }
+html[data-look="new"] .sp-word::after { content: ""; flex: none; width: 7px; height: 7px; border: solid var(--text-muted); border-width: 2px 2px 0 0; rotate: 45deg; }
+html[data-look="new"] .sp-words[data-at] .sp-word:not([data-on]) { opacity: 1; }
+html[data-look="new"] .sp-word[data-on] > b { translate: none; }
+html[data-look="new"] .sp-arrow { display: none; }
+
+/* A page of settings: its parts are cards, its headings ink. */
+html[data-look="new"] .sp-body :is(h3, h4, .k-card > h3) { color: var(--text-primary); font-weight: var(--weight-800); }
+html[data-look="new"] .sp-body .k-card { padding: 18px 20px; border-radius: var(--corner-24); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body .k-control > .k-select { color: var(--text-primary); }
+html[data-look="new"] .sp-body .k-switch[aria-checked="true"]::before { background: var(--light); }
+/* What opens is a white row with its arrow at the right; a provider is a white card. */
+html[data-look="new"] .stage .k-fold-head { min-height: 50px; padding: 8px 18px; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); font-size: var(--size-body); font-weight: var(--weight-750); }
+html[data-look="new"] .stage .k-fold-head:hover { box-shadow: inset 0 0 0 1px var(--border-strong), var(--glow-hover); }
+html[data-look="new"] .stage .k-fold-head > .icon { order: 1; margin-left: auto; }
+html[data-look="new"] .stage .k-fold-body { padding: var(--space-3) 18px; }
+html[data-look="new"] .stage .provider { padding: 8px 10px 8px 18px; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); font-size: var(--size-body); }
+
+/* Groups stand in white cards: the folder, the figures of a chat and its limit, the parts of Help, each thing remembered. */
+html[data-look="new"] .sp-body :is(.workspace-screen, #stats, [data-testid="stats"], [data-testid="usage-limit"], [data-testid="backup"], [data-testid="help"], [data-testid="about"]) { padding: 18px 20px; border-radius: var(--corner-24); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body .memories { display: grid; gap: 8px; }
+html[data-look="new"] .sp-body .memories > li { padding: 14px 18px; border: 0; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+
+/* Search over everything: one column, as tall as what it holds, at most 60% of the window. */
+html[data-look="new"] .k-sheet:has(.search-body) { width: min(calc(640 * var(--k)), 92vw); height: auto; max-height: 60vh; align-self: start; margin-top: 18vh; }
+html[data-look="new"] .search-head { padding: 12px 18px 12px 24px; }
+/* The top line is the field: no second shape inside it. */
+html[data-look="new"] .k-sheet .search-head input.search-field:is(input, :focus, :focus-visible):not([type=checkbox], [type=radio], [type=range]) { border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; }
+/* The list ends in air, not in a cut row. */
+html[data-look="new"] .search-found { padding-bottom: 28px; -webkit-mask-image: linear-gradient(to top, transparent, var(--bg-canvas) 28px); mask-image: linear-gradient(to top, transparent, var(--bg-canvas) 28px); }
+html[data-look="new"] .search-body { grid-template-columns: minmax(0, 1fr); }
+html[data-look="new"] .search-row { min-height: 44px; padding-inline: 14px; border-radius: var(--radius-full); color: var(--text-primary); font-weight: var(--weight-650); }
+html[data-look="new"] .search-row[aria-selected="true"] { background: var(--fill-chosen); }
+html[data-look="new"] .search-row[aria-disabled="true"] { color: var(--text-muted); }
+html[data-look="new"] .search-says { display: none; }
+
+@container stage (max-width: 380px) {
+  html[data-look="new"] .sp > header > h2 { font-size: calc(19 * var(--k) * var(--t)); line-height: calc(24 * var(--k)); font-stretch: normal; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+  html[data-look="new"] .sp > header { padding-inline: 10px; gap: 2px; }
+  html[data-look="new"] .sp > header > .k-icon:first-child { margin-right: 4px; }
+  html[data-look="new"] .sp-body { padding-inline: 16px; }
+}
+
+/* Menus show names only; what a choice means is written out on Settings > Safety, behind its (i). */
+html[data-look="new"] .k-option small[hidden] { display: none; }
+html[data-look="new"] .may-says { box-sizing: border-box; margin: 0; }
+html[data-look="new"] .sp-body[data-told] .may-says { display: grid; gap: 14px; padding: 18px 22px; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .may-says dt { font-weight: var(--weight-750); }
+html[data-look="new"] .may-says dd { margin: 2px 0 0; color: var(--text-muted); }
+
+/* Changes and History: the same big title, each thing in a card, columns where there is room. */
+html[data-look="new"] .stage :is([data-testid="changes"] > h1, .history-title) { margin: 0 0 4px; font-size: calc(34 * var(--k) * var(--t)); line-height: calc(40 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.03em; color: var(--text-primary); }
+html[data-look="new"] .stage :is(.hstep, .stage-file, .k-state) { border: 0; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); padding: 16px 20px; }
+html[data-look="new"] .stage .stage-file { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; border-radius: var(--corner-18); padding-block: 10px; }
+html[data-look="new"] .stage .history-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(440 * var(--k))), 1fr)); gap: 10px; align-content: start; align-items: start; }
+html[data-look="new"] .stage .hstep.looked { box-shadow: inset 0 0 0 2px var(--light), var(--shadow-contact); }
+html[data-look="new"] .stage .hs-label { color: var(--text-primary); font-weight: var(--weight-750); }
+html[data-look="new"] .stage .hs-label { font-size: var(--size-body); }
+/* A narrow pane: the tabs go to a second line, so the chosen one is never out of sight. */
+@container stage (max-width: 380px) {
+  html[data-look="new"] .stage-tabs { flex-wrap: wrap; overflow: visible; }
+  html[data-look="new"] .stage-tabs[data-more] { mask-image: none; }
+  html[data-look="new"] .stage-tabs[data-more]::after { display: none; }
+}
+/* One head for Files, Changes and History: same place, same space under it. */
+html[data-look="new"] .stage .stage-body:has(.history, [data-testid="changes"], > .files) { padding: 20px 32px 24px; }
+html[data-look="new"] .stage .stage-body .doc[data-testid="changes"] { max-width: none; }
+html[data-look="new"] .stage :is([data-testid="changes"] > h1, .history-title, .files-title) { margin: 0 0 16px; }
+html[data-look="new"] .stage .history { gap: 12px; }
+html[data-look="new"] .stage .history-title { margin-bottom: 4px; }
+html[data-look="new"] .stage .files-kind { order: 1; margin-left: auto; padding-right: 8px; }
+html[data-look="new"] .stage .files-none { min-height: 38vh; align-content: center; }
+html[data-look="new"] .stage .history-line { padding: 16px 8px 14px; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .stage .history-line ~ .history-list { padding-top: 2px; }
+/* Changed lines stand close together, one block for each file. */
+html[data-look="new"] .stage .lines, html[data-look="new"] .stage .lines[data-big] { margin: 8px 0 20px; padding-block: 6px; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); font-size: var(--size-label); line-height: 24px; }
+html[data-look="new"] .stage .lines > div, html[data-look="new"] .stage .lines[data-big] > div { width: max-content; min-width: 100%; margin: 0; padding-inline: 16px; border-radius: 0; }
+/* Git: the same cards and one ink. */
+html[data-look="new"] .stage .git { gap: 20px; }
+html[data-look="new"] .stage .git :is(h3, .p-head > strong) { color: var(--text-primary); font-weight: var(--weight-800); }
+html[data-look="new"] .stage .git-row { min-height: 52px; margin-bottom: 8px; padding: 6px 10px 6px 16px; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .stage .git-row.on { box-shadow: inset 0 0 0 2px var(--light); }
+html[data-look="new"] .stage .git-row > .ask-first > button:only-child { color: var(--diff-removed-fg); }
+/* A file open beside the list: names stay readable, the row's buttons go under them; the open file's name has its own line. */
+html[data-look="new"] .stage .files[data-shows] .tree > li { flex-wrap: wrap; }
+html[data-look="new"] .stage .files[data-shows] .tree > li > .tree-row { min-width: 9em; }
+html[data-look="new"] .stage .files .preview-head > .ellipsis { flex-basis: 100%; }
+/* Tasks and Helpers: the same big title; each task and helper a card. */
+html[data-look="new"] .stage :is(.plan-title, .helpers-title) { margin: 0 0 16px; font-size: calc(34 * var(--k) * var(--t)); line-height: calc(40 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.03em; color: var(--text-primary); }
+html[data-look="new"] .stage :is(.plan-steps, .helper-list) { display: grid; gap: 8px; }
+html[data-look="new"] .stage :is(.plan-step, .helper-list > li) { border: 0; border-radius: var(--corner-20); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); padding: 12px 18px; }
+/* Goal as a heading with its tokens as a bar; grey sentences readable. */
+html[data-look="new"] .stage .goal .plan-goal { margin: 0; color: var(--text-primary); font-size: var(--size-title); font-weight: var(--weight-800); }
+html[data-look="new"] .stage .goal .hint, html[data-look="new"] .stage .plan > .hint { color: var(--text-muted); opacity: 1; }
+html[data-look="new"] .stage .goal-dial { margin: 4px 0; width: calc(130 * var(--k)); text-align: center; color: var(--text-primary); }
+html[data-look="new"] .stage .goal-dial svg { display: block; width: 100%; fill: none; stroke-linecap: round; }
+html[data-look="new"] .stage .goal-dial .arc { stroke: currentColor; stroke-opacity: .18; stroke-width: 3; }
+html[data-look="new"] .stage .goal-dial .red { stroke: var(--dial-red); stroke-width: 4; }
+html[data-look="new"] .stage .goal-dial .tick { stroke: currentColor; stroke-opacity: .25; stroke-width: 2; }
+html[data-look="new"] .stage .goal-dial .needle { stroke: var(--look-coral); stroke-width: 4; transform-origin: 100px 100px; transform-box: view-box; animation: goal-needle 1.4s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes goal-needle { from { transform: rotate(-135deg); } }
+@media (prefers-reduced-motion: reduce) { html[data-look="new"] .stage .goal-dial .needle { animation: none; } }
+html[data-look="new"] .stage .goal-dial text { fill: currentColor; stroke: none; text-anchor: middle; font-style: italic; }
+html[data-look="new"] .stage .goal-dial .big { font-size: calc(50 * var(--k) * var(--t)); font-weight: var(--weight-650); }
+html[data-look="new"] .stage .goal-dial .unit { font-size: calc(15 * var(--k) * var(--t)); opacity: .65; }
+html[data-look="new"] .stage .goal-dial figcaption { color: var(--text-muted); font-size: var(--size-label); }
+html[data-look="new"] .stage .goal-dial ~ .plan-actions { margin-top: 8px; }
+html[data-look="new"] .stage .goal:has(.goal-dial) [data-testid="goal-spent"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* A round mark for each task: done, at work, to do; the one at work stands out. */
+html[data-look="new"] .stage .plan-mark { display: grid; place-content: center; width: 22px; height: 22px; padding: 0; border: 2px solid var(--border-strong); border-radius: var(--radius-full); }
+html[data-look="new"] .stage .s-done .plan-mark { border-color: var(--lagoon); background: var(--lagoon); color: var(--bg-elevated); }
+html[data-look="new"] .stage .s-doing .plan-mark { border-color: var(--light); color: var(--light); }
+html[data-look="new"] .stage .plan-step.s-doing { box-shadow: inset 0 0 0 2px var(--light), var(--shadow-raised, var(--shadow-contact)); padding-block: 18px; }
+html[data-look="new"] .stage .plan-step.s-doing .plan-step-text { font-weight: var(--weight-800); }
+html[data-look="new"] .stage .plan-step-meta { color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-750); letter-spacing: .06em; text-transform: uppercase; }
+/* Helpers: the cards first, the drawing below them; the helper's sign stays small, the drawing's rule must not stretch it. */
+html[data-look="new"] .stage .helpers-both { grid-template-columns: minmax(0, 1fr); }
+/* The large drawing of the old look goes: the cards say the name, the state and the work of each. */
+html[data-look="new"] .stage .helpers-picture { display: none; }
+html[data-look="new"] .stage .apart .part-name svg { position: static; width: 10px; height: 10px; }
+html[data-look="new"] .stage .helper-list .h-sign { display: none; }
+/* Beside a chat that is seen, the chat says what is being done: the foot of the pane stays free. */
+html[data-look="new"] .stage .dock-hud:not(:has(.dock-stop)) { display: none; }
+html[data-look="new"] .stage:has(.dock-hud:not(:has(.dock-stop))) .stage-body { margin-bottom: 10px; padding-bottom: 14px; -webkit-mask-image: none; mask-image: none; }
+/* Settings, second round: groups in cards, ordered lists as white cards, one blue for the main press. */
+html[data-look="new"] .sp-body section:has(> h3 ~ .k-row), html[data-look="new"] .sp-body .chat-groups, html[data-look="new"] .sp-body .modules-get { padding: 16px 20px; border: 0; border-radius: var(--corner-24); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body section > h3 { margin-bottom: 8px; }
+html[data-look="new"] .sp-body .chat-groups { display: grid; gap: 16px; }
+html[data-look="new"] .sp-body .chat-group > h3 { margin: 0 0 8px; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-750); letter-spacing: .06em; text-transform: uppercase; }
+html[data-look="new"] .sp-body .chain { margin: 8px 0; padding: 4px 12px 4px 18px; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body .chain li { gap: 8px; min-height: 48px; padding-block: 6px; }
+html[data-look="new"] .sp-body .chain .k-icon { border: 1px solid var(--border-subtle); border-radius: var(--radius-full); }
+html[data-look="new"] .sp-body .k-fold + .k-fold { margin-top: 8px; }
+html[data-look="new"] .sp-body .k-tabs + * { margin-top: 14px; }
+html[data-look="new"] .sp-body .p-big > strong { font-family: var(--font-ui); font-weight: var(--weight-850); letter-spacing: -.02em; }
+html[data-look="new"] .sp-body .meter-bar { height: 10px; background: var(--fill-chosen); }
+html[data-look="new"] .sp-body .modules .k-button.ink:not(:disabled) { background: var(--light); color: var(--bg-elevated); }
+html[data-look="new"] .sp-body .k-state { padding: 32px 24px; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body .p-word { border-radius: var(--radius-full); }
+/* A row that stands alone on a page is its own card. */
+html[data-look="new"] .sp-body .k-stack > .k-row { padding: 10px 20px; border: 0; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+/* A large screen: two columns that fill the width; a choice is never cut. */
+@container stage (min-width: 1300px) {
+  html[data-look="new"] .sp-body section.k-stack, html[data-look="new"] .sp-body > .k-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-look="new"] .sp-body .k-card:has(> .k-row ~ .k-row ~ .k-row ~ .k-row ~ .k-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+html[data-look="new"] .sp-body .k-row > .k-control > .k-select { max-width: none; }
+/* The pages of this chat: browser and shortcuts in cards too. */
+html[data-look="new"] .sp-body :is([data-testid="browser-tab"], [data-testid="shortcuts"]) { padding: 18px 22px; border-radius: var(--corner-24); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body [data-testid="shortcuts"] { max-width: calc(900 * var(--k)); }
+/* Sources: the same big title, one card for each thing the answer stands on. */
+html[data-look="new"] .stage [data-testid="sources-tab"] { max-width: none; }
+html[data-look="new"] .stage [data-testid="sources-tab"] > h1 { margin: 0 0 16px; font-size: calc(34 * var(--k) * var(--t)); line-height: calc(40 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.03em; color: var(--text-primary); }
+html[data-look="new"] .stage [data-testid="sources-tab"] > .stage-line { margin-bottom: 8px; padding: 0 18px; border: 0; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); font-size: var(--size-body); }
+/* Library, skills, servers and modes: each thing a card. */
+html[data-look="new"] .sp-body :is(.lib-row, .server-row, .skill-row) { margin-bottom: 8px; padding: 12px 18px; border: 0; border-radius: var(--corner-20); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body :is(.library, .servers) .k-fold-head { box-shadow: inset 0 0 0 1px var(--border-subtle); }
+/* Page: the file's name, its two presses, then its words on a white card. */
+html[data-look="new"] .stage .page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; }
+html[data-look="new"] .stage .page-head > h1 { flex: 1 1 100%; margin: 0; font-size: calc(34 * var(--k) * var(--t)); line-height: calc(40 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.03em; color: var(--text-primary); overflow-wrap: anywhere; }
+html[data-look="new"] .stage [data-testid="page"] > :is(.doc-plain, .md) { padding: 20px 24px; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+/* Cards where things stood loose on the ground. */
+html[data-look="new"] .sp-body :is([data-testid="side-question"], [data-testid="subagents"] > .setting-row, [data-testid="usage-all"] > section, [data-testid="usage-all"] section[aria-label="What is left"], [data-testid="year-back"], .skills-side, [data-testid="order-page"] .k-fold, :has(> .mode-row)) { padding: 16px 20px; border: 0; border-radius: var(--corner-24); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body [data-testid="subagents"] > .setting-row { margin-bottom: 8px; }
+html[data-look="new"] .sp-body [data-testid="subagents"] code { font-family: var(--font-ui); font-weight: var(--weight-750); }
+html[data-look="new"] .sp-body [data-testid="side-question"] .k-button.ink:not(:disabled), html[data-look="new"] .sp-body [data-testid="browser-tab"] .k-button:not(.quiet):not(:disabled) { background: var(--light); color: var(--bg-elevated); }
+html[data-look="new"] .sp-body [data-testid="browser-state"] { font-weight: var(--weight-800); }
+html[data-look="new"] .sp-body [data-testid="order-page"] .k-fold-head { box-shadow: none; padding-inline: 0; }
+html[data-look="new"] .sp-body .mode-row .k-status { margin-left: 10px; }
+
+/* The goal: words at the left, its dial at the right when the pane is wide enough; the tasks stay in sight. */
+html[data-look="new"] .stage .goal:has(.goal-dial) { display: grid; justify-items: start; align-content: start; row-gap: 4px; }
+html[data-look="new"] .stage .goal .goal-title { margin: 0; color: var(--light); font-size: var(--size-small); font-weight: var(--weight-800); letter-spacing: .08em; text-transform: uppercase; }
+html[data-look="new"] .stage .goal .plan-goal { font-size: calc(22 * var(--k) * var(--t)); line-height: 1.25; }
+html[data-look="new"] .stage .goal .plan-actions { margin: 4px 0; }
+html[data-look="new"] .stage .goal [data-testid="goal-rule"] { margin: 0; font-size: var(--size-small); }
+@container stage (min-width: 560px) {
+  html[data-look="new"] .stage .goal:has(.goal-dial) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
+  html[data-look="new"] .stage .goal:has(.goal-dial) > * { grid-column: 1; }
+  html[data-look="new"] .stage .goal > .goal-dial { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+}
+/* The task list runs down to the pane's edge; the line of the work floats over its end. */
+html[data-look="new"] .stage:has(.dock-hud) .stage-body:has(.plan-steps) { margin-bottom: 1px; padding-bottom: 66px; -webkit-mask-image: none; mask-image: none; }

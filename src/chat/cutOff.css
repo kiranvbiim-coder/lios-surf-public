@@ -1,0 +1,20 @@
+/* The line of a step that was cut off: a light that fades out into a gap, and after the gap the same length of empty track. Nobody knows how far the step came, so the line says only that it
+ * broke: both parts are alike and nothing marks a place on it. It comes once, with the question, and stands still from then on. */
+.cut-line { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; height: 12px; margin: 2px 0 var(--space-4); align-items: center; }
+.cut-line > i { height: 3px; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--light) 55%, transparent); transform-origin: 0 50%; }
+.cut-line > b { height: 2px; background-image: linear-gradient(90deg, var(--border-control) 50%, transparent 0); background-size: 8px 2px; }
+.dialog > .cut-words { max-height: 300px; margin: 0 0 var(--space-2); overflow: auto; overscroll-behavior: contain; color: var(--text-primary); font-size: var(--size-label); line-height: 1.42; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog > .cut-ask { margin: var(--space-3) 0 0; color: var(--text-primary); font-size: var(--size-body); line-height: 1.42; font-weight: var(--weight-label); }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-motion]) .cut-line > i { animation: cut-runs var(--dur-rise) var(--ease-smooth-fallback); } }
+@keyframes cut-runs { from { transform: scaleX(0); } }
+@media (forced-colors: active) { .cut-line > i, .cut-line > b { forced-color-adjust: none; background: CanvasText; } }
+/* The host's parts: every step on its own, plain, in the code font; only the steps scroll, so the question and the answers stay in sight. */
+.dialog > .cut-sentence { margin: 0 0 var(--space-2); color: var(--text-primary); font-size: var(--size-label); line-height: 1.42; overflow-wrap: anywhere; }
+.cut-steps { max-height: clamp(84px, 100vh - 500px, 300px); margin: 0 0 var(--space-2); overflow-y: auto; overscroll-behavior: contain; }
+.cut-steps h4 { margin: var(--space-2) 0 var(--space-1); font-size: var(--size-label); font-weight: var(--weight-label); }
+.cut-steps p { margin: 0 0 var(--space-1); white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog .cut-steps pre { max-height: none; margin: 0 0 var(--space-2); font-weight: var(--weight-body, 400); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* The guard round every card (cardRest.ts) has no box of its own. */
+.card-rest, .question-inside { display: contents; }
+.question-inside[hidden] { display: none; }
+.fold-question { display: block; margin: 0 0 var(--space-2) auto; font-size: var(--size-small); }

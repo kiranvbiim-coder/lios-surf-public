@@ -1,0 +1,32 @@
+/* Several searches, pages or browser steps as one: a card like a step's, and opened the steps under it. */
+.stepblock, .stepblock-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.stepblock[data-many] > .stepblock-steps { padding-left: var(--space-4); }
+.stepblock-card { position: relative; min-width: 0; border-radius: var(--radius-lg); background: var(--glass-run); box-shadow: 0 0 0 1px var(--border-subtle); }
+.stepblock-head { display: flex; align-items: baseline; gap: var(--space-2); box-sizing: border-box; width: 100%; min-height: 28px; padding: 5px 10px; border: 0; border-radius: inherit; background: none; color: var(--text-primary); font-family: var(--font-ui); font-size: var(--size-label); line-height: 1.42; text-align: left; cursor: pointer; }
+.stepblock-head:hover { background: var(--fill-hover); }
+.stepblock-head:active { background: var(--fill-press); }
+.stepblock-head:focus-visible { outline: 2px solid var(--light); outline-offset: -2px; }
+.stepblock-dot { flex: none; align-self: flex-start; width: 7px; height: 7px; margin: 5px 2px 0 0; border-radius: var(--radius-full); background: var(--status-success-fg); }
+/* Some did not work: neither green nor red. */
+.stepblock-card[data-state="some"] .stepblock-dot { background: var(--status-warning-fg); }
+.stepblock-card[data-state="failed"] .stepblock-dot { background: var(--status-danger-fg); }
+.stepblock-card[data-state="running"] .stepblock-dot { background: var(--light); box-shadow: 0 0 12px 2px var(--light-ring); }
+.stepblock-what { display: flex; flex: 1; flex-wrap: wrap; gap: 0 var(--space-3); min-width: 0; }
+.stepblock-title { color: var(--word-title); font-weight: var(--weight-label); }
+.stepblock-count { color: var(--text-secondary); font-size: var(--size-small); }
+.stepblock-count.missed { color: var(--status-danger-fg); }
+/* All the questions, two lines of them; opened each stands on its own step. */
+.stepblock-about { display: -webkit-box; flex-basis: 100%; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--text-secondary); font-size: var(--size-label); line-height: 1.5; overflow-wrap: anywhere; }
+.stepblock-chev { flex: none; align-self: flex-start; width: 6px; height: 6px; margin: 4px 3px 0 var(--space-1); border: solid var(--text-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+.stepblock-head[aria-expanded="true"] .stepblock-chev { transform: rotate(45deg); }
+/* The clock of the block stands where the clock of a step does. */
+.stepblock-card > .step-clock { right: 36px; }
+.stepblock-card:has(> .step-clock) .stepblock-what { padding-right: 52px; }
+:root[data-state="ask"] .stepblock-card > .k-beam { display: none; }
+/* Out of sight it gives up its layers as a step does (chat.css). */
+.talk-part[data-away] .stepblock-card { position: static; }
+.stepblock-pictures { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding: 0 10px 10px; }
+.stepblock-pictures .stepimage-btn { max-width: 100%; }
+.stepblock-strip { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.stepblock-strip .stepimage { max-width: 112px; max-height: 72px; }
+@media (forced-colors: active) { .stepblock-card { border: 1px solid CanvasText; } .stepblock-dot { forced-color-adjust: none; background: CanvasText; } }

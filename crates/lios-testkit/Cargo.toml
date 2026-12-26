@@ -1,0 +1,22 @@
+[package]
+name = "lios-testkit"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Synthetic provider and scripted fake engine for tests; never shipped"
+
+[dependencies]
+serde_json.workspace = true
+# For the Company bridge test binary (never shipped): the real bridge with a file token store.
+lios-company = { path = "../lios-company", features = ["testdouble"] }
+
+[dev-dependencies]
+base64 = "0.23"
+ed25519-dalek.workspace = true
+lios-engine = { path = "../lios-engine", features = ["unverified-engine"] }
+omp-rpc.workspace = true
+sha2.workspace = true
+url = "2"
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true

@@ -1,0 +1,378 @@
+/* The new look: layout only; every colour is a name of tokens.css. Each rule stands under data-look="new", so today's look is untouched. */
+@font-face { font-family: "LiOS Look"; src: url("./mona.ttf") format("truetype"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+
+/* The ground: still, one soft light above and one below. Nothing is drawn or redrawn behind the words. */
+html[data-look="new"] .window { background-color: var(--bg-canvas); background-image: radial-gradient(70% 60% at 78% 8%, var(--look-sky), transparent 70%), radial-gradient(60% 55% at 4% 100%, var(--look-sea), transparent 72%); }
+html[data-look="new"] .shade { display: none; }
+html[data-look="new"] .bar-dot { display: none; }
+
+/* The bar: the name, what needs the person, Search, Menu. */
+html[data-look="new"] { --titlebar-h: 66px; }
+html[data-look="new"] .titlebar { padding-top: 6px; }
+html[data-look="new"] .titlebar-side.end { gap: var(--space-2); padding-right: 18px; }
+.nl-brand { display: inline-flex; align-items: center; gap: 9px; margin-left: 18px; font-size: calc(16 * var(--k)); white-space: nowrap; }
+/* The name stands where the design has it, at the corner; in the Mac app it keeps clear of the window's own buttons. */
+html[data-look="new"] .nl-brand { margin-left: max(4px, 34 * var(--k) - 14px - var(--titlebar-safe)); }
+html[data-mock][data-look="new"]:not([data-fullscreen]) { --titlebar-safe: 0px; }
+.nl-brand img { width: 22px; height: 22px; }
+.nl-brand b { font-size: var(--size-same); font-weight: var(--weight-800); letter-spacing: -.02em; }
+.nl-brand i { font-style: normal; color: var(--family-aurora); }
+.nl-search, .nl-menu-button, .nl-needs { display: inline-flex; flex: none; align-items: center; gap: 14px; height: 40px; padding: 0 18px; border: 0; border-radius: var(--radius-full); background: var(--bg-elevated); color: var(--text-primary); font: inherit; font-size: var(--size-label); font-weight: var(--weight-650); box-shadow: var(--shadow-contact);  }
+.nl-search kbd { font: 600 var(--size-small) var(--font-ui); color: var(--text-muted); }
+.nl-search:hover, .nl-needs:hover { box-shadow: var(--glow-hover); }
+.nl-search svg { margin-right: -6px; }
+.nl-menu-button { background: var(--text-primary); color: var(--bg-elevated); }
+.nl-menu-button i { width: 6px; height: 6px; margin-right: -8px; border-radius: var(--corner-half); background: currentColor; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.nl-menu-button i:first-of-type { margin-left: -2px; }
+.nl-menu-button:hover i:first-of-type { transform: translateX(-3px); }
+.nl-menu-button:hover i:last-of-type { transform: translateX(3px); }
+.nl-menu-button:hover { background: var(--light); color: var(--on-light); }
+.nl-needs { background: var(--glass-ask); color: var(--ask-fg); }
+html[data-look="new"] .chat-news .news-asks { height: 34px; background: var(--glass-ask); color: var(--ask-fg); font-weight: var(--weight-650); }
+.nl-search:focus-visible, .nl-menu-button:focus-visible, .nl-needs:focus-visible, .nl-menu button:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+@media (max-width: 800px) { .nl-search kbd { display: none; } }
+
+/* The Menu. */
+.nl-veil { position: fixed; inset: 0; z-index: var(--z-pop); display: grid; place-items: center; overflow: auto; padding: 24px; background: var(--veil); backdrop-filter: var(--pop-blur); animation: nl-in 160ms ease-out; }
+.nl-menu { width: min(860px, 100%); margin: auto; }
+.nl-menu h2 { margin: 0 0 18px; font-size: calc(40 * var(--k)); line-height: 1; font-weight: var(--weight-800); letter-spacing: -.035em; font-stretch: 112%; text-align: center; }
+.nl-menu section { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: start; gap: var(--space-3); margin-bottom: var(--space-3); }
+.nl-menu h3 { margin: 0; padding-top: 18px; font-size: var(--size-small); font-weight: var(--weight-700); color: var(--text-muted); text-align: right; }
+.nl-menu section > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-2); }
+.nl-menu section button { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; padding: 8px 16px; border: 0; border-radius: var(--radius-xl); background: var(--bg-elevated); color: var(--text-primary); font: inherit; font-size: var(--size-body); font-weight: var(--weight-650); text-align: left; box-shadow: var(--shadow-contact); transition: transform var(--dur-press); }
+.nl-menu section button small { font-size: var(--size-small); font-weight: var(--weight-500); color: var(--text-muted); }
+.nl-menu section button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--glow-hover); }
+.nl-menu section button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--light); }
+.nl-menu section button:disabled { color: var(--text-disabled); }
+.nl-menu-foot { display: flex; justify-content: center; }
+@media (max-width: 800px) { .nl-menu section { grid-template-columns: minmax(0, 1fr); gap: 4px; } .nl-menu h3 { padding: 0; text-align: left; } }
+@keyframes nl-in { from { opacity: 0; } }
+
+/* The chats, as the drawer of the design: a large rounded sheet slides in. The edge itself shows nothing; only the keyboard sees the button. */
+.nl-edge { position: absolute; z-index: var(--z-sheet); top: 0; bottom: 0; left: 0; width: 12px; overflow: hidden; padding: 0; border: 0; background: none; color: transparent; font-size: calc(1 * var(--k)); }
+.nl-edge:focus-visible { width: auto; top: calc(50% - 20px); bottom: auto; height: 40px; padding: 0 14px; border-radius: 0 var(--radius-full) var(--radius-full) 0; background: var(--bg-elevated); color: var(--text-primary); font-size: var(--size-label); box-shadow: var(--shadow-ambient); outline: 2px solid var(--light); }
+html[data-look="new"] .list-column { display: flex; flex-direction: column; margin: 8px 0 16px 12px; padding: 14px 12px 8px; border-radius: var(--corner-34); background: var(--glass-pop); -webkit-backdrop-filter: var(--pop-blur); backdrop-filter: var(--pop-blur); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .list-column > .sidebar { flex: 1; height: auto; }
+html[data-look="new"] .frame[data-chats="hide"] .list-column { position: absolute; top: 0; bottom: 0; left: 0; z-index: var(--z-sheet); width: calc(320 * var(--k)); animation: nl-slide .5s cubic-bezier(.16, 1, .3, 1); transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .45s; }
+html[data-look="new"] .frame[data-chats="hide"] .list-column[data-closing] { transform: translateX(calc(-100% - 24px)); opacity: 0; }
+@keyframes nl-slide { from { transform: translateX(calc(-100% - 24px)); } }
+
+/* What stands in it: pills, large and calm. */
+html[data-look="new"] .list-column .ws-button { height: calc(36 * var(--k)); padding: 0 14px; border-radius: var(--radius-full); background: var(--fill-hover); font-weight: var(--weight-700); }
+html[data-look="new"] .list-column .side-search .search { height: calc(40 * var(--k)); border-radius: var(--radius-full); background: var(--fill-hover); box-shadow: none; }
+html[data-look="new"] .list-column .side-scroll { display: flex; flex-direction: column; gap: 2px; padding-inline: 0; }
+html[data-look="new"] .list-column .side-scroll > * { flex: none; }
+html[data-look="new"] .list-column .new-chat { height: auto; min-height: calc(40 * var(--k)); gap: 10px; padding: 0 14px; border-radius: var(--radius-full); font-size: var(--size-read); font-weight: var(--weight-750); }
+html[data-look="new"] .list-column .new-chat:not([data-testid="surf-button"]) { order: 1; margin-bottom: 4px; background: var(--light); color: var(--on-light); }
+html[data-look="new"] .list-column .new-chat:not([data-testid="surf-button"]) svg { color: var(--on-light); }
+html[data-look="new"] .list-column .side-scroll > [data-testid="surf-button"] { order: 0; }
+html[data-look="new"] .list-column .side-scroll > :not(.new-chat) { order: 2; }
+html[data-look="new"] .list-column .side-title { padding: 12px 14px 4px; color: var(--light); font-size: var(--size-small); font-weight: var(--weight-800); letter-spacing: .1em; text-transform: uppercase; }
+html[data-look="new"] .list-column .item-main { min-height: calc(36 * var(--k)); padding: 0 14px; border-radius: var(--radius-full); font-size: var(--size-body); font-weight: var(--weight-550); }
+html[data-look="new"] .list-column .row-more { right: 8px; border-radius: var(--radius-full); }
+html[data-look="new"] .list-column .profile { padding: 8px; border-radius: var(--radius-full); }
+.nl-pin { flex: none; height: 34px; border: 0; border-top: 1px solid var(--border-subtle); background: none; color: var(--text-muted); font: inherit; font-size: var(--size-small); font-weight: var(--weight-700); }
+.nl-pin:hover, .nl-pin:focus-visible { color: var(--light); }
+
+/* Office screens and the message box keep their parts; only the box is lifted off the ground. */
+html[data-look="new"] .composer { box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+/* What the AI may do is always readable: the model and the thinking give way first. */
+html[data-look="new"] .under-line.calm > .may { flex: none; max-width: 100%; }
+/* Without a model, "Choose a model" is the one thing to press: it stays whole, and the thinking gives way first. */
+html[data-look="new"] .under-line.calm > .choose { flex: none; }
+html[data-look="new"] .under-line.calm:has(> .choose) > .thinks { flex: 0 1 auto; min-width: 30px; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .nl-veil, .list-column { animation: none !important; } .nl-menu section button { transition: none; } }
+html:is([data-motion="calm"], [data-motion="off"]) .nl-veil, html:is([data-motion="calm"], [data-motion="off"]) .list-column { animation: none !important; }
+
+/* The opening, as the design: the surfer rides in over one line of water, the sign draws itself and fills, the name rises letter by letter, and all lifts away. */
+.nl-opening { position: fixed; inset: 0; z-index: var(--z-note); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: var(--bg-canvas); color: var(--text-primary); animation: nl-gone .6s cubic-bezier(.7, 0, .84, 0) 2.3s forwards; }
+.nl-opening-surf { width: min(64vmin, 660px); margin-bottom: -8vmin; filter: drop-shadow(0 30px 30px var(--border-strong)); animation: nl-surf-in 1.7s cubic-bezier(.2, .9, .25, 1) backwards; }
+.nl-opening-water { width: 200%; height: 10vh; overflow: visible; fill: none; stroke: var(--light); stroke-width: 3; opacity: .5; animation: nl-sail 2.9s linear backwards, nl-in .6s backwards; }
+.nl-opening-water path { vector-effect: non-scaling-stroke; }
+.nl-opening-sign { width: 76px; height: 84px; margin-top: 3vmin; overflow: visible; stroke-width: 1.6; }
+.nl-opening-sign path { fill-opacity: 0; stroke-dasharray: 1; animation: nl-line 1.1s ease-out .15s backwards, nl-ink .5s ease-out 1.1s forwards; }
+.nl-opening b { margin-top: 10px; font-size: calc(60 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.035em; line-height: 1; }
+.nl-opening b span { display: inline-block; animation: nl-up .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+.nl-opening b span:nth-child(n+6) { color: var(--family-aurora); }
+/* The name comes in letter by letter. */
+.nl-opening b span:nth-child(1) { animation-delay: 700ms; } .nl-opening b span:nth-child(2) { animation-delay: 755ms; } .nl-opening b span:nth-child(3) { animation-delay: 810ms; } .nl-opening b span:nth-child(4) { animation-delay: 865ms; } .nl-opening b span:nth-child(5) { animation-delay: 920ms; } .nl-opening b span:nth-child(6) { animation-delay: 975ms; } .nl-opening b span:nth-child(7) { animation-delay: 1030ms; } .nl-opening b span:nth-child(8) { animation-delay: 1085ms; } .nl-opening b span:nth-child(9) { animation-delay: 1140ms; }
+.nl-opening small { margin-top: 10px; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-700); letter-spacing: .14em; text-transform: uppercase; animation: nl-up .8s ease-out 1.3s backwards; }
+@keyframes nl-surf-in { from { transform: translate(-75vw, 6vh) rotate(-12deg); } 55% { transform: translate(4vw, -2vh) rotate(5deg); } }
+@keyframes nl-sail { to { transform: translateX(-25%); } }
+@keyframes nl-line { from { stroke-dashoffset: 1; } }
+@keyframes nl-ink { to { fill-opacity: 1; } }
+@keyframes nl-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes nl-gone { to { opacity: 0; visibility: hidden; transform: translateY(-8vh); } }
+
+/* The sheet, light, on a soft blue frame. */
+html[data-look="new"] .office { background-color: var(--bg-canvas); background-image: radial-gradient(60% 50% at 80% 0, var(--look-sky), transparent 70%), radial-gradient(60% 50% at 0 100%, var(--look-sea), transparent 70%); }
+html[data-look="new"] .office-body { background: var(--bg-elevated); border-radius: var(--radius-lg); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .office-head h2 { font-size: calc(22 * var(--k)); font-weight: var(--weight-800); letter-spacing: -.02em; }
+
+/* The calendar lies on the page itself: no veil, no second frame. */
+html[data-look="new"] .k-sheet-back:has(.nl-cal) { display: flex; padding: 0; animation: none; background-color: var(--bg-canvas); background-image: radial-gradient(70% 60% at 78% 0, var(--look-sky), transparent 70%), radial-gradient(60% 55% at 4% 100%, var(--look-sea), transparent 72%); }
+html[data-look="new"] .k-sheet.large:has(.nl-cal) { position: relative; width: 100%; max-width: none; height: 100%; border-radius: 0; background: none; box-shadow: none; outline: 0; animation: nl-in 160ms ease-out; }
+html[data-look="new"] .k-sheet:has(.nl-cal) > .k-body { display: flex; min-height: 0; overflow: hidden; padding: 0 28px 20px; scrollbar-gutter: auto; }
+.nl-cal-top { display: flex; justify-content: flex-end; gap: var(--space-2); padding: 4px 28px 8px; }
+.nl-cal-top button, .nl-cal-title button, .nl-cal-acts button { min-width: 36px; height: 36px; padding: 0 16px; border: 0; border-radius: var(--radius-full); background: var(--bg-elevated); color: var(--text-primary); font: inherit; font-size: var(--size-label); font-weight: var(--weight-700); box-shadow: var(--shadow-contact); }
+.nl-cal button:hover:not(:disabled), .nl-cal-top button:hover { box-shadow: var(--glow-hover); }
+.nl-cal [aria-expanded="true"], .nl-cal-top [aria-expanded="true"] { background: var(--text-primary); color: var(--bg-elevated); }
+.nl-cal { display: grid; flex: 1; grid-template-columns: minmax(170px, 1fr) minmax(0, 3.6fr) minmax(220px, 1.2fr); gap: calc(28 * var(--k)); min-height: 0; }
+.nl-cal-title { container-type: inline-size; min-width: 0; }
+.nl-cal-title p { margin: 0 0 6px; color: var(--light); font-size: var(--size-label); font-weight: var(--weight-800); }
+.nl-cal-title h1 { display: flex; flex-direction: column; margin: 0 0 18px; font-size: clamp(calc(30 * var(--k)), 3.6vw, calc(60 * var(--k))); line-height: 1; font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.035em; }
+.nl-cal-title h1 span { color: var(--text-muted); font-size: var(--size-part); font-weight: var(--weight-300); letter-spacing: 0; }
+.nl-cal-title div { display: flex; flex-wrap: wrap; gap: 6px; }
+.nl-cal-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.nl-cal-week, .nl-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: calc(10 * var(--k)); }
+.nl-cal-week span { color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-800); text-align: center; }
+.nl-cal-grid { flex: 1; min-height: 0; grid-template-rows: repeat(5, minmax(0, 1fr)); }
+.nl-cal-grid[data-weeks="4"] { grid-template-rows: repeat(4, minmax(0, 1fr)); }
+.nl-cal-grid[data-weeks="6"] { grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.nl-day { display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; min-height: 0; overflow: hidden; padding: calc(7 * var(--k)) calc(8 * var(--k)); border: 0; border-radius: calc(16 * var(--k)); background: var(--bg-elevated); color: var(--text-primary); font: inherit; text-align: left; box-shadow: var(--shadow-contact); transition: transform var(--dur-press); }
+.nl-day:hover { transform: translateY(-3px); }
+.nl-cal .nl-day[data-other] { background: transparent; box-shadow: none; color: var(--text-muted); }
+.nl-day b { color: var(--text-muted); font-size: var(--size-label); }
+.nl-day[data-today] { background: var(--text-primary); color: var(--bg-elevated); }
+.nl-day[data-today] b { color: inherit; }
+.nl-day[aria-pressed="true"] { outline: 2px solid var(--light); outline-offset: -2px; }
+.nl-day span { flex: none; padding: 2px 7px; border-radius: var(--radius-full); background: var(--light-wash); font-size: var(--size-small); font-weight: var(--weight-600); }
+.nl-day span[data-free] { background: var(--fill-hover); }
+.nl-day[data-today] span { background: var(--light); color: var(--on-light); }
+.nl-day time { font-weight: var(--weight-800); }
+.nl-day small { font-size: var(--size-small); }
+.nl-day em { margin-top: auto; align-self: center; color: var(--text-muted); font-size: var(--size-small); font-style: normal; font-weight: var(--weight-700); }
+.nl-day[data-today] em { color: inherit; }
+.nl-say { display: flex; gap: var(--space-2); width: min(100%, 720px); margin: 4px auto 0; padding: 7px; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .k-sheet .nl-cal .nl-say input[aria-label] { flex: 1; min-width: 0; padding: 0 14px; border: 0; outline: 0; background: none; box-shadow: none; color: var(--text-primary); font: inherit; }
+.nl-say:focus-within { outline: 2px solid var(--light); outline-offset: 2px; }
+.nl-say button { flex: none; width: 38px; height: 38px; border: 0; border-radius: var(--radius-full); background: var(--light); color: var(--on-light); font: inherit; font-size: calc(18 * var(--k)); font-weight: var(--weight-800); }
+.nl-say button:disabled { opacity: .45; }
+.nl-cal-side { display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; padding: 2px 6px 12px; }
+.nl-job { display: flex; flex: none; align-items: center; gap: 14px; padding: 14px 16px; border: 0; border-radius: var(--corner-22); background: var(--bg-elevated); color: var(--text-primary); font: inherit; text-align: left; box-shadow: var(--shadow-ambient); }
+.nl-job i { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: var(--corner-14); background: var(--light-wash); color: var(--light); }
+.nl-job span { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.nl-job b { overflow-wrap: anywhere; font-weight: var(--weight-800); }
+.nl-job small { color: var(--text-muted); font-size: var(--size-small); }
+.nl-job em { color: var(--light); font-size: var(--size-label); font-style: normal; font-weight: var(--weight-800); }
+.nl-cal-card { display: flex; flex: none; flex-direction: column; gap: var(--space-2); padding: 20px; border-radius: var(--corner-28); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+.nl-cal-card h3 { margin: 0; font-size: calc(18 * var(--k)); font-weight: var(--weight-850); }
+.nl-cal-acts { display: flex; flex: none; flex-wrap: wrap; gap: var(--space-2); }
+.nl-cal button:focus-visible, .nl-cal-top button:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+@media (max-width: 1000px) { .nl-cal { grid-template-columns: minmax(0, 1fr) minmax(220px, 260px); grid-template-rows: auto minmax(0, 1fr); gap: 14px 18px; } .nl-cal-title { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; } .nl-cal-title { container-type: inline-size; min-width: 0; }
+.nl-cal-title p { display: none; } .nl-cal-title h1 { flex-direction: row; align-items: baseline; gap: 10px; margin: 0; } html[data-look="new"] .nl-cal-title h1 { font-size: calc(34 * var(--k)); } }
+@media (max-width: 760px) { .nl-cal { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 440px auto; overflow-y: auto; } .nl-cal-side { overflow: visible; } }
+@media (prefers-reduced-motion: reduce) { .list-column { animation: none !important; } .nl-day { transition: none; } }
+
+/* Home as in the chosen design: the greeting high with the slogan over it, the box close under it, the surfer large beside. */
+
+/* Where the message box reaches under the right side, the card stands in the room under the box and scrolls in itself. */
+@container home (min-width: 721px) and (max-width: 1400px) {
+}
+
+/* Rule: the window is filled on every screen. The bar, the greeting, the box and the surfer grow together. */
+.nl-brand { font-size: calc(19 * var(--k)); }
+.nl-brand img { width: calc(28 * var(--k)); height: calc(32 * var(--k)); }
+.nl-search, .nl-menu-button, .nl-needs { height: calc(34 * var(--k)); }
+html[data-look="new"] .composer textarea { min-height: calc(46 * var(--k)); font-size: var(--size-read); }
+html[data-look="new"] .composer .suggested { font-size: var(--size-read); }
+@container home (min-width: 1401px) {
+}
+.nl-cal-title h1 { font-size: min(17cqw, calc(64 * var(--k))); }
+.nl-cal-top button, .nl-cal-title button, .nl-cal-acts button { height: calc(36 * var(--k)); }
+.nl-say button, .nl-job i { width: calc(38 * var(--k)); height: calc(38 * var(--k)); }
+.nl-say { width: min(100%, calc(720 * var(--k))); }
+
+.nl-cal-title button { min-width: calc(36 * var(--k)); }
+
+/* Home, as the chosen design: the greeting high at the left, the surfer large at the right, the message box low with the ways in under it,
+   and what waits standing as cards. One place for all of it; --line is the left line of the page. */
+html[data-look="new"] { --line: clamp(24px, 5vw, 190px); }
+html[data-look="new"] .home h1 { --big: min(6.6cqw, 11.5vh, 180px); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.035em; line-height: .96; }
+html[data-look="new"] .home :is(.home-outline, .home-front, .home-blur), html[data-look="new"] .home > .p-cut { display: none; }
+html[data-look="new"] .home :is(.home-window, .home-sweep) { overflow: visible; }
+html[data-look="new"] .home[data-opening] :is(.home-sweep, .home-full, .home-row) { animation: none; }
+html[data-look="new"] .home-say { top: max(24px, 9vh); right: auto; bottom: 0; left: var(--line); width: min(54cqw, 100% - 2 * var(--line)); }
+html[data-look="new"] .home-say > * { max-width: 100%; }
+html[data-look="new"] .home-say > h1 { max-width: none; }
+html[data-look="new"] .home-say > h1::before { content: "Let’s Surf it"; display: block; margin-bottom: 14px; font-size: var(--size-body); font-weight: var(--weight-800); letter-spacing: 0; color: var(--family-aurora); }
+html[data-look="new"] .home-ask { margin-top: 18px; font-size: clamp(calc(20 * var(--k)), 2cqw, calc(32 * var(--k))); font-weight: var(--weight-340); color: var(--text-primary); text-shadow: none; }
+/* The greeting is one line where there is room for it. */
+html[data-look="new"] .home h1, html[data-look="new"] .home-full > span { white-space: nowrap; }
+html[data-look="new"] .home-full { max-width: 100%; white-space: normal; }
+html[data-look="new"] .home h1 > span > span > .home-full > span, html[data-look="new"] .home-full > span { display: inline-block; margin-right: .22em; }
+html[data-look="new"] .home h1 { width: auto; }
+html[data-look="new"] .home-yes { margin-top: 16px; padding: 8px 16px; border: 0; border-radius: var(--radius-full); background: var(--glass-ask); color: var(--ask-fg); font: inherit; font-size: var(--size-body); font-weight: var(--weight-750); }
+/* The great pale words behind: the true things that can be started, one after another. */
+.home-wall { display: none; }
+html[data-look="new"] .home-wall { display: grid; position: absolute; z-index: var(--z-under); left: var(--line); bottom: calc(var(--box-h, 108px) + 76px); color: var(--light); font-size: min(5.8cqw, 12vh, calc(210 * var(--k))); font-weight: var(--weight-860); font-stretch: 122%; letter-spacing: -.045em; line-height: .95; white-space: nowrap; opacity: .11; pointer-events: none; }
+html[data-look="new"] .home-wall span { grid-area: 1 / 1; opacity: 0; }
+html[data-look="new"] .home-wall span:first-child { opacity: 1; }
+@media (max-height: 760px) { html[data-look="new"] .home-wall { display: none; } }
+html[data-look="new"] .home h1 { margin-left: 0; }
+html[data-look="new"] .home-ask { margin-left: 0; }
+html[data-look="new"] .home-say > .k-actions button { padding: 0 12px; }
+html[data-look="new"] .rail .box-foot { align-items: center; }
+html[data-look="new"] .home-say > .k-actions { position: absolute; bottom: 12px; left: -12px; width: max-content; max-width: calc(100cqw - 2 * var(--line)); gap: 2px; margin: 0; }
+html[data-look="new"] .home-say > .k-actions button { background: none; box-shadow: none; color: var(--text-muted); }
+html[data-look="new"] .home-say > .k-actions button:hover { background: var(--bg-elevated); box-shadow: var(--shadow-contact); color: var(--text-primary); }
+html[data-look="new"] .frame[data-view="home"] .rail { padding: 0; }
+html[data-look="new"]:not([data-office-beside]) .frame[data-view="home"] .rail .col { width: min(calc(800 * var(--k)), 100% - 44cqw - var(--line), 100% - 2 * var(--line)); margin-left: var(--line); }
+@media (max-width: 860px) { html[data-look="new"]:not([data-office-beside]) .frame[data-view="home"] .rail .col { width: calc(100% - 2 * var(--line)); } }
+html[data-look="new"]:not([data-office-beside]) .frame[data-view="home"] .rail .dock { padding-bottom: 56px; }
+html[data-look="new"]:not([data-office-beside]) .frame[data-view="home"] .rail .composer textarea { min-height: calc(52 * var(--k)); font-size: calc(18 * var(--k)); }
+html[data-look="new"]:not([data-office-beside]) .frame[data-view="home"] .rail .composer .suggested { font-size: calc(18 * var(--k)); }
+html[data-look="new"] .rail .composer .line-button { height: calc(32 * var(--k)); padding: 0 12px; border-radius: var(--radius-full); background: var(--fill-hover); font-weight: var(--weight-650); }
+html[data-look="new"] .rail .composer .line-button:hover:not(:disabled) { background: var(--light-wash); }
+html[data-look="new"] .rail .under-box { display: flex; align-items: center; }
+html[data-look="new"] .rail .under-line { flex: 1; height: auto; }
+html[data-look="new"] .rail .send-round { width: calc(44 * var(--k)); height: calc(44 * var(--k)); border-radius: var(--radius-full); background: var(--light); color: var(--on-light); }
+html[data-look="new"] .rail .send-round:disabled { opacity: .5; }
+html[data-look="new"] .rail .send-round.stop { background: var(--look-coral); color: var(--on-light); }
+
+html[data-look="new"] .home::after, html[data-look="new"] .home:has(.home-rows)::after { content: ""; position: absolute; z-index: var(--z-under); top: 5%; right: 3%; width: min(42cqw, 68vh); aspect-ratio: 1; background-image: url("./hero.webp"); background-position: center; background-size: contain; background-repeat: no-repeat; filter: drop-shadow(0 50px 40px var(--border-strong)); transform: translate(calc(var(--px, 0) * -26px), calc(var(--py, 0) * -18px)); pointer-events: none; }
+
+/* What waits, what comes, what to try: each group its own card under the surfer. */
+html[data-look="new"] .home-rows { right: 3%; bottom: 14px; display: flex; flex-wrap: wrap; align-content: safe flex-end; justify-content: flex-end; gap: 12px; width: 39cqw; max-height: max(120px, 100% - 48cqw, 100% - 70vh); overflow-y: auto; padding: 4px; pointer-events: auto; }
+html[data-look="new"] .home-rows ul { box-sizing: border-box; min-width: 0; flex: 1 1 calc(230 * var(--k)); max-width: calc(440 * var(--k)); padding: 12px 16px 6px; border-radius: var(--radius-box); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+html[data-look="new"] .home-rows ul:hover { transform: translateY(-6px) rotate(-.4deg); }
+html[data-look="new"] .home-rows ul::before { content: attr(aria-label); display: block; margin-bottom: 4px; color: var(--light); font-size: var(--size-kicker); font-weight: var(--weight-800); letter-spacing: .1em; text-transform: uppercase; }
+html[data-look="new"] .home-rows ul:has([data-waits]) { background: linear-gradient(140deg, var(--light-wash), var(--bg-elevated)); }
+html[data-look="new"] .home-row { border-top-color: var(--border-subtle); }
+html[data-look="new"] .home-rows li:first-child .home-row { border-top-color: transparent; }
+
+/* A narrow window: one column, the surfer steps out, the cards stand above the greeting's line. */
+@container home (max-width: 860px) {
+  html[data-look="new"] .home::after, html[data-look="new"] .home:has(.home-rows)::after { display: none; }
+  html[data-look="new"] .home h1 { --big: min(10cqw, 9vh); }
+  html[data-look="new"] .home-wall { display: none; }
+  /* Here only examples and what waits are listed; a card with neither is not drawn. */
+  html[data-look="new"] .home-rows ul:not(:has([data-example], [data-waits])) { display: none; }
+  html[data-look="new"] .home-say { width: calc(100cqw - 2 * var(--line)); }
+  html[data-look="new"] .home-say > .k-actions { flex-wrap: wrap; width: auto; }
+  html[data-look="new"] .home-rows { top: auto; right: var(--line); bottom: calc(var(--box-h, 120px) + 72px); left: var(--line); width: auto; max-height: 18vh; }
+}
+
+/* Home moves: things rise in one after another, the surfer rides, buttons and cards answer the mouse. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on]::after { animation: nl-ride 8s ease-in-out infinite, nl-arrive 1.4s cubic-bezier(.16, 1, .3, 1); }
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on] :is(.home-say > h1::before, .home-full > span, .home-ask, .k-actions button, .home-rows ul) { animation: nl-rise .9s cubic-bezier(.16, 1, .3, 1) backwards; }
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on] .home-full > span:nth-child(1) { animation-delay: .1s; }
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on] .home-full > span:nth-child(2) { animation-delay: .25s; }
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on] .home-ask { animation-delay: .45s; }
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on] .k-actions button { animation-delay: .65s; }
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on] .home-rows ul { animation-delay: .8s; }
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .frame[data-view="home"] .rail .composer { animation: nl-rise 1s cubic-bezier(.16, 1, .3, 1) .7s backwards; }
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on] .home-wall span { animation: nl-word 16s ease-in-out -1s infinite; }
+  html[data-look="new"] .home-wall span:nth-child(2) { animation-delay: 3s !important; }
+  html[data-look="new"] .home-wall span:nth-child(3) { animation-delay: 7s !important; }
+  html[data-look="new"] .home-wall span:nth-child(4) { animation-delay: 11s !important; }
+  html[data-look="new"] .home-wall span:first-child { opacity: 0; }
+  /* The light of the page drifts, very slowly. */
+  html[data-look="new"]:not([data-motion="calm"], [data-motion="off"]) .home[data-on]::before { content: ""; position: absolute; z-index: var(--z-deep); inset: -10% 0 0 20%; background-image: radial-gradient(40% 40% at 60% 40%, var(--look-sky), transparent 70%), radial-gradient(35% 35% at 30% 75%, var(--look-sea), transparent 70%); animation: nl-drift 24s ease-in-out infinite alternate; pointer-events: none; }
+  /* Nothing travels while a message is being written or a card lies over Home. */
+  html:has(.composer textarea:not(:placeholder-shown), .k-sheet-back) .home :is(.home-wall span), html:has(.composer textarea:not(:placeholder-shown), .k-sheet-back) .home::before, html:has(.composer textarea:not(:placeholder-shown), .k-sheet-back) .home::after { animation-play-state: paused !important; }
+}
+@keyframes nl-ride { 33% { translate: -14px -22px; rotate: -2.5deg; } 66% { translate: 10px 8px; rotate: 2deg; } }
+@keyframes nl-arrive { from { opacity: 0; scale: .9; } }
+@keyframes nl-word { 0% { opacity: 0; transform: translateY(.25em); } 4%, 21% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-.25em); } }
+@keyframes nl-drift { to { transform: translate(-8%, 6%) scale(1.15); } }
+@keyframes nl-rise { from { opacity: 0; translate: 0 .4em; } }
+.nl-opening-sign .nl-top { fill: var(--look-sign-top); stroke: var(--look-sign-top); }
+.nl-opening-sign .nl-foot { fill: var(--look-sign-foot); stroke: var(--look-sign-foot); }
+/* The box is one shape with one edge everywhere, and on Home says "Thinking" also in a narrow window. */
+html[data-look="new"] .rail .composer { padding: 0; background: none; box-shadow: none; }
+html[data-look="new"] .rail .composer form { padding: 6px 8px; border: 0; border-radius: var(--corner-30); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+/* "Thinking" keeps its name; only beside an opened panel in a small window it gives way, its sign standing for it. */
+html[data-look="new"] .rail .under-line.calm > .thinks > .line-pre { display: inline; }
+html[data-look="new"] .rail .under-line.calm > .thinks > svg:first-child { display: none; }
+@media (max-width: 1150px) {
+  html[data-look="new"] .frame[data-view="work"]:not([data-alone]) .rail .under-line.calm > .thinks > .line-pre { display: none; }
+  html[data-look="new"] .frame[data-view="work"]:not([data-alone]) .rail .under-line.calm > .thinks > svg:first-child { display: block; }
+}
+@media (max-width: 1500px) {
+  html[data-look="new"] .frame[data-view="work"]:not([data-alone]) .rail .under-line.calm:has(> .choose) > .thinks > .line-pre { display: none; }
+  html[data-look="new"] .frame[data-view="work"]:not([data-alone]) .rail .under-line.calm:has(> .choose) > .thinks > svg:first-child { display: block; }
+}
+/* What waits for the person stands first and whole; what is only an idea to try gives way to it. */
+html[data-look="new"] .home-rows ul:has([data-waits]) { order: -1; }
+html[data-look="new"] .home-rows ul:has([data-example]) .home-row { height: auto; min-height: 36px; padding-block: 6px; }
+html[data-look="new"] .home-rows ul:has([data-example]) .home-row .ellipsis { white-space: normal; }
+@media (max-height: 950px) { html[data-look="new"] .home-rows:has([data-waits]) ul:has([data-example]) { display: none; } }
+/* A short window: each idea on one line (whole in its hint), so that the card stands whole above the lower edge. */
+@media (max-height: 900px) {
+  html[data-look="new"] .home-rows ul:has([data-example]) .home-row { min-height: 34px; padding-block: 4px; }
+  html[data-look="new"] .home-rows ul:has([data-example]) .home-row .ellipsis { white-space: nowrap; }
+  html[data-look="new"] .home-rows { max-height: max(176px, 100% - 48cqw, 100% - 70vh); }
+}
+/* The six starts keep clear of the cards at the right: they take a second line first. */
+@container home (min-width: 861px) { html[data-look="new"] .home:has(.home-rows) .home-say > .k-actions { flex-wrap: wrap; max-width: calc(62cqw - var(--line)); } }
+@container home (min-width: 861px) and (max-width: 1500px) { html[data-look="new"] .home:has(.home-rows) .home-say > .k-actions { gap: 0; margin-left: 6px; } html[data-look="new"] .home:has(.home-rows) .home-say > .k-actions button { padding: 0 6px; } }
+/* The calendar keeps the page's left line, and the shadows at the right have their room. */
+html[data-look="new"] .k-sheet:has(.nl-cal) > .k-body { padding-inline: calc(34 * var(--k)) calc(20 * var(--k)); }
+html[data-look="new"] .nl-cal-side { padding-right: 16px; }
+/* The first start: the step still to take stands as a card under the greeting, with its number; the one done carries a tick. */
+html[data-look="new"] .home-first { flex-direction: column; align-items: flex-start; gap: 10px; box-sizing: border-box; max-width: min(100%, calc(520 * var(--k))); padding: 20px 24px; border-radius: calc(28 * var(--k)); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .home-first::before { content: "Step 1 · Your folder"; color: var(--light); font-size: var(--size-small); font-weight: var(--weight-800); letter-spacing: .08em; text-transform: uppercase; }
+html[data-look="new"] .home-first[data-step="2"]::before { content: "Step 2 · Your AI"; }
+html[data-look="new"] .home-done { order: -1; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-750); }
+html[data-look="new"] .home-first p { color: var(--text-primary); font-size: var(--size-read); }
+html[data-look="new"] .home-first .big-button { height: calc(42 * var(--k)); padding: 0 24px; border: 0; border-radius: var(--radius-full); background: var(--light); color: var(--on-light); font-weight: var(--weight-750); }
+@media (max-height: 760px) { html[data-look="new"] .home-say:has(.home-first) .home-ask { display: none; } }
+html[data-look="new"] .home-say[data-tight] .home-first { gap: 4px; padding-block: 10px; }
+html[data-look="new"] .home-say[data-tight] .home-done { display: none; }
+/* While the first steps stand there is no room for it on a small window: it is said right after them. */
+html[data-look="new"]:has(.home[data-on] .home-first) [data-testid="after-crash"] { display: none; }
+/* Without a folder nothing can be asked: the box stands quiet and no idea to try is offered that would do nothing. */
+html[data-look="new"] .home:has(.home-first[data-step="1"]) .home-rows ul:has([data-example]) { display: none; }
+html[data-look="new"] .rail .composer:has(textarea:disabled) { opacity: .55; }
+@container home (max-width: 860px) { html[data-look="new"] .home:has(.home-first) .home-rows ul:has([data-example]) { display: none; } }
+@container home (min-width: 861px) and (max-width: 1200px) { html[data-look="new"] .home:has(.home-rows) .home-say > .k-actions button { padding: 0 4px; font-size: var(--size-small); letter-spacing: -.01em; } }
+/* A chat's own menu, and the question before deleting: white, as every other menu. */
+html[data-look="new"] .list-column .row-menu, html[data-look="new"] .sidebar .row-menu { right: 8px; min-width: 190px; padding: 6px; border: 1px solid var(--border-subtle); border-radius: var(--corner-16); background: var(--bg-elevated); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--look-menu-shadow); }
+html[data-look="new"] .row-menu button { min-height: 36px; padding: 0 12px; border-radius: var(--corner-10); }
+html[data-look="new"] .row-menu button:hover:not(:disabled) { background: var(--light-wash); }
+html[data-look="new"] .row-menu .danger { position: relative; margin-top: 9px; }
+html[data-look="new"] .row-menu .danger::before { content: ""; position: absolute; top: -5px; right: 8px; left: 8px; height: 1px; background: var(--border-subtle); }
+html[data-look="new"] .row-menu .fine { margin: 8px 12px; color: var(--text-primary); font-size: var(--size-body); white-space: normal; max-width: 220px; }
+html[data-look="new"] .row-menu[aria-label="Delete this chat"] button { justify-content: center; margin: 4px 6px 0; border-radius: var(--radius-full); text-align: center; font-weight: var(--weight-750); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+html[data-look="new"] .row-menu[aria-label="Delete this chat"] .danger { background: var(--status-danger-fg); box-shadow: none; color: var(--on-light); }
+html[data-look="new"] .row-menu[aria-label="Delete this chat"] .danger::before { display: none; }
+/* Narrow: the line under the greeting already says who needs a yes; the card would lie over it. */
+@container home (max-width: 860px) { html[data-look="new"] .home:has(.home-yes) .home-rows ul:has([data-waits]) { display: none; } }
+/* The folder's menu, as every other menu. */
+html[data-look="new"] .ws-menu { padding: 6px; border: 1px solid var(--border-subtle); border-radius: var(--corner-16); background: var(--bg-elevated); box-shadow: var(--look-menu-shadow); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-look="new"] .ws-item { min-height: 36px; padding: 4px 12px; border-radius: var(--corner-10); }
+html[data-look="new"] .ws-item:hover:not(:disabled) { background: var(--light-wash); }
+html[data-look="new"] .chat-row .chat-needs { flex: none; padding: 2px 10px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--ask-fg) 12%, var(--bg-elevated)); color: var(--ask-fg); font-size: var(--size-small); font-weight: var(--weight-800); }
+/* With chats or jobs to go on with, they stand first; the ideas get the words' room: no Suite name, two lines where the window is high enough. */
+html[data-look="new"] .home-rows:has(ul[aria-label="Go on with"]) ul[aria-label="Go on with"] { order: 0; flex: 1 1 0; }
+html[data-look="new"] .home-rows:has(ul[aria-label="Go on with"]) ul[aria-label="Things to try"] { order: 1; flex: 1.35 1 0; }
+html[data-look="new"] .home-rows:has(ul[aria-label="Go on with"]) ul[aria-label="Things to try"] small { display: none; }
+@media (min-height: 840px) { html[data-look="new"] .home-rows:has(ul[aria-label="Go on with"]) ul[aria-label="Things to try"] .home-row .ellipsis { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; } }
+/* Not wide enough for both: what is only an idea gives way, so that the names to go on with stand whole. */
+@container home (max-width: 1220px) { html[data-look="new"] .home-rows:has(ul[aria-label="Go on with"]) ul[aria-label="Things to try"] { display: none; } }
+/* A name to go on with is never cut: it takes a second line. */
+html[data-look="new"] .home-rows:has(ul[aria-label="Things to try"]) ul[aria-label="Go on with"] .home-row { height: auto; min-height: 36px; padding-block: 6px; }
+html[data-look="new"] .home-rows ul[aria-label="Go on with"] .home-row .ellipsis { white-space: normal; }
+/* Developer view has more in the box: its buttons stand on their own line at the right, round as the others, and nothing lies over the line of settings. */
+html[data-look="new"] .box-foot:has(> button.clip) { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+html[data-look="new"] .rail .box-foot:has(> button.clip) > .under-box { flex: 1 0 100%; min-width: 0; margin: 0; }
+html[data-look="new"] .box-foot:has(> button.clip) .under-box > .under-line::after { content: none; }
+html[data-look="new"] .box-foot > button:not(.send-round) { min-width: calc(34 * var(--k)); height: calc(34 * var(--k)); padding: 0 12px; border: 0; border-radius: var(--radius-full); background: var(--fill-hover); color: var(--text-primary); font-weight: var(--weight-750); }
+html[data-look="new"] .box-foot > button:not(.send-round):disabled { color: var(--text-disabled); }
+html[data-look="new"] .box-foot > button[type="submit"]:not(.send-round) { background: var(--light); color: var(--on-light); }
+html[data-look="new"] .box-foot > button[type="submit"]:not(.send-round):disabled { opacity: .5; }
+html[data-look="new"] .box-foot > button.clip.rec { background: var(--look-coral); color: var(--on-light); }
+html[data-look="new"] .rail .box-foot:has(> button.clip) > .attach-wrap { order: 2; margin: 0; }
+html[data-look="new"] .home-rows li[hidden] { display: none; }
+/* From 1100 wide "Go to" has room for its five (People is there with the team part): none stands alone in a second line. */
+@media (min-width: 1100px) { .nl-menu { width: min(960px, 100%); } .nl-menu section > div { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* This type's figures of one width have a slash through the zero, and a sum then looks struck out. Amounts take the plain figures everywhere. */
+html[data-look="new"]:not([data-letters]) body * { font-variant-numeric: normal; }
+/* On Home the "Starting…" line hangs under the box: it must not push the box up into what stands above it. */
+html[data-look="new"] .frame[data-view="home"] .rail .composer > [data-testid="starting-line"] { position: absolute; top: 100%; right: 0; left: 0; margin: 4px 16px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-look="new"] .home .home-say > [hidden] { display: none; }
+/* A narrower window: the row under the box ends before "Things to try" begins; Recordings stands in Menu. */
+@media (max-width: 1200px) { html[data-look="new"] .home .k-actions [data-wide] { display: none; } }

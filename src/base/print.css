@@ -1,0 +1,8 @@
+/* On paper: black on white, only what was said, at the width of the sheet. The dark world stays on the screen. */
+@media print {
+  :root, body, #root, #page, .frame, .rail, .chat-open, .chat-open .scroll { position: static !important; display: block !important; width: auto !important; height: auto !important; max-height: none !important; overflow: visible !important; background: Canvas !important; color: CanvasText !important; color-scheme: light; }
+  .titlebar, .list-column, .stage, .rail .dock, .shade, canvas, .answer-actions, .stepextras, .jump { display: none !important; }
+  .rail * { color: CanvasText !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
+  .rail .col { width: auto !important; margin: 0 !important; }
+  .md :is(pre, table, blockquote), .stepview { break-inside: avoid; }
+}

@@ -1,0 +1,86 @@
+LiOS-Surf Source-Visible Licence
+Version 1.0, 25 December 2026
+
+Copyright (c) 2026 Limuria Intelligence LLP, India. All rights reserved.
+
+This is NOT open-source software. The source code is shown so that it can be
+looked at. No other right is given.
+
+1. Words used here
+
+   "Owner" means Limuria Intelligence LLP.
+   "Work" means everything in this repository: source code, texts, prompts,
+   skills, pictures, designs, data, tests and documentation, in every version,
+   in whole and in part, except Third-Party Parts.
+   "Third-Party Parts" means parts written by others, as described in section 5.
+   "You" means any person, company or other body, and any automated system
+   acting for them.
+
+2. What you may do
+
+   You may view the Work on the website where the Owner has published it.
+   If that website's own terms of service give its users a right that the Owner
+   cannot take away (on GitHub: to view public repositories and to fork them
+   within GitHub), that right remains, but only as far as those terms require.
+   A fork made in that way stays under this licence in full.
+
+3. What you may not do
+
+   Without a written agreement signed by the Owner beforehand, you may not:
+
+   a) run, build, compile, install, host or otherwise use the Work, for any
+      purpose, whether private, commercial, educational or for research;
+   b) copy or download the Work, except for the temporary copies that viewing
+      it in a browser needs;
+   c) change, translate or adapt the Work, or make anything based on it;
+   d) publish, share, distribute, sublicense, rent, lend, sell or offer the
+      Work, or anything made from it, or provide it as a service;
+   e) use the Work, or collect it, to train, fine-tune, test or improve any
+      machine-learning or artificial-intelligence model or data set;
+   f) use the Work to make or improve a product that competes with LiOS-Surf;
+   g) remove, avoid or switch off any licence check, limit or protection;
+   h) remove or change any copyright, licence or ownership notice.
+
+4. No other rights
+
+   Nothing here gives you, by implication or otherwise, any right under a
+   copyright, patent, design, trade secret or trade mark. The names "LiOS",
+   "LiOS-Surf" and "Limuria" and their logos may not be used. That the Work is
+   visible does not place it in the public domain and does not mean that the
+   Owner gives up any right.
+
+   If you send the Owner a suggestion, a fault report or code without being
+   asked, the Owner may use it without payment or obligation to you.
+
+5. Third-Party Parts
+
+   Some parts of this repository were written by others and keep their own
+   licences and notices. Those licences, not this one, apply to those parts,
+   and nothing here limits the rights they give you. See THIRD-PARTY.md and the
+   licence and notice files beside those parts.
+
+6. End of permission
+
+   The permission in section 2 ends by itself as soon as you break any term of
+   this licence. You must then destroy every copy you have. The Owner may stop
+   showing the Work at any time. This licence continues to apply to every copy
+   made before that.
+
+7. No warranty, no liability
+
+   The Work is unfinished and is provided "as is", without warranty of any
+   kind, express or implied, including fitness for a purpose, merchantability,
+   title and non-infringement. As far as the law allows, the Owner is not
+   liable for any claim, damage or loss arising from the Work or from access
+   to it.
+
+8. Law
+
+   This licence is governed by the laws of India. Rights that the law gives you
+   and that cannot be excluded by agreement remain. If one term is invalid, the
+   others stay in force.
+
+9. Permission
+
+   Any other use needs a written agreement with the Owner:
+   Limuria Intelligence LLP, https://limuria.si

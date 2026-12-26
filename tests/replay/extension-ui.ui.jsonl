@@ -1,0 +1,17 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":767}
+{"event":{"kind":"commandsChanged"},"t":767}
+{"event":{"kind":"progress","level":"warning","message":"Heads up: the build is running"},"t":1486}
+{"event":{"kind":"progress","level":"info","message":"Plain information"},"t":1486}
+{"event":{"kind":"progress","level":"error","message":"It broke at ~/secretplan with [hidden]"},"t":1486}
+{"event":{"key":"demo","kind":"status","text":"Build 3 of 5"},"t":1487}
+{"event":{"key":"cache","kind":"status","text":"cache warm"},"t":1487}
+{"event":{"key":"dash","kind":"widget","lines":["\u001b[1mDashboard\u001b[0m","runs 3   \u001b[32mkept 2\u001b[0m   \u001b[31mdiscarded 1\u001b[0m",""],"placement":"aboveEditor"},"t":1487}
+{"event":{"key":"foot","kind":"widget","lines":["below the message box"],"placement":"belowEditor"},"t":1487}
+{"event":{"kind":"editorText","text":"Summarise the notes"},"t":1487}
+{"event":{"error":null,"id":"id11","kind":"promptResult","settled":true,"status":"completed"},"t":1487}
+{"event":{"key":"demo","kind":"status","text":null},"t":2493}
+{"event":{"key":"dash","kind":"widget","lines":null,"placement":"aboveEditor"},"t":2493}
+{"event":{"kind":"progress","level":"info","message":"Cleared"},"t":2493}
+{"event":{"error":null,"id":"id15","kind":"promptResult","settled":true,"status":"completed"},"t":2493}
+{"event":{"kind":"closed"},"t":2493}

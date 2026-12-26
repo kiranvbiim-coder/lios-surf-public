@@ -1,0 +1,6 @@
+/* The light is out (data-state="paused"); this line and its button are the only things in full ink. It sits on the message box as its head. */
+.banner.paused { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: calc(-1 * var(--s2)); padding: 10px 12px 10px 24px; border-radius: var(--radius-box) var(--radius-box) 0 0; background: var(--glass-box); box-shadow: var(--glass-rim), 0 0 0 1px var(--glass-edge); color: var(--text-primary); font-size: var(--size-label); line-height: 1.42; }
+.banner.paused .link { flex: none; min-height: var(--control-h); margin: 0; padding: 0 var(--space-4); border-radius: var(--radius-button); background: var(--text-primary); color: var(--bg-stage); font-size: var(--size-label); font-weight: var(--weight-label); text-decoration: none; opacity: 1; }
+.banner.paused .link:hover { background: var(--light-core); }
+.banner.paused + .composer form { border-top-left-radius: 0; border-top-right-radius: 0; }
+@media (forced-colors: active) { .banner.paused { border: 1px solid CanvasText; } }

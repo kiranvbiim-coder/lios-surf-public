@@ -1,0 +1,8 @@
+/* The status sheet: one row for each thing, the word on the left, what is so on the right. */
+.status-now { outline: none; display: grid; gap: var(--space-3); margin: 0; }
+.status-now > div { display: grid; grid-template-columns: minmax(90px, 28%) 1fr; gap: var(--space-3); }
+.status-now dt { color: var(--text-secondary); }
+.status-now dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.status-now dd span { display: block; color: var(--text-secondary); }
+.status-now [data-calls] dd { font-weight: var(--weight-label); }
+.status-now [data-calls] dd span { font-weight: normal; }

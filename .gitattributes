@@ -1,0 +1,3 @@
+# No file changes its line endings on the way to a computer. Git for Windows would make CRLF of them, and then the agent library in an installer built there is not
+# the signed one ("not verified"), pinned files have another hash and recorded logs no longer match.
+* -text

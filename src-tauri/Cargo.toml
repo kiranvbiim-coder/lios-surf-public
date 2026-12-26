@@ -1,0 +1,70 @@
+[package]
+name = "lios-desktop"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "LiOS-Surf desktop shell"
+
+[lib]
+name = "lios_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Development demo only: serve replies from the synthetic loopback model. Never enabled in a distributed build.
+fixture = ["dep:lios-testkit"]
+# Test automation only: lets a script drive the real window when LIOS_TEST_BRIDGE=1. Never enabled in a distributed build.
+test-bridge = ["dep:rand_core"]
+# A support build only: the full terminal view (the engine's own interface in a pseudo-terminal) and "open in Terminal". Off in every shipping build (design note L-patch-terminal).
+support-terminal = []
+
+[dependencies]
+# Words inside old Office files and PDF, for the search (inside.rs).
+calamine = "0.31"
+cfb = "0.14"
+pdf-extract = "0.10"
+lios-engine = { path = "../crates/lios-engine", features = ["os-keychain"] }
+lios-listen = { path = "../crates/lios-listen" }
+lios-company = { path = "../crates/lios-company" }
+lios-registry = { path = "../crates/lios-registry" }
+lios-team-host = { path = "../team/host" }
+lios-testkit = { path = "../crates/lios-testkit", optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+zip.workspace = true
+yaml-rust2 = "0.10" # reads the engine's settings file out of a backup (MIT or Apache-2.0)
+qrcodegen = "1.8" # the rescue key of a team as a picture on paper; no dependencies of its own (MIT)
+tauri-plugin-deep-link = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-updater = "2"
+url = "2"
+rand_core = { workspace = true, optional = true }
+keyring = { version = "3", features = ["apple-native", "windows-native", "linux-native"] }
+tauri = { version = "2", features = ["tray-icon"] }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSString", "NSObject", "NSURL", "NSFileManager", "NSError", "NSArray", "NSBundle"] }
+# Notices of the system (src/notices.rs): Apple's own notification centre, pinned (MIT or Apache-2.0 or Zlib).
+objc2-user-notifications = { version = "=0.3.2", default-features = false, features = ["std", "block2", "UNUserNotificationCenter", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationSettings", "UNNotificationTrigger"] }
+
+# Windows 11 shows its snap choices over a button the app draws only through a small native window laid over it.
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-snap-layout = "=1.0.9"
+
+# Which of the known NVIDIA faults of the Linux web view applies to this session, and the one setting that avoids it.
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk-nvidia-quirk = "=2.4.0"
+
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }
+lios-testkit = { path = "../crates/lios-testkit" }
+ed25519-dalek.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

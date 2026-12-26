@@ -1,0 +1,6 @@
+/* The chat alone in a column on the right (beside.ts). The other places of the frame stand aside until it is closed. */
+html[data-office-beside] { --office-chat-w: clamp(320px, 32vw, 440px); }
+html[data-office-beside] .office.beside { right: var(--office-chat-w); }
+html[data-office-beside] #page.frame { margin-left: calc(100% - var(--office-chat-w)); grid-template-columns: minmax(0, 1fr); }
+html[data-office-beside] #page > :is(.list-column, .stage, .divider-line, .home, .shade) { display: none; }
+html[data-office-beside] #page > .rail { grid-column: 1; opacity: 1; }

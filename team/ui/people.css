@@ -1,0 +1,17 @@
+/* People, and the computers of one person. */
+.team .plist li{position:relative;display:flex;align-items:center;gap:var(--s1);border-bottom:var(--hair)}
+.team .prow{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s2);min-height:var(--h-row);padding:var(--s1) var(--s2) var(--s1) 0}
+.team .k-button.prow{justify-content:flex-start;height:var(--h-row);border:0;border-radius:var(--r-part);background:none;font-weight:400;text-align:left}.team .k-button.prow:hover,.team .k-button.prow[aria-expanded=true]{background:var(--soft)}
+.team .prow>.t-grow,.team .prow>.name{min-width:0}.team .prow .face{margin-right:var(--s1)}
+.team .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.team .prow>:not(.name,.t-grow){flex:none}
+.team .prow .t-grow{display:grid}.team .prow .t-grow>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .plist .ask{flex:1;margin:var(--s2) 0}
+.team .plain{list-style:none;margin:0;padding:0}
+.team .pane-part{align-self:stretch;display:grid;gap:var(--s2)}.team .pane-part h3,.team .sheet-body h2{margin:0;font-size:var(--t12);font-weight:500;color:var(--muted)}
+.team .computer{display:grid;gap:var(--s2);padding:var(--s3) 0;border-top:var(--hair)}.team .computer-is{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s1) var(--s2)}.team .computer-is b{font-weight:500}
+.team .also{display:grid;gap:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line-strong)}
+/* Letting someone in: two names that look alike, one under the other so each letter can be compared, the differing ones marked. */
+.team .twins{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}.team .twins>div{min-width:0;padding:var(--s3);border-radius:var(--r-card);background:var(--surface)}.team .twins b{display:block;font-size:var(--t18);font-weight:500;overflow-wrap:anywhere;white-space:pre-wrap}
+.team .twins mark{display:inline-block;min-width:var(--s2);color:inherit;background:color-mix(in srgb,var(--warn) 18%,transparent);border-bottom:2px solid var(--warn)}
+.team .numbers{font-size:var(--t18);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.team .invite{width:100%;resize:vertical;padding:var(--s3);border:1px solid var(--edge);border-radius:var(--r-part);background:var(--surface);overflow-wrap:anywhere}

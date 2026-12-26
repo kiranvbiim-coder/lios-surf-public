@@ -1,0 +1,87 @@
+/* One row, as high as the window and never higher: a long chat list scrolls inside it. */
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled, .chip.link:disabled { color: var(--text-disabled); cursor: default; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link { background: none; border: none; padding: 2px 6px; opacity: .75; }
+.link:hover:not(:disabled) { opacity: 1; text-decoration: underline; }
+.hint-small { opacity: .55; font-size: 12px; margin: 6px 10px; }
+.item { display: flex; align-items: center; }
+.side-error { margin: 6px 10px; font-size: 12px; color: var(--status-danger-fg); }
+p.notice { align-self: center; font-size: 13px; opacity: .75; border: 1px dashed currentColor; }
+p.hint { align-self: center; opacity: .5; background: none; }
+@keyframes blink { 50% { opacity: 0; } }
+.glyph { width: 10px; opacity: .6; flex: none; }
+
+.search { width: 100%; box-sizing: border-box; margin: 4px 0 6px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-size: 13px; }
+.hit mark { background: none; color: var(--text); font-weight: 600; }
+.snippet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--size-small); line-height: 16px; color: var(--muted); text-align: left; }
+
+header .right { margin-left: auto; }
+header { white-space: nowrap; }
+header .sub { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+header .right { flex: none; }
+
+.banner { padding: 8px 16px; background: var(--bg-elevated); color: var(--text-primary); border-top: 1px solid var(--border-subtle); font-size: 13px; }
+.banner .link { margin-left: 6px; text-decoration: underline; }
+
+.thinking { align-self: flex-start; max-width: 78%; font-size: 13px; opacity: .75; border-left: 3px solid var(--line); padding: 2px 10px; }
+.thinking summary { cursor: pointer; font-style: italic; }
+.thinking p { margin: 6px 0 0; white-space: pre-wrap; background: none; padding: 0; }
+.usage { align-self: flex-start; font-size: 11px; opacity: .5; margin: -4px 0 0 4px; background: none; padding: 0; }
+.chip { padding: 2px 8px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
+.chip select { border: 0; background: transparent; font: inherit; color: inherit; }
+.chip.warn { background: var(--fill-hover); color: var(--status-warning-fg); }
+.todos { margin-top: 6px; padding: 8px; background: var(--soft); border-radius: 8px; }
+.todo { padding: 1px 0; }
+.todo.completed { opacity: .55; text-decoration: line-through; }
+.todo.in_progress { font-weight: 600; }
+
+/* A long chat title gives way (an ellipsis, the whole title in the tooltip); the usage chip beside it keeps its own side. */
+.usage-chip { font-size: 12px; color: var(--muted); padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 8%, transparent); white-space: nowrap; }
+/* Reasoning and tools read like the terminal: plain, inline, always expanded. */
+.thinking { align-self: stretch; max-width: none; font-size: 13px; opacity: .65; font-style: italic; border-left: 3px solid var(--line); padding: 2px 10px; white-space: pre-wrap; border-radius: 0; background: none; border: 0; border-left: 3px solid var(--line); }
+
+.modal-back { position: fixed; inset: var(--titlebar-h, 0px) 0 0; background: color-mix(in srgb, var(--bg-canvas) 60%, transparent); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.modal { background: var(--bg); color: inherit; border-radius: 10px; width: min(520px, 92vw); max-height: 86vh; display: flex; flex-direction: column; box-shadow: var(--shadow-float); }
+.modal.wide { width: min(900px, 94vw); }
+.modal-head { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); }
+.modal-body { padding: 14px 16px; overflow: auto; }
+.grow { flex: 1; }
+textarea.invalid { outline: 2px solid var(--status-danger-fg); }
+.row.wrap { flex-wrap: wrap; gap: 8px; }
+
+.terminal-wrap { position: relative; flex: 1; min-height: 0; background: var(--bg-canvas); display: flex; flex-direction: column; }
+.terminal-host { flex: 1; min-height: 0; padding: 6px 0 0 8px; overflow: hidden; }
+.terminal-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 8px; background: var(--bg-elevated); color: var(--text-primary); }
+
+.working { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px 4px; font-family: ui-monospace, monospace; font-size: 13px; opacity: .9; }
+.working .spin { color: var(--light); display: inline-block; width: 1ch; } .working .act { opacity: .7; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip.ctx .bar { display: inline-block; width: 56px; height: 6px; margin: 0 6px; background: var(--border-subtle); border-radius: 3px; vertical-align: middle; overflow: hidden; }
+.chip.ctx .bar i { display: block; height: 100%; background: var(--light); }
+p.usage { font-family: ui-monospace, monospace; font-size: 12px; opacity: .6; }
+
+
+.box-wrap { position: relative; flex: 1; display: flex; }
+.box-wrap textarea { flex: 1; }
+.vim-badge { position: absolute; right: 8px; bottom: 4px; font: 600 10px ui-monospace, Menlo, monospace; opacity: .6; pointer-events: none; }
+.big-editor { width: 100%; min-height: 50vh; font: inherit; padding: 10px; border-radius: 8px; border: 1px solid var(--line); resize: vertical; }
+
+.findbar { display: flex; gap: 8px; align-items: center; padding: 6px 16px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.findbar input { flex: 1; max-width: 320px; }
+.module-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Right pane with a Suite's page beside the chat (row 5.1): tabs over either the file list or the page's frame. */
+.panel-frame { flex: 1; width: 100%; border: 0; background: var(--bg); color-scheme: normal; }
+.app-said { flex: none; text-align: left; border: 0; border-bottom: 1px solid var(--line); padding: 6px 12px; background: var(--bg); color: var(--text); font: inherit; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes h-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+.stepimage-big { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; object-fit: contain; }
+
+/* Team mode: the plan card and the team's lines in the chat. Tokens only. */
+
+.found-list { list-style: none; margin: var(--s2) 0 0; padding: 0; }
+.found-list li + li { border-top: 1px solid var(--line); }
+.found-list .link { width: 100%; padding: var(--s2) 0; text-align: left; overflow-wrap: anywhere; }
+.k-learnt { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }

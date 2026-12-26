@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "note": "The git program the History tab runs, built from this pinned source by scripts/stage-git.mjs and shipped inside the app (Resources/git/bin/git) so nothing depends on the computer's own git or its developer tools. Nothing is downloaded unless its SHA-256 is pinned here; a tarball that does not match is refused and deleted. This file is also the written source offer for the GPL: the exact source is the tarball named below.",
+  "source": {
+    "name": "git",
+    "version": "2.56.1",
+    "url": "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz",
+    "sha256": "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f",
+    "size": 8494608,
+    "licence": "GPL-2.0-only",
+    "shaListUrl": "https://mirrors.edge.kernel.org/pub/software/scm/git/sha256sums.asc",
+    "shaListCheckedOn": [
+      "mirrors.edge.kernel.org",
+      "cdn.kernel.org"
+    ],
+    "signatureUrl": "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.sign",
+    "pgpSignatureVerified": false,
+    "pgpNote": "The sha256 was read from kernel.org's published sha256sums.asc on two hosts and matches the downloaded tarball. The PGP signature of that list and of the tarball was NOT verified (no gpg on the build computer); do that once with git's release key before the first release that ships git."
+  },
+  "make": [
+    "NO_GETTEXT=1",
+    "NO_CURL=1",
+    "NO_EXPAT=1",
+    "NO_TCLTK=1",
+    "NO_PERL=1",
+    "NO_PYTHON=1",
+    "NO_OPENSSL=1",
+    "NO_RUST=1",
+    "NO_SVN_TESTS=1",
+    "RUNTIME_PREFIX=1",
+    "prefix=/lios-git"
+  ],
+  "targets": {
+    "darwin-arm64": {
+      "version": "2.56.1",
+      "size": 3678736,
+      "sha256": "ac3b1f4141653107fd189b25d1e2c550e3ed725b3906999741bd7ef58ab0ba62",
+      "machoNormalizedSha256": "e1cc068637cc74d69bf5f7b20724126bb2f479ac42977a593ff544dbb183860f",
+      "copyingSha256": "5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+/* Placement only: the look is the kit's. */
+.ai-changes { position: fixed; right: var(--s4); bottom: var(--s4); z-index: var(--z-note); display: grid; gap: var(--s2); max-width: min(360px, 90vw); }
+.ai-changes > .k-notice { background: var(--surface); box-shadow: var(--shadow-float); }

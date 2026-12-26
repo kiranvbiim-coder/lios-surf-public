@@ -1,0 +1,61 @@
+/* My day stands over the whole window like the calendar. */
+html[data-look="new"] .k-sheet-back:has(.md) { display: flex; padding: 0; animation: none; background-color: var(--bg-canvas); background-image: radial-gradient(70% 60% at 78% 0, var(--look-sky), transparent 70%); }
+html[data-look="new"] .k-sheet.large:has(.md) { position: relative; width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; background: none; box-shadow: none; outline: 0; }
+html[data-look="new"] .k-sheet:has(.md) > .k-body { display: flex; min-height: 0; overflow: hidden; padding: 0 28px 20px; scrollbar-gutter: auto; }
+.md-top { display: flex; justify-content: flex-end; align-items: center; padding: 44px 28px 8px; }
+.md-top > button { width: 36px; height: 36px; border: 0; border-radius: var(--radius-full); background: var(--bg-elevated); color: var(--text-primary); }
+/* Never wider than can be read: on a very wide window the page stands in the middle. */
+.md { display: grid; flex: 1; min-height: 0; width: 100%; max-width: calc(1900 * var(--k)); margin: 0 auto; gap: calc(16 * var(--k)) calc(24 * var(--k)); grid-template-columns: minmax(200px, .9fr) minmax(0, 1.8fr) minmax(0, 1.5fr); grid-template-rows: minmax(0, 1fr) auto; }
+.md-title { grid-row: 1 / 3; min-width: 0; }
+.md-title p { margin: 0 0 6px; color: var(--light); font-size: var(--size-label); font-weight: var(--weight-800); }
+html[data-look="new"] .k-sheet .md .md-title h1 { color: var(--text-primary); display: flex; flex-direction: column; margin: 0 0 24px; font-size: clamp(calc(30 * var(--k)), 3vw, calc(56 * var(--k))); line-height: 1; font-weight: var(--weight-850); letter-spacing: -.02em; }
+html[data-look="new"] .k-sheet .md .md-title h1 span { margin-top: 6px; color: var(--text-muted); font-size: var(--size-part); font-weight: var(--weight-300); letter-spacing: 0; }
+html[data-look="new"] .k-sheet .md .md-title h2 { color: var(--text-primary); text-transform: none; margin: 0; font-size: calc(24 * var(--k)); line-height: 1.3; font-weight: var(--weight-800); }
+.md-card { container-type: inline-size; align-self: start; max-height: 100%; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: calc(20 * var(--k)); border-radius: var(--corner-28); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+.md-card[data-did] { background: color-mix(in srgb, var(--bg-elevated) 62%, transparent); }
+html[data-look="new"] .k-sheet .md .md-card h3 { color: var(--text-primary); text-transform: none; margin: 0 0 4px; font-size: calc(19 * var(--k)); font-weight: var(--weight-850); }
+html[data-look="new"] .k-sheet .md .md-card h4 { text-transform: none; margin: 10px 0 2px; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-800); }
+.md-card ul { margin: 0; padding: 0; list-style: none; }
+.md-note { flex: none; }
+.md-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.md-row { display: grid; grid-template-columns: 20px calc(88 * var(--k)) minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: calc(5 * var(--k)) 8px; border-radius: var(--radius-box); }
+.md-row + .md-row { border-top: 1px solid color-mix(in srgb, var(--text-muted) 18%, transparent); }
+.md-row[data-first] { background: color-mix(in srgb, var(--light) 12%, transparent); }
+.md-row[data-done] .md-what { opacity: .45; text-decoration: line-through; }
+.md-row > span.md-nobox { width: 18px; }
+.md-row > .k-check { margin: 0; min-height: 0; padding: 0; }
+.md-row i { color: var(--light); font-style: normal; font-weight: var(--weight-850); text-align: center; }
+.md-row[data-wrong] i, .md-row[data-wrong] .md-what b { color: var(--danger); }
+.md-when { color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-800); font-variant-numeric: tabular-nums; }
+.md-what { display: flex; flex-direction: column; min-width: 0; }
+.md-what b { font-weight: var(--weight-800); }
+.md-what small { color: var(--text-muted); font-size: var(--size-small); }
+.md-empty { padding: 8px; }
+.md-empty p { margin: 0 0 12px; }
+.md-empty span { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-look="new"] .k-sheet .md .md-note input[aria-label] { width: 100%; margin-top: 6px; padding: 9px 14px; border: 0; border-radius: var(--radius-full); background: var(--bg-canvas); box-shadow: none; color: var(--text-primary); font: inherit; }
+.md-foot { grid-column: 2 / 4; }
+.md .md-foot .nl-say { margin-left: 0; }
+.md-foot p { min-height: 1.4em; margin: 0 0 4px; padding-left: 14px; color: var(--text-muted); font-size: var(--size-small); }
+html[data-look="new"] .k-sheet .md .nl-say input[aria-label] { flex: 1; min-width: 0; padding: 0 14px; border: 0; outline: 0; background: none; box-shadow: none; color: var(--text-primary); font: inherit; }
+/* A narrow card: the time stands over the words, so they keep the width. */
+@container (max-width: 470px) {
+  .md-row { grid-template-columns: 20px minmax(0, 1fr) auto; grid-template-areas: "box when act" "box what act"; row-gap: 0; }
+  .md-row > :first-child { grid-area: box; }
+  .md-row > .md-when { grid-area: when; }
+  .md-row > .md-what { grid-area: what; }
+  .md-row > button { grid-area: act; }
+}
+/* A narrow window: the day and the answer lie across the top, the two lists under them. */
+@media (max-width: 1280px) {
+  .md { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .md-title { grid-row: auto; grid-column: 1 / 3; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; align-items: end; }
+  .md-title p { display: none; }
+  html[data-look="new"] .k-sheet .md .md-title h1 { margin: 0; }
+  .md-foot { grid-column: 1 / 3; }
+  .md-foot p:empty { display: none; }
+  .md-top { padding-top: 36px; }
+}
+
+.md-link { border: 0; padding: 0; background: none; color: var(--light); font: inherit; cursor: pointer; }
+.md-row button:focus-visible, .md-top button:focus-visible, .md-link:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }

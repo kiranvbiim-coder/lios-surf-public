@@ -1,0 +1,16 @@
+[package]
+name = "lios-gateway"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Sits between the engine and one Suite server: refuses changes when read-only or paused, times out hung calls, caps output, keeps a bounded log and an audit line per call."
+
+[dependencies]
+serde_json.workspace = true
+regex = "1"
+keyring = { version = "3", features = ["apple-native", "windows-native", "linux-native"] }
+
+[[bin]]
+name = "lios-gateway"
+path = "src/main.rs"
+

@@ -1,0 +1,80 @@
+/* New look. */
+
+/* Saved jobs, recordings, past work: each row a card; what deletes is red; a choice has its name beside it. */
+html[data-look="new"] .k-sheet:is([data-testid="recordings"], :has(.jobs-actions)) .k-row { margin-bottom: 8px; padding: 12px 18px; border: 0; border-radius: var(--corner-20); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .k-sheet[data-testid="recordings"] > .k-body .k-actions { align-items: center; margin-block: 16px 10px; }
+html[data-look="new"] .k-sheet .said-beside { margin-right: 4px; color: var(--text-muted); font-size: var(--size-label); }
+html[data-look="new"] .k-sheet[data-testid="recordings"] .k-row .k-control > :is(.k-button.quiet, .ask-first > button:only-child):last-child, html[data-look="new"] .k-sheet .jobs-actions .ask-first > button:only-child { color: var(--diff-removed-fg); }
+/* A box is as tall as what it holds, and its upper edge stays where it is while the list grows. */
+html[data-look="new"] .k-sheet:is([data-testid="saved-jobs"], [data-testid="past-work"], [data-testid="recordings"], [data-testid="job-change"], [data-testid="job-run"]) { height: auto; min-height: 240px; max-height: min(80vh, calc(90vh - 112px)); align-self: start; margin-top: 10vh; }
+/* Waiting for a sign-in (browser, code, key): one card. */
+html[data-look="new"] .sp-body [data-testid="signin-waiting"] { padding: 18px 20px; align-items: flex-start; border-radius: var(--corner-20); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .sp-body [data-testid="signin-waiting"] > :is(form, label, input, div) { align-self: stretch; }
+/* The time and the money stops of a job: the name and its explanation at full width, only the field itself narrow. */
+html[data-look="new"] .k-sheet .jobs-form .k-field.short { width: 100%; }
+html[data-look="new"] .k-sheet .jobs-form .k-field.short .k-input { width: 160px; text-align: left; }
+/* Goal and Repeat are two things: a card each. */
+html[data-look="new"] .sp-body :is([data-testid="goal"], [data-testid="repeat"]):is(.k-stack) { padding: 18px 20px; margin-bottom: 12px; border-radius: var(--corner-20); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+/* A box's title is read whole. */
+html[data-look="new"] .k-sheet > .k-head { height: auto; min-height: 0; align-items: flex-start; padding-block: 20px 8px; }
+html[data-look="new"] .k-sheet > .k-head > h2 { white-space: normal; overflow: visible; }
+/* The older boxes (status, search of messages, the bigger editor, session tree, rewind) wear the same frame and title. */
+html[data-look="new"] .modal { border-radius: var(--corner-28); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-ambient); overflow: hidden; }
+html[data-look="new"] .modal-head { align-items: center; padding: 16px 24px 8px; border: 0; font-size: var(--size-heading); font-weight: var(--weight-strong); }
+html[data-look="new"] .modal-head > .link { font-size: var(--size-label); font-weight: var(--weight-strong); }
+html[data-look="new"] .modal:not(.picker) > .modal-body { padding: 8px 24px 22px; }
+/* The first page of a team, before there is one: a big title, two cards, "Start a team" the main one. */
+html[data-look="new"] :is(div, section, main, article)[tabindex="-1"]:not([role="menuitem"], [role="option"], [role="tab"], [role="row"], [role="treeitem"]):focus { outline: none; }
+html[data-look="new"] .start-mark ~ :is(h1, h2) { font-size: calc(44 * var(--k) * var(--t)); line-height: 1.12; font-weight: var(--weight-800); letter-spacing: -0.02em; }
+html[data-look="new"] .start-mark ~ p { font-size: calc(17 * var(--k) * var(--t)); }
+html[data-look="new"] .ways > button.way.way:not(#x) { border: 0; border-radius: var(--corner-20); padding: 20px; background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); cursor: pointer; }
+html[data-look="new"] .ways > .way > :not(.mut) { font-size: calc(17 * var(--k) * var(--t)); font-weight: var(--weight-700); }
+html[data-look="new"] .ways > button.way.way:not(#x):hover { box-shadow: inset 0 0 0 2px var(--accent), var(--shadow-contact); }
+html[data-look="new"] .ways > .way:first-child::after { content: "\2192"; justify-self: end; align-self: end; margin-top: auto; padding: 4px 14px; border-radius: var(--corner-99); background: var(--accent); color: var(--on-light); font-weight: var(--weight-700); }
+/* "Model (optional)" is as tall as the rows beside it. */
+html[data-look="new"] .sp-body .model-choice .k-row { min-height: 0; padding-block: 2px; }
+/* The accounts stand one under the other: two side by side lie over each other in half a pane. */
+html[data-look="new"] .sp-body section.k-stack.k-stack[data-testid="account"] { grid-template-columns: minmax(0, 1fr); }
+/* The wide pane stands with the same room at both sides and below. */
+html[data-look="new"] .frame.frame[data-over] .stage { grid-column: 1 / -1; margin: 4px 12px 12px; }
+/* Behind the search: the page and the bar softly blurred and light, no grey veil. Nothing see-through: a plain light ground. */
+html[data-look="new"] .k-sheet-back:has(> [data-testid="search"]) { inset: 0; background: color-mix(in srgb, var(--bg-canvas) 35%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+html[data-look="new"]:is([data-transparency="reduced"], [data-contrast="more"]) .k-sheet-back:has(> [data-testid="search"]) { background: var(--bg-canvas); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Something typed and a file or a chat marked: its preview at the right, the box wider; the list and the upper edge stay. */
+html[data-look="new"] .search-body > .search-look { display: none; }
+@media (min-width: 1100px) {
+  html[data-look="new"] .k-sheet:has(.search-body > .search-look) { width: min(calc(960 * var(--k)), 92vw); }
+  html[data-look="new"] .search-body:has(> .search-look) { grid-template-columns: minmax(0, 1fr) calc(320 * var(--k)); }
+  html[data-look="new"] .search-body > .search-look { display: block; min-height: 0; overflow: hidden; margin: 0 14px 14px 0; padding: 16px; border: 0; border-radius: var(--corner-18); background: color-mix(in srgb, var(--text-primary) 5%, var(--bg-elevated)); }
+}
+/* A question asked inside a row takes its own line under it, its answers at the right. */
+html[data-look="new"] .k-sheet .k-row .ask-first[role="alertdialog"] { flex-basis: 100%; justify-content: flex-end; }
+/* A list that follows its search box stands under it, not beside it. */
+html[data-look="new"] .sp-body [data-testid="library-add"].k-stack.k-stack, html[data-look="new"] .sp-body [data-testid="bring-chats"] > section.k-stack.k-stack { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+html[data-look="new"] .k-sheet .k-row .ask-first[role="alertdialog"] > span:first-child { flex-basis: 100%; text-align: right; }
+/* Boxes grow with the window as the words in them do. */
+html[data-look="new"] .k-sheet.small { max-width: calc(480 * var(--k)); }
+html[data-look="new"] .k-sheet.medium { max-width: calc(600 * var(--k)); }
+html[data-look="new"] .k-sheet.large { max-width: calc(860 * var(--k)); }
+/* The "Only talking" switch and the asking for a name. */
+html[data-look="new"] .under-line .line-button.talk.on { background: var(--light-wash); color: var(--light); border-radius: calc(999 * var(--k)); font-weight: var(--weight-600); }
+html[data-look="new"] .home .home-name { margin-top: calc(12 * var(--k)); justify-self: start; align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; gap: calc(8 * var(--k)); font-size: calc(13 * var(--k) * var(--t)); color: var(--text-secondary); }
+html[data-look="new"] .home button.home-name, html[data-look="new"] .home form.home-name button { border: 1px solid var(--border-strong); border-radius: calc(999 * var(--k)); background: var(--bg-stage); color: var(--text-primary); padding: calc(5 * var(--k)) calc(14 * var(--k)); font: inherit; cursor: pointer; pointer-events: auto; }
+html[data-look="new"] .home form.home-name input { border: 1px solid var(--border-strong); border-radius: calc(999 * var(--k)); background: var(--bg-stage); color: var(--text-primary); padding: calc(5 * var(--k)) calc(14 * var(--k)); font: inherit; pointer-events: auto; }
+/* Beside a page the line under the box is narrow: the switch gives way, and "Only talk" still reads on what the AI may do. */
+html[data-look="new"] .under-box { container: under / inline-size; }
+@container under (max-width: 520px) { html[data-look="new"] .under-line .line-button.talk { display: none; } }
+/* The second step of the first opening: Chrome, offered and never needed. */
+html[data-look="new"] .home .home-chrome { margin-top: calc(14 * var(--k)); max-width: calc(520 * var(--k)); pointer-events: auto; }
+html[data-look="new"] .home .home-chrome-do { display: flex; flex-wrap: wrap; align-items: center; gap: calc(10 * var(--k)); }
+html[data-look="new"] .home .home-later { border: 1px solid var(--border-strong); border-radius: calc(999 * var(--k)); background: var(--bg-stage); color: var(--text-primary); padding: calc(6 * var(--k)) calc(16 * var(--k)); font: inherit; font-size: calc(13 * var(--k) * var(--t)); cursor: pointer; }
+html[data-look="new"] .home .home-first.home-chrome::before { content: "Step 3 · Chrome, if you like"; }
+html[data-look="new"] .home .home-tour { margin-top: calc(12 * var(--k)); align-self: flex-start; justify-self: start; pointer-events: auto; }
+/* From Limuria: one quiet card on Home. */
+html[data-look="new"] .home .home-news { display: flex; flex-direction: column; gap: calc(6 * var(--k)); margin-top: calc(14 * var(--k)); max-width: calc(480 * var(--k)); padding: calc(14 * var(--k)) calc(18 * var(--k)); border: 1px solid var(--border-subtle); border-radius: calc(20 * var(--k)); background: var(--bg-stage); pointer-events: auto; }
+html[data-look="new"] .home .home-news small { color: var(--text-secondary); font-size: var(--size-small); }
+html[data-look="new"] .home .home-news b { font-size: var(--size-lead); }
+html[data-look="new"] .home .home-news p { margin: 0; font-size: var(--size-body); color: var(--text-secondary); }
+html[data-look="new"] .home .home-news div { display: flex; flex-wrap: wrap; gap: calc(8 * var(--k)); }
+/* One offer at a time on Home: while Chrome is offered, the tour and the news wait. */
+html[data-look="new"] .home .home-chrome ~ :is(.home-tour, .home-news) { display: none; }

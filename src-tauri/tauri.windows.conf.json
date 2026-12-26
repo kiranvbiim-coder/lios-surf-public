@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "LiOS-Surf",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 640,
+        "minHeight": 480,
+        "dragDropEnabled": true,
+        "decorations": false,
+        "theme": "Light",
+        "shadow": true
+      }
+    ]
+  }
+}

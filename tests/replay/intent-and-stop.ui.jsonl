@@ -1,0 +1,56 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":2}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":77}
+{"event":{"kind":"commandsChanged"},"t":81}
+{"event":{"kind":"agentStart"},"t":3398}
+{"event":{"args":null,"done":false,"id":"id4","kind":"toolDraft","name":"read"},"t":3474}
+{"event":{"args":"path: notes.txt","done":true,"id":"id4","kind":"toolDraft","name":"read"},"t":3631}
+{"event":{"id":"id4","intent":"Checking the second line","kind":"toolStart","name":"read","view":{"args":{"path":"notes.txt"}}},"t":3640}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"alpha one\nbeta two\ngamma three","type":"text"}],"details":{"displayContent":{"lineNumbers":[1,2,3],"startLine":1,"text":"alpha one\nbeta two\ngamma three"},"fileSize":31,"meta":{"pagedSource":true,"source":{"type":"path","value":"/tmp/lios-safe-intent-and-stop-30316/project/notes.txt"}},"rowPrefixes":false,"totalLines":3},"isError":false}}},"t":3647}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":3659}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"Synthetic "},"t":3678}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"reply. "},"t":3695}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"You "},"t":3711}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"said: "},"t":3730}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"Please "},"t":3749}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"TOOLCALL:call:read "},"t":3767}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"{\"i\":\"Checking "},"t":3796}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"the "},"t":3822}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"second "},"t":3842}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"line\",\"path\":\"notes.txt\"}"},"t":3877}
+{"event":{"cost":0.0,"elapsedMs":3787,"input":1200,"kind":"turnTook","output":34},"t":3877}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":3878}
+{"event":{"kind":"agentEnd"},"t":3881}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":3882}
+{"event":{"error":null,"id":"id10","kind":"promptResult","settled":true,"status":"completed"},"t":3882}
+{"event":{"kind":"sessionSettled"},"t":3882}
+{"event":{"kind":"agentStart"},"t":3896}
+{"event":{"args":"content: 1. The","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":4115}
+{"event":{"args":"content: 1. The price for region 1","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":4318}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":4519}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":4724}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":4949}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4.","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":5137}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":5341}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":5559}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":5751}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":5954}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":6167}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":6365}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8.","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":6568}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":6776}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":6979}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":7200}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is 333.\n10. The price","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":7389}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is 333.\n10. The price for region 10 is","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":7592}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is 333.\n10. The price for region 10 is 370.\n11. The price for","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":7800}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is 333.\n10. The price for region 10 is 370.\n11. The price for region 11 is","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":7997}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is 333.\n10. The price for region 10 is 370.\n11. The price for region 11 is 407.\n12. The price for","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":8197}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is 333.\n10. The price for region 10 is 370.\n11. The price for region 11 is 407.\n12. The price for region 12 is 444.\n13.","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":8402}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is 333.\n10. The price for region 10 is 370.\n11. The price for region 11 is 407.\n12. The price for region 12 is 444.\n13. The price for","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":8607}
+{"event":{"args":"content:\n1. The price for region 1 is 37.\n2. The price for region 2 is 74.\n3. The price for region 3 is 111.\n4. The price for region 4 is 148.\n5. The price for region 5 is 185.\n6. The price for region 6 is 222.\n7. The price for region 7 is 259.\n8. The price for region 8 is 296.\n9. The price for region 9 is 333.\n10. The price for region 10 is 370.\n11. The price for region 11 is 407.\n12. The price for region 12 is 444.\n13. The price for region 13 is 481.\n14.","done":false,"id":"id12","kind":"toolDraft","name":"write"},"t":8810}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":8900}
+{"event":{"kind":"agentEnd"},"t":8902}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":8907}
+{"event":{"error":null,"id":"id15","kind":"promptResult","settled":true,"status":"aborted"},"t":8907}
+{"event":{"kind":"sessionSettled"},"t":8908}
+{"event":{"kind":"closed"},"t":8908}

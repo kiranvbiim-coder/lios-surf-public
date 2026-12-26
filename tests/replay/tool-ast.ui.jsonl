@@ -1,0 +1,69 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":13}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":434}
+{"event":{"kind":"commandsChanged"},"t":434}
+{"event":{"kind":"agentStart"},"t":4057}
+{"event":{"args":"pat:","done":false,"id":"id4","kind":"toolDraft","name":"ast_grep"},"t":4127}
+{"event":{"args":"pat: console.log($$$A)\npath: price.js","done":true,"id":"id4","kind":"toolDraft","name":"ast_grep"},"t":4259}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"ast_grep","view":{"args":{"pat":"console.log($$$A)","path":"price.js"}}},"t":4266}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"ast_grep","view":{"result":{"content":[{"text":"*2|console.log(\"price\", kg)\n  meta: A=[\"price\", ,, kg]\n*5|console.log(price(3))\n  meta: A=[price(3)]","type":"text"}],"details":{"cwd":"/tmp/lios-safe-tool-ast-61235/project","displayContent":"*2│console.log(\"price\", kg)\n  meta: A=[\"price\", ,, kg]\n*5│console.log(price(3))\n  meta: A=[price(3)]","fileCount":1,"fileMatches":[{"count":2,"path":"price.js"}],"files":["price.js"],"filesSearched":1,"limitReached":false,"matchCount":2,"scopePath":"price.js","searchPath":"/tmp/lios-safe-tool-ast-61235/project/price.js"},"isError":false}}},"t":4311}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":4336}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"Synthetic "},"t":4344}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"reply. "},"t":4358}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"You "},"t":4376}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"said: "},"t":4406}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"Please "},"t":4442}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"TOOLCALL:call:ast_grep "},"t":4444}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"{\"pat\":\"console.log($$$A)\",\"path\":\"price.js\"}"},"t":4482}
+{"event":{"cost":0.0,"elapsedMs":4321,"input":1200,"kind":"turnTook","output":34},"t":4482}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":4484}
+{"event":{"kind":"agentEnd"},"t":4485}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":4493}
+{"event":{"error":null,"id":"id10","kind":"promptResult","settled":true,"status":"completed"},"t":4493}
+{"event":{"kind":"sessionSettled"},"t":4494}
+{"event":{"kind":"agentStart"},"t":4498}
+{"event":{"args":"ops: [{}]","done":false,"id":"id12","kind":"toolDraft","name":"ast_edit"},"t":4560}
+{"event":{"args":"ops: [{\"out\":\"logger.info($$$A)\",\"pat\":\"console.log($$$A)\"}]\npaths: [\"price.js\"]","done":true,"id":"id12","kind":"toolDraft","name":"ast_edit"},"t":4743}
+{"event":{"id":"id12","intent":null,"kind":"toolStart","name":"ast_edit","view":{"args":{"ops":[{"out":"logger.info($$$A)","pat":"console.log($$$A)"}],"paths":["price.js"]}}},"t":4753}
+{"event":{"dialog":{"detail":"Allow tool: ast_edit\nPattern: console.log($$$A)\nReplacement: logger.info($$$A)\nPaths: price.js","options":["Approve","Approve ast_edit for this session","Deny"],"tool":"ast_edit","toolCallId":"id12","type":"approval"},"id":"id14","kind":"dialog"},"t":4754}
+{"event":{"id":"id12","isError":false,"kind":"toolEnd","name":"ast_edit","view":{"result":{"content":[{"text":"Staged as a proposal — files NOT modified yet. To apply: `resolve <one-sentence reason>`. To discard: `reject <one-sentence reason>`.\n\n-2:3 console.log(\"price\", kg)\n+2:3 logger.info(\"price\", kg)\n-5:1 console.log(price(3))\n+5:1 logger.info(price(3))","type":"text"}],"details":{"applied":false,"cwd":"/tmp/lios-safe-tool-ast-61235/project","displayContent":"-2│console.log(\"price\", kg)\n+2│logger.info(\"price\", kg)\n-5│console.log(price(3))\n+5│logger.info(price(3))","fileReplacements":[{"count":2,"path":"price.js"}],"files":["price.js"],"filesSearched":1,"filesTouched":1,"limitReached":false,"scopePath":"price.js","searchPath":"/tmp/lios-safe-tool-ast-61235/project/price.js","totalReplacements":2},"isError":false}}},"t":4768}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":4783}
+{"event":{"args":"reason:","done":false,"id":"id17","kind":"toolDraft","name":"resolve"},"t":4816}
+{"event":{"args":"reason: Both calls are the ones that were","done":false,"id":"id17","kind":"toolDraft","name":"resolve"},"t":4924}
+{"event":{"args":"reason: Both calls are the ones that were meant","done":true,"id":"id17","kind":"toolDraft","name":"resolve"},"t":4994}
+{"event":{"id":"id17","intent":null,"kind":"toolStart","name":"resolve","view":{"args":{"reason":"Both calls are the ones that were meant"}}},"t":5029}
+{"event":{"id":"id17","isError":false,"kind":"toolEnd","name":"resolve","view":{"result":{"content":[{"text":"Applied 2 replacements in 1 file.","type":"text"}],"details":{"action":"apply","label":"AST Edit: 2 replacements in 1 file","reason":"Both calls are the ones that were meant","sourceResultDetails":{"applied":true,"fileReplacements":[{"count":2,"path":"price.js"}],"files":["price.js"],"filesSearched":1,"filesTouched":1,"limitReached":false,"scopePath":"price.js","totalReplacements":2},"sourceToolName":"ast_edit"},"isError":false}}},"t":5033}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":5059}
+{"event":{"kind":"assistantDelta","messageId":"id20","text":"Synthetic "},"t":5069}
+{"event":{"kind":"assistantDelta","messageId":"id20","text":"reply. "},"t":5072}
+{"event":{"kind":"assistantDelta","messageId":"id20","text":"You "},"t":5073}
+{"event":{"kind":"assistantDelta","messageId":"id20","text":"said: "},"t":5075}
+{"event":{"cost":0.0,"elapsedMs":591,"input":1200,"kind":"turnTook","output":34},"t":5089}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":5090}
+{"event":{"kind":"agentEnd"},"t":5091}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":5114}
+{"event":{"error":null,"id":"id22","kind":"promptResult","settled":true,"status":"completed"},"t":5115}
+{"event":{"kind":"sessionSettled"},"t":5122}
+{"event":{"kind":"agentStart"},"t":5122}
+{"event":{"args":"ops: [{}]","done":false,"id":"id24","kind":"toolDraft","name":"ast_edit"},"t":5168}
+{"event":{"args":"ops: [{\"out\":\"log($$$A)\",\"pat\":\"logger.info($$$A)\"}]\npaths: [\"\"]","done":false,"id":"id24","kind":"toolDraft","name":"ast_edit"},"t":5394}
+{"event":{"args":"ops: [{\"out\":\"log($$$A)\",\"pat\":\"logger.info($$$A)\"}]\npaths: [\"price.js\"]","done":true,"id":"id24","kind":"toolDraft","name":"ast_edit"},"t":5394}
+{"event":{"id":"id24","intent":null,"kind":"toolStart","name":"ast_edit","view":{"args":{"ops":[{"out":"log($$$A)","pat":"logger.info($$$A)"}],"paths":["price.js"]}}},"t":5439}
+{"event":{"dialog":{"detail":"Allow tool: ast_edit\nPattern: logger.info($$$A)\nReplacement: log($$$A)\nPaths: price.js","options":["Approve","Approve ast_edit for this session","Deny"],"tool":"ast_edit","toolCallId":"id24","type":"approval"},"id":"id26","kind":"dialog"},"t":5441}
+{"event":{"id":"id24","isError":false,"kind":"toolEnd","name":"ast_edit","view":{"result":{"content":[{"text":"Staged as a proposal — files NOT modified yet. To apply: `resolve <one-sentence reason>`. To discard: `reject <one-sentence reason>`.\n\n-2:3 logger.info(\"price\", kg)\n+2:3 log(\"price\", kg)\n-5:1 logger.info(price(3))\n+5:1 log(price(3))","type":"text"}],"details":{"applied":false,"cwd":"/tmp/lios-safe-tool-ast-61235/project","displayContent":"-2│logger.info(\"price\", kg)\n+2│log(\"price\", kg)\n-5│logger.info(price(3))\n+5│log(price(3))","fileReplacements":[{"count":2,"path":"price.js"}],"files":["price.js"],"filesSearched":1,"filesTouched":1,"limitReached":false,"scopePath":"price.js","searchPath":"/tmp/lios-safe-tool-ast-61235/project/price.js","totalReplacements":2},"isError":false}}},"t":5446}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":5474}
+{"event":{"args":"reason:","done":false,"id":"id29","kind":"toolDraft","name":"reject"},"t":5497}
+{"event":{"args":"reason: The name is too short","done":true,"id":"id29","kind":"toolDraft","name":"reject"},"t":5590}
+{"event":{"id":"id29","intent":null,"kind":"toolStart","name":"reject","view":{"args":{"reason":"The name is too short"}}},"t":5595}
+{"event":{"id":"id29","isError":false,"kind":"toolEnd","name":"reject","view":{"result":{"content":[{"text":"Discarded: AST Edit: 2 replacements in 1 file. Reason: The name is too short","type":"text"}],"details":{"action":"discard","label":"AST Edit: 2 replacements in 1 file","reason":"The name is too short","sourceToolName":"ast_edit"},"isError":false}}},"t":5596}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":5601}
+{"event":{"kind":"assistantDelta","messageId":"id32","text":"Synthetic "},"t":5612}
+{"event":{"kind":"assistantDelta","messageId":"id32","text":"reply. "},"t":5624}
+{"event":{"kind":"assistantDelta","messageId":"id32","text":"You "},"t":5638}
+{"event":{"kind":"assistantDelta","messageId":"id32","text":"said: "},"t":5654}
+{"event":{"cost":0.0,"elapsedMs":559,"input":1200,"kind":"turnTook","output":34},"t":5679}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":5680}
+{"event":{"kind":"agentEnd"},"t":5683}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":5697}
+{"event":{"error":null,"id":"id34","kind":"promptResult","settled":true,"status":"completed"},"t":5698}
+{"event":{"kind":"sessionSettled"},"t":5698}
+{"event":{"kind":"closed"},"t":5698}

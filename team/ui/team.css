@@ -1,0 +1,59 @@
+/* Messages, tasks, people and start, in LiOS-Surf's tokens and with its kit (ui/kit). Everything is under .team, which is no window: it fills
+ * the place it is given. The base below weighs less than any class (:where), so a part of the kit always looks as in LiOS-Surf. */
+.team{
+  /* Our own sizes, from the approved design (4 px grid); everything else is a token of the kit. */
+  --w-list:260px;--w-pane:320px;--w-doc:760px;--w-dialog:520px;--w-file:400px;--h-bar:56px;--h-head:48px;--hair:1px solid var(--line);--h-row:48px;--h-write:200px;--s-face:24px;
+  /* People: the same colour for one person on every computer. White letters on each reach 4.5 to 1. */
+  --hue-0:#8a3b7c;--hue-1:#1f6f63;--hue-2:#2457d6;--hue-3:#8a5300;--hue-4:#a03434;--hue-5:#4b5a9b;--hue-6:#3d6b2f;--hue-7:#7a4b2a;--on-hue:#fff;
+  /* Teams: a colour of its own, drawn so that it stands out from light and dark alike; the name is always beside it. */
+  --team-0:var(--hue-2);--team-1:var(--hue-1);--team-2:var(--hue-0);--team-3:var(--hue-3);--team-4:var(--hue-6);--team-5:var(--hue-5);
+  position:relative;overflow:hidden;box-sizing:border-box;height:100%;min-height:0;font:var(--t13)/1.5 var(--font);color:var(--text);background:var(--bg)}
+:where(.team) :where(*,*::before,*::after){box-sizing:border-box}
+:where(.team) :where(button,input,textarea,select){font:inherit;color:inherit}
+:where(.team) :where(button){cursor:pointer}:where(.team) :where(:disabled){opacity:.5;cursor:default}
+:where(.team) :where(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+:where(.team) :where(h1){font-size:var(--t18);line-height:var(--lh-ui);font-weight:600;margin:0}:where(.team) :where(h2){font-size:var(--t15);line-height:var(--lh-ui);font-weight:600;margin:0}:where(.team) :where(p){margin:0}
+.team .t-row{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}.team .t-grow{flex:1;min-width:0}.team .mut{color:var(--muted)}.team .small{font-size:var(--t13)}.team .tiny{font-size:var(--t12)}.team .end{justify-content:flex-end}
+.team .bad{color:var(--danger)}.team .warnt{color:var(--warn)}
+.team .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* What the kit's button lacks so far. */
+.team .k-button.quiet{border-color:transparent;background:none}.team .k-button.quiet:hover:not(:disabled){background:var(--surface-2)}.team .k-button.danger{color:var(--danger)}.team .k-button.dense{height:var(--control-dense);padding:0 var(--s3)}.team .k-button.only-icon{width:var(--control);padding:0}.team .k-button.dense.only-icon{width:var(--control-dense)}
+@media(hover:none){.team .k-button{min-height:44px}}
+.team .face{flex:none;display:inline-grid;place-items:center;width:var(--control);height:var(--control);border-radius:var(--r-pill);font-size:var(--t13);line-height:1;font-weight:600;color:var(--on-hue)}.team .face.s{width:var(--s-face);height:var(--s-face);font-size:var(--t12)}
+.team .hue-0{background:var(--hue-0)}.team .hue-1{background:var(--hue-1)}.team .hue-2{background:var(--hue-2)}.team .hue-3{background:var(--hue-3)}.team .hue-4{background:var(--hue-4)}.team .hue-5{background:var(--hue-5)}.team .hue-6{background:var(--hue-6)}.team .hue-7{background:var(--hue-7)}
+.team .face.off{background:var(--surface-2);color:var(--text-2);box-shadow:inset 0 0 0 1px var(--line-strong)}.team .face.ai{background:var(--accent-wash);color:var(--accent-ink);font-size:var(--t12)}
+/* The bar at the top of every screen and pane: the title, who can see it, what can be done. */
+.team .topbar{flex:none;display:flex;align-items:center;gap:var(--s2);height:var(--h-bar);padding:0 var(--s2) 0 var(--s4);border-bottom:var(--hair)}
+.team .titles{flex:1;min-width:0;display:grid;justify-items:start}.team .topbar h1,.team .topbar h2{max-width:100%;line-height:var(--lh-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .seen{display:inline-flex;align-items:center;gap:var(--s1);max-width:100%;padding:0;border:0;border-radius:var(--r-part);background:none;font-size:var(--t12);line-height:var(--lh-ui);color:var(--muted);text-align:left}.team .seen>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.team .seen:hover{color:var(--text);text-decoration:underline}.team .seen .icon{flex:none}
+.team .pane{grid-area:pane;width:var(--w-pane);display:flex;flex-direction:column;min-height:0;border-left:var(--hair);background:var(--surface);outline:none}
+.team .pane-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4);padding:var(--s4)}
+.team .names{align-self:stretch;list-style:none;margin:0;padding:0}.team .names li{display:flex;align-items:center;gap:var(--s2);min-height:var(--control)}.team .names bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.team .names .tiny{flex:none;margin-left:auto}
+.team .ask{display:grid;gap:var(--s2);padding:var(--s3);border-radius:var(--r-card);background:var(--surface-2);font-size:var(--t13);line-height:1.5}
+.team .in-0{--own:var(--team-0)}.team .in-1{--own:var(--team-1)}.team .in-2{--own:var(--team-2)}.team .in-3{--own:var(--team-3)}.team .in-4{--own:var(--team-4)}.team .in-5{--own:var(--team-5)}.team :is(.in-0,.in-1,.in-2,.in-3,.in-4,.in-5){--place:color-mix(in srgb,var(--own) 60%,var(--text))}
+.team .middle{margin:auto}
+.team .badge{flex:none;display:inline-flex;align-items:center;gap:var(--s1);padding:0 var(--s2);border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t12);line-height:calc(var(--s4) + var(--s1));color:var(--text-2);white-space:nowrap}.team .badge.warn{color:var(--warn)}.team .badge.here{padding-left:0;background:none}.team .badge.here::before{content:"";width:var(--s2);height:var(--s2);border-radius:var(--r-pill);background:var(--ok)}
+.team .t-menu{inset:auto;margin:0;border:0;padding:var(--s1)}.team .t-menu .k-button{justify-content:flex-start;border:0;border-radius:var(--r-part);font-weight:400}.team .t-menu .k-button:focus-visible{outline:0;background:var(--accent-wash)}
+/* Above every screen, then one screen: its bar, what scrolls under it, and one pane at the right. */
+.team .frame{height:100%;display:flex;flex-direction:column}.team .frame-main{flex:1;min-height:0}
+.team .claims,.team .above{flex:none;display:grid;gap:var(--s2);padding:var(--s3) var(--s4) 0}.team .claims{max-height:40%;overflow:auto}
+.team .spot{height:100%;container:spot/inline-size}.team .spot-parts{height:100%;display:grid;grid-template:"main pane" minmax(0,1fr)/minmax(0,1fr) auto}
+.team .sheet{grid-area:main;display:flex;flex-direction:column;min-width:0;min-height:0}.team .sheet>.topbar{padding:0 var(--s4)}
+.team .sheet-body{position:relative;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--s5);padding:var(--s5)}.team .sheet-body>*{flex:none;width:100%;max-width:var(--col);margin-inline:auto}.team .sheet-body>section{display:grid;gap:var(--s2)}
+@container spot (max-width:1100px){.team .spot-parts{grid-template:"main" minmax(0,1fr)/minmax(0,1fr)}.team .spot .pane{grid-area:main;width:auto;border-left:0;background:var(--bg)}.team .sheet:has(+.pane){visibility:hidden}}
+@container spot (max-width:760px){.team .sheet-body{padding:var(--s4)}}
+.team .k-notice strong{font-weight:600}
+.team .field{display:grid;gap:var(--s1);font-size:var(--t13);font-weight:500}
+.team .field>:is(input,textarea),.team .t-input{width:100%;min-height:var(--control);padding:var(--s1) var(--s3);border:1px solid var(--edge);border-radius:var(--r-part);background:var(--bg);font-size:var(--t13);font-weight:400}
+.team .field ::placeholder,.team .t-input::placeholder{color:var(--muted)}.team .field>textarea{min-height:calc(3*var(--control));resize:vertical}
+.team .t-empty{margin:auto;padding:var(--s6) var(--s5);text-align:center;color:var(--muted);max-width:420px;display:grid;gap:var(--s4);justify-items:center}
+
+.team dialog{border:0;padding:0;border-radius:var(--r-card);background:var(--bg);color:var(--text);box-shadow:var(--shadow-float);width:min(var(--w-dialog),calc(100% - 2*var(--s4)));max-height:calc(100% - 2*var(--s4));overflow:hidden}.team dialog[open]{display:flex;flex-direction:column}.team dialog::backdrop{background:rgba(0,0,0,.35)}
+.team .t-dialog,.team .t-dialog form{display:flex;flex-direction:column;gap:var(--s4)}.team .t-dialog{min-height:0;overflow:auto;padding:var(--s4)}.team .t-dialog>*{flex:none}.team dialog>.topbar{height:var(--h-head)}
+.team .foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:var(--s2);min-height:var(--h-bar);padding:var(--s2) var(--s4);border-top:var(--hair)}
+.team fieldset:not(.k-radio){border:0;margin:0;padding:0;display:grid;gap:var(--s2);min-width:0}.team fieldset:disabled{opacity:1}.team fieldset:not(.k-radio) legend{padding:0;font-weight:500}
+.team .ticks{list-style:none;margin:0;padding:0;max-height:calc(7*var(--control));overflow:auto}.team .ticks .k-check{align-items:center;min-height:var(--control)}.team .named{display:flex;align-items:center;gap:var(--s2)}
+
+@media(prefers-reduced-motion:no-preference){.team .k-button{transition:background-color var(--in)}}
+/* A dialog opened from inside a page keeps its own headings. */
+.team .sheet-body dialog h2,.team .docs-body dialog h2{font-size:var(--t15);font-weight:600;color:var(--text)}

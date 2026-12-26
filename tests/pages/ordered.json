@@ -1,0 +1,140 @@
+{
+ "settings": {
+  "button close": {
+   "here": "button close settings",
+   "order": "lead, 23 Dec: Close is read out with the name of its page"
+  },
+  "list appearance same as my computer light dark": {
+   "here": null,
+   "order": "Quinn, 22 Dec: one single dark look, no light or dark switch"
+  },
+  "list what the ai may change ask me before every change act on its own and tell me what changed": {
+   "here": "list what the ai may change",
+   "order": "the same list and the same two choices; the kit's list is not read out with all its choices"
+  },
+  "button sign in": {
+   "here": "button sign in claude",
+   "order": "lead, 23 Dec: a name with more for a screen reader"
+  },
+  "button ": {
+   "here": null,
+   "order": "no function: in main the mark of a menu without a name, which nobody can press"
+  },
+  "list model (optional) fixture model": {
+   "here": "list model",
+   "order": "the same list with the same words beside it (Model, optional); the kit's list is not read out with its choice"
+  },
+  "switch ": {
+   "here": "switch pause the ai",
+   "order": "the same switch, in main without a name"
+  }
+ },
+ "account": {
+  "list appearance same as my computer light dark": {
+   "here": null,
+   "order": "Quinn, 22 Dec: one single dark look, no light or dark switch"
+  },
+  "list what the ai may change ask me before every change act on its own and tell me what changed": {
+   "here": "list what the ai may change",
+   "order": "the same list and the same two choices; the kit's list is not read out with all its choices"
+  },
+  "button sign in": {
+   "here": "button sign in claude",
+   "order": "lead, 23 Dec: a name with more for a screen reader"
+  },
+  "button ": {
+   "here": null,
+   "order": "no function: in main the mark of a menu without a name, which nobody can press"
+  },
+  "list model (optional) fixture model": {
+   "here": "list model",
+   "order": "the same list with the same words beside it (Model, optional); the kit's list is not read out with its choice"
+  },
+  "button close": {
+   "here": "button close account and model",
+   "order": "lead, 23 Dec: Close is read out with the name of its page"
+  }
+ },
+ "suites": {
+  "button close": {
+   "here": "button close suites",
+   "order": "lead, 23 Dec: Close is read out with the name of its page"
+  }
+ },
+ "library": {
+  "button close": {
+   "here": "button close library",
+   "order": "lead, 23 Dec: Close is read out with the name of its page"
+  }
+ },
+ "git": {
+  "button close": {
+   "here": "button close git",
+   "order": "lead, 23 Dec: Close is read out with the name of its page"
+  }
+ },
+ "skills": {
+  "button close": {
+   "here": "button close skills & extensions",
+   "order": "lead, 23 Dec: Close is read out with the name of its page"
+  },
+  "list keep it for all my projects this project only": {
+   "here": "list keep it for",
+   "order": "the same list with the same choices; the kit's list is not read out with all its choices"
+  },
+  "list kind program on this computer web address": {
+   "here": "list kind",
+   "order": "the same list with the same choices; the kit's list is not read out with all its choices"
+  }
+ },
+ "servers": {
+  "button close": {
+   "here": "button close tool servers",
+   "order": "lead, 23 Dec: Close is read out with the name of its page"
+  },
+  "list keep it for all my projects this project only": {
+   "here": "list keep it for",
+   "order": "the same list with the same two choices; the kit's list is not read out with all its choices"
+  },
+  "list kind program on this computer web address": {
+   "here": "list kind",
+   "order": "the same list with the same two choices; the kit's list is not read out with all its choices"
+  }
+ },
+ "all chat tools": {
+  "button close": {
+   "here": "button close more",
+   "order": "lead, 23 Dec: Close is read out with the name of its page"
+  },
+  "list cache warming choose… off streaming idle": {
+   "here": "list cache warming",
+   "order": "the same list with the same choices; the kit's list is not read out with all its choices"
+  },
+  "list queued messages choose… all one-at-a-time": {
+   "here": "list queued messages",
+   "order": "the same list with the same choices; the kit's list is not read out with all its choices"
+  },
+  "list steering messages choose… all one-at-a-time": {
+   "here": "list steering messages",
+   "order": "the same list with the same choices; the kit's list is not read out with all its choices"
+  },
+  "list when you interrupt choose… immediate wait": {
+   "here": "list when you interrupt",
+   "order": "the same list with the same choices; the kit's list is not read out with all its choices"
+  }
+ },
+ "files": {
+  "button hide this pane": {
+   "here": null,
+   "order": "MOVED: at the end of the tabs, as in main; pressed by check shell"
+  },
+  "button · readme.md": {
+   "here": "button readme.md",
+   "order": "the dot before the name is a picture now"
+  },
+  "button · report.txt": {
+   "here": "button report.txt",
+   "order": "the dot before the name is a picture now"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+/* Tasks as the parts of one ring (Ring.tsx). A state is told by filling and line too, never by colour alone: done is full, running is full in the light with a bright edge,
+ * waiting is a thin line, failed is full and cut through, dropped is dots. */
+.ring { position: relative; display: inline-grid; flex: none; place-items: center; width: var(--ring); height: var(--ring); vertical-align: middle; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ring path, .ring circle { fill: none; }
+.ring .ring-none { stroke: var(--border-strong); stroke-width: 1.5; }
+.ring .ring-way { stroke: var(--border-strong); stroke-width: 2; }
+.ring[data-size="small"] .ring-way { stroke-width: 5; }
+.ring[data-size="small"] .ring-now { stroke-width: 6; }
+.ring .ring-full { stroke: var(--text-primary); opacity: 0; transition: opacity .5s ease-out; }
+.ring [data-state="done"] .ring-full { opacity: .92; }
+.ring [data-state="running"] .ring-full { stroke: var(--light, var(--accent-solid)); opacity: .32; }
+.ring .ring-now { stroke: var(--light, var(--accent-solid)); stroke-width: 2.4; }
+.ring [data-state="failed"] .ring-full { stroke: var(--status-danger-fg); opacity: 1; }
+.ring .ring-cut { stroke: var(--bg-canvas); }
+.ring [data-state="dropped"] .ring-way { stroke: var(--text-disabled); stroke-dasharray: 1 3; }
+.ring [data-chosen] .ring-way { stroke: var(--text-primary); stroke-width: 3; }
+.ring .ring-ticks { stroke: var(--text-disabled); stroke-width: 3; stroke-dasharray: .25 .75; opacity: .6; }
+.ring b { color: var(--text-primary); font-size: var(--size-label); font-weight: var(--weight-label); font-variant-numeric: tabular-nums; }
+.ring small { color: var(--text-secondary); font-size: var(--size-small); }
+.ring[data-size="large"] b { font-size: var(--size-title); }
+@media (prefers-reduced-motion: reduce) { .ring .ring-full { transition: none; } }
+@media (forced-colors: active) { .ring .ring-full, .ring .ring-way, .ring .ring-now { stroke: CanvasText; } }

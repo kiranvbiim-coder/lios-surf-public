@@ -1,0 +1,2 @@
+/* Over every question, in the same place and the same size: who asks. */
+.asked-by, .rail .dialogs .asked-by { margin: 0 0 8px 4px; color: var(--text-secondary); font-size: var(--size-kicker); font-weight: var(--weight-label); line-height: 16px; }

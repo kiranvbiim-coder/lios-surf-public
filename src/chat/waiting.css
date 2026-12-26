@@ -1,0 +1,11 @@
+/* Waiting messages: one card in front, up to two edges of others behind it. */
+.waiting-stack { position: relative; flex: none; display: flex; align-items: center; gap: var(--space-3); width: calc(100% - 48px); min-width: 0; height: 36px; margin: 14px 24px var(--space-2); padding: 0 14px; border: 0; border-radius: var(--radius-md); background: var(--bg-elevated); box-shadow: 0 0 0 1px var(--glass-edge); color: var(--text-secondary); font: inherit; font-size: var(--size-label); text-align: left; cursor: pointer; }
+.waiting-stack:hover { color: var(--text-primary); box-shadow: 0 0 0 1px var(--border-strong); }
+.waiting-stack:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+.waiting-stack > .ellipsis { flex: 1 1 auto; min-width: 0; }
+.waiting-stack > small { flex: none; color: var(--text-muted); font-size: var(--size-kicker); }
+.waiting-stack[data-behind]::before, .waiting-stack[data-behind="2"]::after { content: ""; position: absolute; bottom: 100%; left: 10px; right: 10px; height: 5px; border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--bg-elevated); box-shadow: 0 -1px 0 0 var(--glass-edge); opacity: .75; }
+.waiting-stack[data-behind="2"]::after { bottom: calc(100% + 5px); left: 20px; right: 20px; opacity: .5; }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-motion]) .waiting-stack { animation: waiting-in var(--dur-rise) var(--ease-smooth-fallback); } }
+@keyframes waiting-in { from { opacity: 0; transform: translateY(8px); } }
+@media (forced-colors: active) { .waiting-stack { border: 1px solid CanvasText; } }

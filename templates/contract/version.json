@@ -1,0 +1,111 @@
+{
+  "rule": "version",
+  "says": "the version looks like 1.2.3 (or 1.2.3-beta)",
+  "ok": {
+    "schema": 1,
+    "id": "notes",
+    "name": "Notes",
+    "version": "1.0.0",
+    "publisher": "Your Company",
+    "servers": [
+      {
+        "name": "tools",
+        "command": "python3",
+        "args": [
+          "./server/server.py"
+        ]
+      }
+    ],
+    "tools": {
+      "find_notes": {
+        "access": "read",
+        "reach": "local",
+        "doing": "Looking through your notes"
+      },
+      "add_note": {
+        "access": "write",
+        "reach": "local",
+        "confirm": "Add the note {title}",
+        "affects": [
+          "document"
+        ],
+        "undo": {
+          "tool": "remove_note",
+          "args": {
+            "id": "$result.id"
+          }
+        }
+      },
+      "remove_note": {
+        "access": "write",
+        "reach": "local",
+        "undo": "none"
+      }
+    },
+    "display": {
+      "find_notes": {
+        "title": "Find notes"
+      },
+      "add_note": {
+        "title": "Add a note"
+      },
+      "remove_note": {
+        "title": "Remove a note"
+      }
+    }
+  },
+  "bad": {
+    "schema": 1,
+    "id": "notes",
+    "name": "Notes",
+    "version": "1.0",
+    "publisher": "Your Company",
+    "servers": [
+      {
+        "name": "tools",
+        "command": "python3",
+        "args": [
+          "./server/server.py"
+        ]
+      }
+    ],
+    "tools": {
+      "find_notes": {
+        "access": "read",
+        "reach": "local",
+        "doing": "Looking through your notes"
+      },
+      "add_note": {
+        "access": "write",
+        "reach": "local",
+        "confirm": "Add the note {title}",
+        "affects": [
+          "document"
+        ],
+        "undo": {
+          "tool": "remove_note",
+          "args": {
+            "id": "$result.id"
+          }
+        }
+      },
+      "remove_note": {
+        "access": "write",
+        "reach": "local",
+        "undo": "none"
+      }
+    },
+    "display": {
+      "find_notes": {
+        "title": "Find notes"
+      },
+      "add_note": {
+        "title": "Add a note"
+      },
+      "remove_note": {
+        "title": "Remove a note"
+      }
+    }
+  },
+  "problem": "version: '1.0'"
+}

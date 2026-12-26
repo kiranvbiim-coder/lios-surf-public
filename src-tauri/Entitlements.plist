@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Hardened runtime, kept minimal (docs/RELEASE-CHECKLIST.md). The app needs only the microphone (dictation and live voice).
+       No JIT or unsigned memory (the web view's JIT runs in Apple's own process), no Apple events, and library validation stays ON:
+       the engine's add-on is signed with this app's team, which is what library validation asks for. The pinned engine carries its own
+       entitlements inside its binary and is not re-signed. -->
+  <key>com.apple.security.device.audio-input</key>
+  <true/>
+</dict>
+</plist>

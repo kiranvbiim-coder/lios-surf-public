@@ -1,0 +1,46 @@
+/* What the engine says itself (Extras.tsx): notes in the chat, extension widgets and status, the side question, a command run from the message box. */
+.note { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 var(--space-3); max-width: 100%; padding: 6px 0; color: var(--text-secondary); font-size: var(--size-label); line-height: 1.42; }
+.note.info { color: var(--text-muted); }
+.note-mark { text-align: center; }
+.note-more { display: block; }
+.note.error .note-text { color: var(--text-primary); }
+.note.error > .note-mark { color: var(--status-danger-fg); }
+.note-body { min-width: 0; }
+.note-text { white-space: pre-line; overflow-wrap: anywhere; }
+.note-act { min-height: 24px; padding: 0 var(--space-1); border: 0; border-radius: var(--radius-xs); background: none; color: var(--text-primary); font-size: var(--size-label); text-decoration: underline; text-decoration-color: var(--border-control); text-underline-offset: 3px; }
+.note-act:hover { text-decoration-color: currentColor; }
+.note-detail > summary { width: fit-content; min-height: 24px; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-control); text-underline-offset: 3px; }
+.note-why { display: block; margin-top: var(--space-1); color: var(--text-secondary); white-space: pre-line; overflow-wrap: anywhere; }
+.note-detail pre { max-height: 16rem; margin: 6px 0 0; padding: 10px var(--space-3); overflow: auto; white-space: pre-wrap; border-radius: var(--radius-md); background: var(--glass-run); font-size: var(--size-kicker); line-height: 18px; color: var(--text-secondary); }
+
+.ext-widget { padding: 10px 14px; overflow-x: auto; white-space: pre; border-radius: var(--radius-md); background: var(--glass-run); box-shadow: 0 0 0 1px var(--border-subtle); font-family: var(--font-mono); font-size: var(--size-kicker); line-height: 18px; color: var(--text-secondary); }
+.ext-line { min-height: 1.5em; }
+.ext-status { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: 0; padding: 0 var(--s3); font-size: var(--size-label); color: var(--muted); }
+.ext-status-item + .ext-status-item::before { content: "·"; margin-right: var(--s3); }
+
+.ext-open { padding: 18px 20px; border-radius: var(--radius-xl); background: var(--glass-box); box-shadow: var(--glass-rim), 0 0 0 1px var(--glass-edge); }
+.ext-open-head { margin: 0 0 var(--s1); font-weight: 600; }
+.ext-open-text { margin: 0 0 var(--s2); color: var(--text-2); }
+.ext-open-url { margin: 0 0 var(--s2); font-family: var(--font-mono); font-size: var(--size-label); color: var(--muted); word-break: break-all; }
+.ext-open-actions { display: flex; align-items: center; gap: var(--s3); }
+
+.btw { max-height: 40vh; padding: 16px 20px; overflow: auto; border-radius: var(--radius-xl); background: var(--glass-run); box-shadow: var(--glass-rim), 0 0 0 1px var(--glass-edge); }
+.btw-head { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s2); }
+.btw-title { font-weight: 600; }
+.btw-state { color: var(--muted); font-size: var(--size-label); margin-right: auto; }
+.btw-q { margin: 0 0 var(--s1); color: var(--muted); font-size: var(--size-label); }
+.btw-a { margin-bottom: var(--s3); }
+.btw-err { margin: 0 0 var(--s2); color: var(--danger); font-size: var(--size-label); }
+.btw-inject { margin: 0 0 var(--s2); padding: 6px var(--s3); background: var(--bg); border-radius: var(--r-control); font-size: var(--size-label); color: var(--text-2); }
+.btw-follow { display: flex; gap: var(--s2); }
+.btw-follow input { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--bg); color: var(--text); }
+
+.shell { padding: 10px 14px; border-radius: var(--radius-lg); background: var(--glass-run); box-shadow: 0 0 0 1px var(--border-subtle); font-size: var(--size-code); }
+.shell.bad .shell-state { color: var(--status-danger-fg); }
+.shell-head { display: flex; align-items: center; gap: var(--s2); }
+.shell-cmd { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); }
+.shell-tag { padding: 1px 8px; border-radius: var(--r-pill); background: var(--bg); color: var(--muted); font-size: var(--size-small); white-space: nowrap; }
+.shell-time { color: var(--muted); font-size: var(--size-small); font-variant-numeric: tabular-nums; }
+.shell-out { margin: var(--s2) 0 0; padding: var(--s2) var(--s3); max-height: 18rem; overflow: auto; white-space: pre-wrap; background: var(--bg); border-radius: var(--r-control); font-family: var(--font-mono); font-size: var(--size-code); }
+.shell-none { margin: var(--s2) 0 0; color: var(--muted); font-size: var(--size-label); }
+.shell-end { margin: var(--s1) 0 0; color: var(--muted); font-size: var(--size-label); }

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "ledger-v2",
+  "name": "Ledger (contract v2)",
+  "version": "0.2.0",
+  "description": "Frozen: a manifest of contract v2 (tools block with read/write marks and undo). The host must keep reading it as written.",
+  "publisher": "Limuria Intelligence LLP",
+  "minAppVersion": "0.1.0",
+  "permissions": { "network": [], "files": "module-data", "secrets": [] },
+  "licence": { "kind": "free" },
+  "tools": {
+    "bond_price": { "access": "read", "reach": "local", "doing": "Working out the bond price", "done": "Worked out the bond price" },
+    "book_entry": {
+      "access": "write",
+      "reach": "local",
+      "confirm": "Book {amount} to {account.label}",
+      "affects": ["document"],
+      "undo": { "tool": "reverse_entry", "args": { "id": "$result.id" } }
+    },
+    "reverse_entry": { "access": "write", "reach": "local", "undo": "none" }
+  },
+  "display": {
+    "bond_price": { "title": "Bond price" },
+    "book_entry": { "title": "Book an entry" },
+    "reverse_entry": { "title": "Reverse an entry" }
+  },
+  "servers": [
+    { "name": "calc", "command": "./runtime/bin/python", "args": ["./server/server.py"] }
+  ]
+}

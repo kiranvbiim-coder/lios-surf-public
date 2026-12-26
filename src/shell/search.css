@@ -1,0 +1,44 @@
+/* The search over everything (Search.tsx): a list of large words, an arrow at the one that is meant, and at the right what it is. The sheet round it is the kit's. */
+.search-head { flex: none; display: flex; align-items: center; gap: var(--space-3); padding: 6px var(--space-2) 6px var(--space-4); border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.search-head > .icon { flex: none; }
+.search-field { flex: 1; min-width: 0; height: var(--control-big); padding: 0; border: 0; outline: none; box-shadow: none; background: transparent; color: var(--text-primary); font-size: var(--size-lead); }
+.search-field:focus, .search-field:focus-visible { outline: none; box-shadow: none; }
+.search-head:focus-within { border-bottom-color: var(--light-ring); } /* the keyboard is always here while it is open */
+.search-field::placeholder { color: var(--text-muted); }
+.k-sheet:has(.search-body) > .k-body { display: flex; min-height: 0; padding: 0; overflow: hidden; }
+.search-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; min-height: 0; }
+.search-found { min-width: 0; min-height: 0; padding: var(--space-2) var(--space-3) var(--space-4); overflow-y: auto; overscroll-behavior: contain; }
+.search-group { padding: var(--space-3) var(--space-2) var(--space-1); color: var(--text-secondary); font-size: var(--size-kicker); font-weight: var(--weight-label); }
+.search-row { position: relative; display: flex; align-items: center; gap: var(--space-2); min-height: var(--row-h); padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); color: var(--text-secondary); cursor: default; }
+.search-row > .icon { flex: none; opacity: 0; transform: translateX(-6px); transition: transform var(--dur-press) var(--ease-snappy-fallback), opacity var(--dur-press) linear; }
+.search-row[aria-selected="true"] { background: var(--pick); color: var(--text-primary); }
+.search-row[aria-selected="true"] > .icon { opacity: 1; transform: none; }
+.search-row:active { background: var(--fill-chosen); }
+.search-row[aria-disabled="true"] { color: var(--text-muted); }
+.search-words { flex: 1; display: grid; min-width: 0; font-size: var(--size-lead); line-height: 1.42; }
+.search-words small { overflow: hidden; color: var(--text-secondary); font-size: var(--size-small); line-height: 18px; letter-spacing: 0; text-overflow: ellipsis; white-space: nowrap; }
+.search-at { flex: none; max-width: 40%; overflow: hidden; color: var(--text-muted); font-size: var(--size-small); text-overflow: ellipsis; white-space: nowrap; }
+.search-more { margin: 0; padding: var(--space-1) var(--space-2) var(--space-1) var(--space-8); color: var(--text-secondary); font-size: var(--size-small); }
+.search-look { display: none; }
+/* Where there is room what is chosen stands at the right, and the rows are one line each; only why something is not possible stays in its row. */
+@media (min-width: 860px) {
+  .search-body { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .search-says { display: none; }
+  .search-look { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); min-width: 0; padding: var(--space-4); border-left: 1px solid var(--border-subtle); overflow: hidden; }
+}
+.search-kind { color: var(--text-secondary); font-size: var(--size-kicker); font-weight: var(--weight-label); }
+.search-look h3 { margin: 0; max-width: 100%; color: var(--text-primary); font-size: var(--size-title); font-weight: var(--weight-hero); line-height: 1.4; overflow-wrap: anywhere; }
+.search-look p { margin: 0; max-width: 100%; color: var(--text-secondary); font-size: var(--size-body); line-height: 1.42; overflow-wrap: anywhere; }
+.search-look .search-why { display: flex; gap: var(--space-2); color: var(--text-primary); }
+.search-look .search-why .icon { flex: none; margin-top: 3px; }
+.search-look pre { flex: 0 1 auto; align-self: stretch; min-height: 0; margin: 0; padding: var(--space-3); border-radius: var(--radius-md); background: var(--bg-stage); color: var(--text-secondary); font-family: var(--font-mono); font-size: var(--size-kicker); line-height: 18px; white-space: pre-wrap; overflow: hidden; overflow-wrap: anywhere; }
+.search-look img { max-width: 100%; min-height: 0; border-radius: var(--radius-md); object-fit: contain; }
+/* In the bar at the top, where no question ever stands. */
+.search-note { position: fixed; top: var(--space-2); left: 50%; z-index: var(--z-note); max-width: calc(100% - var(--space-8)); margin: 0; transform: translateX(-50%); }
+.search-note[data-on] { padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); background: var(--bg-overlay); box-shadow: inset 0 0 0 1px var(--border-strong), var(--shadow-contact); color: var(--text-primary); font-size: var(--size-label); line-height: 1.42; }
+@media (prefers-reduced-motion: reduce) { .search-row > .icon { transition: none; } }
+@media (forced-colors: active) {
+  .search-row[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .search-row[aria-selected="true"] :is(small, .search-at) { color: inherit; }
+  .search-row[aria-disabled="true"] { color: GrayText; }
+}

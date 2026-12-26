@@ -1,0 +1,5 @@
+/* Layout only; the looks come from the kit. */
+.jobs-offer { display: flex; justify-content: flex-end; }
+.jobs-form { display: flex; flex-direction: column; gap: 16px; }
+.jobs-input { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 8px; align-items: end; }
+.jobs-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }

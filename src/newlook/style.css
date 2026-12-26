@@ -1,0 +1,131 @@
+/* The new look's one shared style: the shapes of the chosen design, put on the parts of src/kit, so every page has them. Colours are names of tokens.css. */
+
+/* Fields: white, a soft edge, a blue ring while written in. */
+html[data-look="new"] :is(.k-input, .k-field :is(input, textarea), .stage input:not([type=checkbox], [type=radio], [type=range]), .k-sheet input:not([type=checkbox], [type=radio], [type=range]), .stage textarea:not(.composer textarea), .k-sheet textarea, .sidebar .search, .k-pop input) {
+  border: 0; border-radius: var(--corner-14); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); outline: none;
+}
+html[data-look="new"] :is(.k-input, .k-field :is(input, textarea), .stage input:not([type=checkbox], [type=radio], [type=range]), .k-sheet input:not([type=checkbox], [type=radio], [type=range]), .stage textarea, .k-sheet textarea, .sidebar .search, .k-pop input):focus-visible { box-shadow: inset 0 0 0 2px var(--light); }
+html[data-look="new"] .k-field :is(input, .k-input) { min-height: 38px; }
+
+/* Buttons: the main one a blue pill, the others white pills, quiet ones only words. */
+html[data-look="new"] .k-button { border-radius: var(--radius-full); padding: 0 16px; background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); font-weight: var(--weight-700); }
+html[data-look="new"] .k-button:hover { box-shadow: inset 0 0 0 1px var(--border-strong), var(--glow-hover); }
+html[data-look="new"] .k-button.main { background: var(--light); color: var(--on-light); box-shadow: var(--glow-main); }
+html[data-look="new"] .k-button.main:hover { background: var(--light-hover); }
+html[data-look="new"] .k-button.ink { background: var(--text-primary); color: var(--bg-elevated); }
+html[data-look="new"] .k-button.quiet { background: transparent; box-shadow: none; font-weight: var(--weight-600); }
+html[data-look="new"] .k-button.quiet:hover { background: var(--fill-hover); }
+html[data-look="new"] :is(.k-button, .k-button.main, .k-button.ink):disabled { background: var(--fill-hover); box-shadow: none; color: var(--text-disabled); }
+html[data-look="new"] .k-icon { border-radius: var(--radius-full); box-shadow: none; }
+
+/* Drop-downs: a closed one is a quiet pill; an open one a round white sheet with air, the chosen row light blue with its tick. */
+html[data-look="new"] .k-select { height: 34px; padding: 0 12px 0 16px; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); font-weight: var(--weight-650); }
+html[data-look="new"] .k-select:hover, html[data-look="new"] .k-select[aria-expanded="true"] { background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-strong), var(--glow-hover); }
+html[data-look="new"] .k-select > span:not(.none) { color: var(--text-primary); }
+html[data-look="new"] .k-select .icon { color: var(--text-muted); }
+html[data-look="new"] .k-pop:not(.in-place) { padding: 8px; border-radius: var(--corner-20); }
+html[data-look="new"] .k-pop.in-place { padding: 8px; border-radius: var(--corner-20); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+html[data-look="new"] .k-option { min-height: 38px; padding: 7px 12px; border-radius: var(--corner-12); font-weight: var(--weight-700); }
+html[data-look="new"] .k-option small { font-weight: var(--weight-500); color: var(--text-muted); }
+html[data-look="new"] .k-option.on, html[data-look="new"] .k-menu .k-option:focus { background: var(--fill-chosen); }
+html[data-look="new"] .k-menu hr { margin: 6px 12px; }
+
+/* Cards and notices. */
+html[data-look="new"] .k-card { padding: 18px 20px; border-radius: var(--corner-24); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .k-card > h3 { margin-bottom: 8px; color: var(--text-primary); font-size: var(--size-body); font-weight: var(--weight-800); }
+/* Notices in the same three colours as the chat's rows: white says something, amber warns, light red has failed. */
+html[data-look="new"] .k-notice { padding: 14px 16px; border-radius: var(--corner-18); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .k-notice.warning { background: var(--glass-ask); }
+html[data-look="new"] .k-notice.error { background: color-mix(in srgb, var(--status-danger-fg) 9%, var(--bg-elevated)); }
+/* The tick is blue like the switch, with round corners. */
+html[data-look="new"] .k-tick { border-radius: var(--corner-6); }
+html[data-look="new"] .k-tick:is(:checked, :indeterminate), html[data-look="new"] .k-check:hover .k-tick:is(:checked, :indeterminate) { background: var(--light); box-shadow: none; }
+html[data-look="new"] .k-badge { height: 20px; padding: 0 9px; border-radius: var(--radius-full); }
+
+/* Dialogs: large round corners, the title in the heavy letter. */
+html[data-look="new"] .k-sheet { border-radius: var(--corner-32); box-shadow: var(--pop-shadow); }
+html[data-look="new"] .k-sheet > .k-head { height: auto; padding-top: 18px; padding-bottom: 6px; }
+html[data-look="new"] .k-sheet > .k-head > h2 { font-size: calc(24 * var(--k)); line-height: 30px; font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.025em; }
+html[data-look="new"] .k-page > .k-head > h2 { font-size: calc(24 * var(--k)); line-height: 30px; font-weight: var(--weight-850); letter-spacing: -.025em; }
+html[data-look="new"] .k-page > .k-head, html[data-look="new"] .k-sheet-tabs { border-bottom: 0; }
+
+/* Tabs as pills. */
+html[data-look="new"] .k-tab { height: 32px; padding: 0 14px; border-radius: var(--radius-full); font-weight: var(--weight-700); }
+html[data-look="new"] .k-tab[aria-selected="true"] { background: var(--light); color: var(--on-light); }
+
+/* Rows: the name large and plain; the sentence under it whole, small and quiet. */
+html[data-look="new"] .k-row { min-height: 48px; padding: 8px 0; font-size: var(--size-body); }
+html[data-look="new"] .k-row-title { font-weight: var(--weight-700); }
+html[data-look="new"] .k-row .k-says { color: var(--text-muted); font-size: var(--size-small); line-height: 17px; }
+
+/* The switch. */
+html[data-look="new"] .k-switch { width: 38px; }
+html[data-look="new"] .k-switch::before { inset: calc(50% - 11px) 0; background: var(--border-subtle); box-shadow: inset 0 0 0 1px var(--border-control); }
+html[data-look="new"] .k-switch::after { left: 3px; top: calc(50% - 8px); width: 16px; height: 16px; background: var(--bg-elevated); box-shadow: var(--shadow-contact); }
+html[data-look="new"] .k-switch[aria-checked="true"]::before { background: var(--light); box-shadow: none; }
+html[data-look="new"] .k-switch[aria-checked="true"]::after { background: var(--bg-elevated); transform: translateX(16px); }
+html[data-look="new"] .k-switch:disabled::after { background: var(--text-disabled); }
+
+/* A thin scroll bar that stays inside the rounded corners. */
+html[data-look="new"] :is(.k-sheet, .stage, .k-pop) ::-webkit-scrollbar-track { margin-block: 16px; }
+
+/* What kit.css says of a state stays stronger than the shapes above. */
+html[data-look="new"] .k-button:not(:disabled):active { background: var(--fill-press); }
+html[data-look="new"] .k-button.main:not(:disabled):active { background: var(--light-hover); }
+html[data-look="new"] .k-button.ink:not(:disabled):active { background: var(--text-secondary); }
+html[data-look="new"] .k-button.wrong { background: var(--fill-hover); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--status-danger-fg); }
+html[data-look="new"] .k-button.quiet { padding: 0 var(--space-2); }
+html[data-look="new"] .k-button.big.quiet { padding: 0 var(--space-3); }
+html[data-look="new"] .k-question .k-button.quiet { padding: 0 12px; color: var(--text-ask); }
+html[data-look="new"] .k-button.dense.quiet { padding: 0 var(--space-2); }
+html[data-look="new"] .k-select.wrong, html[data-look="new"] :is(.k-field, .stage, .k-sheet) :is(input, textarea)[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--status-danger-fg); }
+html[data-look="new"] :is(.k-field, .stage, .k-sheet) :is(input, textarea):read-only:not([type=checkbox], [type=radio], [type=range]) { background: var(--fill-hover); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+
+/* More contrast, or the computer's forced colours: the strong edge again. */
+html[data-look="new"][data-contrast="more"] :is(.k-button, .k-select, .k-input, .k-field :is(input, textarea), .k-card):not(:focus-visible, .wrong, [aria-invalid="true"]) { box-shadow: inset 0 0 0 1px var(--border-control); }
+@media (forced-colors: active) { html[data-look="new"] :is(.k-button, .k-select, .k-input, .k-field :is(input, textarea), .k-card, .k-pop) { border: 1px solid CanvasText; } }
+
+/* Back and close: round white buttons. */
+html[data-look="new"] :is(.k-head, .sp-head) .k-icon { width: calc(36 * var(--k)); height: calc(36 * var(--k)); border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] :is(.k-head, .sp-head) .k-icon:hover { box-shadow: inset 0 0 0 1px var(--border-strong), var(--glow-hover); }
+
+/* My words: large and blue at the right, no bubble. A long message is read more than looked at, so it grows no larger than this. */
+html[data-look="new"] .col p.user { max-width: min(88%, calc(640 * var(--k))); padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--light); font-size: calc(21 * var(--k)); line-height: 1.28; font-weight: var(--weight-780); font-stretch: 108%; letter-spacing: -.015em; text-align: right; }
+
+/* A step of the work: an open row on the page with a hair line; the one that runs stands on a soft sheet. */
+html[data-look="new"] .stepblock-card { border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--border-subtle); }
+html[data-look="new"] .stepblock-card[data-state="running"] { border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+
+
+/* A banner. */
+/* White says something, light red has failed, amber needs the person; the ways on are white pills at the right. */
+html[data-look="new"] .banner { color: var(--text-primary); display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 12px; margin: 0 8px 8px; padding: 10px 12px 10px 20px; border: 0; border-radius: var(--corner-22); box-shadow: var(--shadow-contact); font-size: var(--size-body); }
+html[data-look="new"] .banner[role="alert"] { background: color-mix(in srgb, var(--status-danger-fg) 9%, var(--bg-elevated)); }
+html[data-look="new"] .banner.paused { background: var(--glass-ask); }
+html[data-look="new"] .banner :is(.link, .btn) { flex: none; margin-left: auto; padding: 5px 16px; border: 0; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); font-weight: var(--weight-750); text-decoration: none; }
+html[data-look="new"] .banner :is(.link, .btn) ~ :is(.link, .btn) { margin-left: 0; }
+html[data-look="new"] .banner.paused .link { background: var(--text-primary); color: var(--bg-elevated); }
+
+/* A table in an answer, and the code under it. */
+html[data-look="new"] .md table { overflow: hidden; border-radius: var(--corner-20); background: var(--bg-elevated); box-shadow: var(--shadow-contact); border-collapse: separate; border-spacing: 0; }
+html[data-look="new"] .md :is(th, td) { padding: 9px 16px; }
+html[data-look="new"] .md .codeblock { overflow: hidden; border-radius: var(--corner-20); background: var(--bg-elevated); box-shadow: var(--shadow-contact); }
+
+/* A small tag. */
+html[data-look="new"] .k-badge { font-weight: var(--weight-750); }
+html[data-look="new"] .k-badge.warning { background: var(--glass-ask); color: var(--ask-fg); }
+
+/* How far something is, and the way back to the newest. */
+html[data-look="new"] .line-full { height: 7px; }
+html[data-look="new"] .line-full rect + rect { fill: var(--light); }
+html[data-look="new"] .jump { height: 32px; padding: 0 16px; border: 0; background: var(--bg-elevated); box-shadow: var(--shadow-ambient); font-weight: var(--weight-750); }
+/* A card that opens takes the keyboard itself; no ring is drawn round the whole of it. */
+html[data-look="new"] .k-sheet:focus { outline: none; }
+/* Nothing is drawn at the left edge in any mode; only the keyboard sees the way to the chats. */
+html[data-look="new"][data-look="new"] .nl-edge:not(:focus-visible) { border: 0; outline: 0; background: none; box-shadow: none; color: transparent; forced-color-adjust: none; }
+/* More contrast: the edge a button gains takes no room from the line, the Search button has one like the others, and what is to be pressed or read keeps its full colour. */
+html[data-look="new"][data-contrast="more"] .home-say > .k-actions { left: 0; }
+html[data-look="new"][data-contrast="more"] :is(.titlebar, .topbar, header) button:not(.nl-edge) { box-shadow: inset 0 0 0 1px var(--border-control); }
+html[data-look="new"][data-contrast="more"] :is(.send-round, .home-row small) { opacity: 1; filter: none; }
+html[data-look="new"][data-contrast="more"][data-contrast="more"] .rail .send-round:not(.stop) { opacity: 1; background: var(--light); box-shadow: none; color: var(--on-light); }
+html[data-look="new"][data-contrast="more"] .home-row small { color: var(--light); }

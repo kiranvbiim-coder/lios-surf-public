@@ -1,0 +1,82 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":639}
+{"event":{"kind":"commandsChanged"},"t":639}
+{"event":{"kind":"agentStart"},"t":1223}
+{"event":{"args":"path:","done":false,"id":"id4","kind":"toolDraft","name":"read"},"t":1837}
+{"event":{"args":"path: notes.txt","done":true,"id":"id4","kind":"toolDraft","name":"read"},"t":1839}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"notes.txt"}}},"t":1841}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"alpha one\nbeta two\ngamma three","type":"text"}],"details":{"displayContent":{"lineNumbers":[1,2,3],"startLine":1,"text":"alpha one\nbeta two\ngamma three"},"fileSize":31,"meta":{"pagedSource":true,"source":{"type":"path","value":"[a file outside this workspace]"}},"rowPrefixes":false,"totalLines":3},"isError":false}}},"t":1843}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":1844}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"Synthetic "},"t":3382}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"reply. "},"t":3399}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"You "},"t":3417}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"said: "},"t":3436}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"Please "},"t":3455}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"TOOLCALL:call:read "},"t":3472}
+{"event":{"kind":"assistantDelta","messageId":"id8","text":"{\"path\":\"notes.txt\"}"},"t":3509}
+{"event":{"cost":0.0,"elapsedMs":3437,"input":1200,"kind":"turnTook","output":34},"t":3509}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":3510}
+{"event":{"kind":"agentEnd"},"t":3512}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":3514}
+{"event":{"error":null,"id":"id10","kind":"promptResult","settled":true,"status":"completed"},"t":3514}
+{"event":{"kind":"sessionSettled"},"t":3514}
+{"event":{"kind":"agentStart"},"t":3534}
+{"event":{"args":"path: \npattern:","done":false,"id":"id12","kind":"toolDraft","name":"grep"},"t":21114}
+{"event":{"args":"path: .\npattern: beta","done":true,"id":"id12","kind":"toolDraft","name":"grep"},"t":21117}
+{"event":{"id":"id12","intent":null,"kind":"toolStart","name":"grep","view":{"args":{"path":".","pattern":"beta"}}},"t":21121}
+{"event":{"id":"id12","isError":false,"kind":"toolEnd","name":"grep","view":{"result":{"content":[{"text":"# notes.txt\n*2|beta two","type":"text"}],"details":{"cwd":"[a file outside this workspace]","displayContent":"# notes.txt\n*2│beta two","fileCount":1,"fileMatches":[{"count":1,"path":"notes.txt"}],"files":["notes.txt"],"matchCount":1,"scopePath":".","searchPath":"[a file outside this workspace]","truncated":false},"isError":false}}},"t":21131}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":21133}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"Synthetic "},"t":21662}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"reply. "},"t":21679}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"You "},"t":21698}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"said: "},"t":21717}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"Please "},"t":21735}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"TOOLCALL:call:grep "},"t":21753}
+{"event":{"kind":"assistantDelta","messageId":"id15","text":"{\"pattern\":\"beta\",\"path\":\".\"}"},"t":21792}
+{"event":{"cost":0.0,"elapsedMs":18276,"input":1200,"kind":"turnTook","output":34},"t":21792}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":21793}
+{"event":{"kind":"agentEnd"},"t":21794}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":21796}
+{"event":{"error":null,"id":"id17","kind":"promptResult","settled":true,"status":"completed"},"t":21796}
+{"event":{"kind":"sessionSettled"},"t":21797}
+{"event":{"kind":"agentStart"},"t":21802}
+{"event":{"args":"pattern:","done":false,"id":"id19","kind":"toolDraft","name":"glob"},"t":22332}
+{"event":{"args":"pattern: *.txt","done":true,"id":"id19","kind":"toolDraft","name":"glob"},"t":22335}
+{"event":{"id":"id19","intent":null,"kind":"toolStart","name":"glob","view":{"args":{"pattern":"*.txt"}}},"t":22337}
+{"event":{"id":"id19","kind":"toolUpdate","view":{"result":{"content":[{"text":"","type":"text"}],"details":{"fileCount":1,"files":["notes.txt"],"scopePath":".","truncated":false},"isError":false}}},"t":22338}
+{"event":{"id":"id19","isError":false,"kind":"toolEnd","name":"glob","view":{"result":{"content":[{"text":"notes.txt","type":"text"}],"details":{"cwd":"[a file outside this workspace]","fileCount":1,"files":["notes.txt"],"scopePath":".","truncated":false},"isError":false}}},"t":22338}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":22339}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"Synthetic "},"t":22865}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"reply. "},"t":22880}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"You "},"t":22898}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"said: "},"t":22916}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"Please "},"t":22933}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"TOOLCALL:call:glob "},"t":22950}
+{"event":{"kind":"assistantDelta","messageId":"id22","text":"{\"pattern\":\"*.txt\"}"},"t":22988}
+{"event":{"cost":0.0,"elapsedMs":1189,"input":1200,"kind":"turnTook","output":34},"t":22988}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":22988}
+{"event":{"kind":"agentEnd"},"t":22989}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":22990}
+{"event":{"error":null,"id":"id24","kind":"promptResult","settled":true,"status":"completed"},"t":22990}
+{"event":{"kind":"sessionSettled"},"t":22990}
+{"event":{"kind":"agentStart"},"t":22993}
+{"event":{"args":"path: [a file outside this","done":false,"id":"id26","kind":"toolDraft","name":"read"},"t":23515}
+{"event":{"args":"path: [a file outside this workspace]","done":true,"id":"id26","kind":"toolDraft","name":"read"},"t":23518}
+{"event":{"id":"id26","intent":null,"kind":"toolStart","name":"read","view":{"args":{"path":"[a file outside this workspace]"}}},"t":23521}
+{"event":{"id":"id26","isError":false,"kind":"toolEnd","name":"read","view":{"result":{"content":[{"text":"##\n# Host Database\n#\n# localhost is used to configure the loopback interface\n# when the system is booting.  Do not change this entry.\n##\n127.0.0.1\tlocalhost\n255.255.255.255\tbroadcasthost\n::1             localhost","type":"text"}],"details":{"displayContent":{"lineNumbers":[1,2,3,4,5,6,7,8,9],"startLine":1,"text":"##\n# Host Database\n#\n# localhost is used to configure the loopback interface\n# when the system is booting.  Do not change this entry.\n##\n127.0.0.1\tlocalhost\n255.255.255.255\tbroadcasthost\n::1             localhost"},"fileSize":213,"meta":{"pagedSource":true,"source":{"type":"path","value":"[a file outside this workspace]"}},"rowPrefixes":false,"totalLines":9},"isError":false}}},"t":23521}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":23524}
+{"event":{"kind":"assistantDelta","messageId":"id29","text":"Synthetic "},"t":25053}
+{"event":{"kind":"assistantDelta","messageId":"id29","text":"reply. "},"t":25069}
+{"event":{"kind":"assistantDelta","messageId":"id29","text":"You "},"t":25088}
+{"event":{"kind":"assistantDelta","messageId":"id29","text":"said: "},"t":25107}
+{"event":{"kind":"assistantDelta","messageId":"id29","text":"Please "},"t":25125}
+{"event":{"kind":"assistantDelta","messageId":"id29","text":"TOOLCALL:call:read "},"t":25144}
+{"event":{"kind":"assistantDelta","messageId":"id29","text":"{\"path\":\"[a file outside this "},"t":25181}
+{"event":{"kind":"assistantDelta","messageId":"id29","text":"workspace]\"}"},"t":25182}
+{"event":{"cost":0.0,"elapsedMs":2190,"input":1200,"kind":"turnTook","output":34},"t":25182}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":25183}
+{"event":{"kind":"agentEnd"},"t":25184}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":25186}
+{"event":{"error":null,"id":"id31","kind":"promptResult","settled":true,"status":"completed"},"t":25186}
+{"event":{"kind":"sessionSettled"},"t":25186}
+{"event":{"kind":"closed"},"t":25186}

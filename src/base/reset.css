@@ -1,0 +1,33 @@
+/* What every engine does differently, once. */
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-ui); font-size: var(--size-body); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font-weight: var(--weight-text); font-optical-sizing: auto; font-feature-settings: "cv01", "ss03", "calt", "kern"; font-synthesis: style; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+button, input, textarea, select { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+/* These do not take them over by themselves. */
+button, input, textarea, select, kbd { font-feature-settings: inherit; }
+h1, h2, h3, h4, strong, b { font-weight: var(--weight-strong); }
+::placeholder { color: var(--text-muted); opacity: 1; }
+::selection { background: var(--light-ring); }
+
+/* The keyboard's place: two rings, the inner one is the surface itself. */
+:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+
+/* Glass: dark enough for words over the brightest scene, a bright hairline at its top, one deep shadow. It does not blur. */
+.glass { background: var(--glass-box); box-shadow: var(--glass-rim), 0 0 0 1px var(--glass-edge), var(--shadow-ambient); }
+.hud-glass { background: var(--hud-scrim); box-shadow: var(--glass-rim), 0 0 0 1px var(--glass-edge), var(--shadow-ambient); }
+
+/* Windows high contrast drops shadows and pictures of colour: what they said is said with lines. */
+@media (forced-colors: active) {
+  .glass, .hud-glass { border: 1px solid transparent; }
+  :focus-visible { outline: 2px solid transparent; outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Settings, How it looks, Movement (src/motion.ts). Off: everything is simply there. */
+:root[data-motion="off"] *, :root[data-motion="off"] ::before, :root[data-motion="off"] ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+/* Calm: what would travel comes as a fade, and what only plays stays away. */
+:root[data-motion="calm"] :is(.k-pop:not(.in-place), .k-sheet, .col p.user, .steps > *, .livestatus, .card-in-flow, .rail .dialogs, .doc[data-live] .md > *, .doc[data-live] tr, .done-paper, .done-words, .home[data-opening] .home-row) { animation-name: calm-in !important; animation-duration: var(--dur-smooth) !important; }
+:root[data-motion="calm"] :is(.rolling > span, .home-outline, .home-sweep, .home-full, .home-front, .done-sheen, .part-word), :root[data-motion="calm"] .rolling > span::before { animation: none !important; }
+:root[data-motion="calm"] :is(.part, .part-name, .p-word > span:first-child, .tree-row > .icon, .sheets-grid button) { transition: none !important; }
+@keyframes calm-in { from { opacity: 0; } }

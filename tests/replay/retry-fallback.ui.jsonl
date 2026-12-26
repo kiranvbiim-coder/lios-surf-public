@@ -1,0 +1,27 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":772}
+{"event":{"kind":"commandsChanged"},"t":772}
+{"event":{"kind":"agentStart"},"t":1492}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":31849}
+{"event":{"kind":"sessionChanged","refresh":true},"t":31872}
+{"event":{"detail":"Request failed: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()","kind":"note","source":"model","text":"fixture/lios-fixture can't answer now. fixture/lios-fallback goes on.","tone":"info"},"t":31888}
+{"event":{"key":"retry","kind":"working","reason":"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()","text":"Retrying (1/1)"},"t":31889}
+{"event":{"awaitingBackgroundWork":false,"kind":"agentYielded"},"t":31889}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":31890}
+{"event":{"kind":"agentStart"},"t":31890}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"Synthetic "},"t":32428}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"reply. "},"t":32446}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"You "},"t":32464}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"said: "},"t":32479}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"FAILMODEL:lios-fixture "},"t":32502}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"please "},"t":32524}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"say "},"t":32548}
+{"event":{"kind":"assistantDelta","messageId":"id7","text":"hello"},"t":32594}
+{"event":{"cost":0.0,"elapsedMs":32526,"input":1200,"kind":"turnTook","output":34},"t":32594}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fallback","output":34,"totalTokens":1234},"t":32607}
+{"event":{"kind":"agentEnd"},"t":32613}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":32613}
+{"event":{"key":"retry","kind":"working","text":null},"t":32615}
+{"event":{"error":null,"id":"id10","kind":"promptResult","settled":true,"status":"completed"},"t":32616}
+{"event":{"kind":"sessionSettled"},"t":32616}
+{"event":{"kind":"closed"},"t":32616}

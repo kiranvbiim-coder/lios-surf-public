@@ -1,0 +1,12 @@
+browser:
+  relay: true
+startup:
+  quiet: true
+stt:
+  enabled: true
+modelRoles:
+  dictation: local/nemotron-streaming-en-0.6b
+skills:
+  enableAgentsUser: false
+mcp:
+  enableProjectConfig: false

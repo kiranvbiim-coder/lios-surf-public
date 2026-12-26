@@ -1,0 +1,14 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":3}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":102}
+{"event":{"kind":"commandsChanged"},"t":102}
+{"event":{"kind":"agentStart"},"t":2373}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"Here is the picture you asked "},"t":2486}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"for."},"t":2619}
+{"event":{"image":{"data":"iVBORw0KGgoAAAANSUhEUgAAADAAAAAeCAIAAADlxgqWAAAAUUlEQVR42mP4+v3XoEIMow4addCog3CgD5v8CaJRB406iFIH2fQkEERD00FhM64RRKMOGnXQqINwOUjer4cgGnXQqINGHTTqoFEHjTpoEDsIAJqbjqamB8bmAAAAAElFTkSuQmCC","mimeType":"image/png"},"kind":"picture"},"t":2619}
+{"event":{"cost":0.0,"elapsedMs":2554,"input":900,"kind":"turnTook","output":60},"t":2650}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":900,"kind":"usage","model":"lios-fixture","output":60,"totalTokens":960},"t":2668}
+{"event":{"kind":"agentEnd"},"t":2669}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":2671}
+{"event":{"error":null,"id":"id9","kind":"promptResult","settled":true,"status":"completed"},"t":2672}
+{"event":{"kind":"sessionSettled"},"t":2672}
+{"event":{"kind":"closed"},"t":2672}

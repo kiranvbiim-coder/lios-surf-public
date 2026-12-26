@@ -1,0 +1,109 @@
+/* New look. */
+/* Office, as the design: the title large, the tools lying on the page, each part its own rounded white pane. */
+html[data-look="new"] .office { padding: 0 calc(16 * var(--k)) calc(16 * var(--k)); gap: calc(10 * var(--k)); }
+html[data-look="new"] .office-head h2 { font-size: calc(26 * var(--k)); font-weight: var(--weight-850); font-stretch: 112%; }
+html[data-look="new"] .office-body { border-radius: calc(26 * var(--k)); }
+
+/* Slides: the list is a pane of cards, the chosen slide stands large on the page, its words in a card under it. */
+html[data-look="new"] .slides-body { background: none; box-shadow: none; grid-template-columns: minmax(0, calc(240 * var(--k))) minmax(0, 1fr); gap: calc(14 * var(--k)); }
+html[data-look="new"] .slides-list { gap: 8px; padding: 12px; border-radius: calc(26 * var(--k)); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .slides-list button { min-height: calc(56 * var(--k)); align-items: center; padding: 10px 14px; border-radius: var(--corner-16); box-shadow: inset 0 0 0 1px var(--border-subtle); font-weight: var(--weight-700); }
+html[data-look="new"] .slides-list button[aria-current] { background: var(--light-wash); box-shadow: inset 0 0 0 2px var(--light); color: var(--text-primary); }
+html[data-look="new"] .slides-one > * { max-width: min(100%, calc(900 * var(--k))); }
+html[data-look="new"] .slides-one > .slide { border: 0; border-radius: calc(22 * var(--k)); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+
+/* Document: a sheet of paper on the soft page. */
+html[data-look="new"] .officedoc .office-body { background: none; box-shadow: none; }
+html[data-look="new"] .officedoc .team .page { background: none; }
+html[data-look="new"] .officedoc .team .paper { box-sizing: border-box; max-width: min(100% - 32px, calc(820 * var(--k))); min-height: calc(100% - 28px); margin: 14px auto; padding: calc(56 * var(--k)) calc(64 * var(--k)) 30vh; border-radius: calc(18 * var(--k)); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+/* The screen itself takes the keyboard when it opens; no ring is drawn round the whole window. */
+html[data-look="new"] .office:focus { outline: none; }
+/* One left line with the name above; the main action blue in every screen; the list of styles in the shared shape. */
+html[data-look="new"] .office { padding-inline: calc(20 * var(--k)); }
+html[data-look="new"] .office-head { padding-left: calc(14 * var(--k)); gap: 6px; }
+html[data-look="new"] .office-head .k-button.ink { background: var(--light); color: var(--on-light); }
+html[data-look="new"] .officedoc .team select { height: calc(34 * var(--k)); padding: 0 14px; border: 0; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); font-weight: var(--weight-700); }
+/* The slide leaves room for its own words on a small screen. */
+html[data-look="new"] .slides-one > .slide { max-width: min(100%, calc(900 * var(--k)), (100vh - 440px) * 1.78); min-width: min(100%, 420px); }
+/* In a narrow window the title has a line of its own, the tools wrap under it. */
+@media (max-width: 860px) { html[data-look="new"] .office-head { flex-wrap: wrap; height: auto; } html[data-look="new"] .office-head h2 { flex: 1 0 100%; } }
+/* The words above a sheet, a document or slides: the few that matter as pills (Ask the AI, Present, Save), the rest quiet and evenly set. */
+html[data-look="new"] .office-head .k-button { height: calc(34 * var(--k)); padding: 0 14px; border-radius: var(--radius-full); }
+html[data-look="new"] .office-head .k-button[aria-pressed], html[data-look="new"] .office-head [data-pill] > .k-button { background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); }
+html[data-look="new"] .office-head .k-button[aria-pressed="true"] { background: var(--text-primary); color: var(--bg-elevated); }
+html[data-look="new"] .office-head [data-pill] { display: contents; }
+@media (max-width: 860px) { html[data-look="new"] .office-head .k-button { padding: 0 9px; } html[data-look="new"] .office-head { gap: 4px; } }
+/* A company: its name large, its figures each in a card of their own, the bars in the sign's blue. */
+html[data-look="new"] .office-body.finance { padding: var(--space-4) var(--space-6); border-radius: var(--corner-30); }
+html[data-look="new"] .finance h3 { margin: var(--space-4) 0 0; font-size: calc(24 * var(--k)); font-weight: var(--weight-800); letter-spacing: -.015em; }
+html[data-look="new"] .finance-lines { gap: var(--space-3); margin-top: var(--space-3); }
+html[data-look="new"] .finance-line { padding: var(--space-3) var(--space-4); border-radius: var(--corner-22); background: var(--fill-hover); }
+html[data-look="new"] .finance-line h4 { margin: 0 0 8px; font-weight: var(--weight-800); }
+html[data-look="new"] .finance-line .k-bar-line > rect:last-child { fill: var(--family-aurora); }
+html[data-look="new"] .finance-line .k-bar-line { height: 6px; }
+html[data-look="new"] .finance input[type="file"]::file-selector-button { margin-right: 10px; padding: 5px 16px; border: 0; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); font: inherit; font-weight: var(--weight-750); cursor: pointer; }
+/* What another tab asks stands in the chat's own column, not across the whole window. */
+html[data-look="new"] .surf-asks { box-sizing: border-box; width: min(100% - 2 * var(--space-4), 860px); margin-inline: auto; }
+html[data-look="new"] .surf-asks section > :not(.dialog, .dialogs, .form) { margin-inline: 6px; }
+html[data-look="new"] .surf-asks { padding-bottom: 18px; }
+html[data-look="new"] .surf-asks { padding-inline: 0; }
+/* Group Surf side by side: a column for each chat, each with its own scroll and box. They take the whole width; the panel at the right waits for the one-tab view. */
+html[data-look="new"] .frame:has(.surf-side) { grid-template-columns: var(--list, 0) minmax(0, 1fr) 0 0 0; }
+html[data-look="new"] .frame:has(.surf-side) .stage { display: none; }
+html[data-look="new"] .rail:has(.surf-side) { max-width: none; }
+html[data-look="new"] .surf-head { display: flex; flex: none; align-items: center; gap: 10px; margin-left: auto; }
+html[data-look="new"] .surf-switch { display: flex; padding: 3px; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: var(--shadow-contact); }
+html[data-look="new"] .surf-head button { min-height: calc(30 * var(--k)); padding: 0 14px; border: 0; border-radius: var(--radius-full); background: none; color: var(--text-primary); font-size: var(--size-label); font-weight: var(--weight-750); }
+html[data-look="new"] .surf-switch button[aria-pressed="true"] { background: var(--text-primary); color: var(--bg-elevated); }
+html[data-look="new"] .surf-head .surf-pause { background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .surf-head .surf-pause[aria-pressed="true"] { background: var(--light); box-shadow: none; color: var(--on-light); }
+html[data-look="new"] .surf-side { display: grid; flex: 1; grid-auto-flow: column; grid-auto-columns: minmax(380px, 1fr); gap: 14px; min-height: 0; padding: 8px 16px 16px; overflow-x: auto; }
+html[data-look="new"] .surf-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-radius: var(--corner-28); background: var(--fill-hover); box-shadow: 0 0 0 1px var(--border-subtle); content-visibility: auto; }
+html[data-look="new"] .surf-col > header { display: flex; align-items: center; gap: 8px; padding: 14px 18px 6px; }
+html[data-look="new"] .surf-dot { flex: none; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--text-muted); }
+html[data-look="new"] .surf-col[data-state="working"] .surf-dot { background: var(--light); }
+html[data-look="new"] .surf-col[data-state="needs you"] .surf-dot { background: var(--ask-fg); }
+html[data-look="new"] .surf-col-name { min-width: 0; padding: 0; border: 0; background: none; color: var(--text-primary); font-size: var(--size-read); font-weight: var(--weight-800); }
+html[data-look="new"] .surf-col > header .fine { flex: none; }
+html[data-look="new"] .surf-col > header .figures { margin-left: auto; }
+html[data-look="new"] .surf-col-tasks { flex: none; width: auto; height: 3px; margin: 0 18px; }
+html[data-look="new"] .surf-col-tasks > rect:last-child { fill: var(--light); }
+html[data-look="new"] .surf-col-scroll { flex: 1; min-height: 0; padding: 8px 14px; overflow-y: auto; }
+html[data-look="new"] .surf-col-scroll > .col { display: flex; flex-direction: column; gap: 12px; width: auto; max-width: none; margin: 0; }
+html[data-look="new"] .surf-col p.user { font-size: var(--size-read); }
+html[data-look="new"] .surf-col-box { display: flex; flex: none; align-items: flex-end; gap: 8px; margin: 0 10px 10px; padding: 8px 8px 8px 16px; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: var(--shadow-contact); }
+html[data-look="new"] .surf-col-box textarea { flex: 1; min-width: 0; border: 0; outline: 0; background: none; resize: none; color: var(--text-primary); font: inherit; }
+html[data-look="new"] .surf-col-box:focus-within { box-shadow: inset 0 0 0 1px var(--light), var(--shadow-contact); }
+html[data-look="new"] .surf-col-box .send-round { display: grid; flex: none; place-items: center; width: calc(34 * var(--k)); height: calc(34 * var(--k)); padding: 0; border: 0; border-radius: var(--radius-full); background: var(--light); color: var(--on-light); }
+html[data-look="new"] .surf-col-box .send-round:disabled { opacity: .45; }
+html[data-look="new"] .surf-col-box .send-round.stop { background: var(--look-coral); }
+/* The columns as the design: white cards with a soft shadow; the one that is meant wears the blue edge. Words stand on the name's own line. */
+html[data-look="new"] .surf-col { background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .surf-col[data-meant] { box-shadow: inset 0 0 0 2px var(--light), var(--shadow-ambient); }
+html[data-look="new"] .surf-paused { flex: none; color: var(--ask-fg); font-size: var(--size-small); font-weight: var(--weight-800); }
+html[data-look="new"] .surf-col-box { box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .surf-col-scroll { padding: 6px 18px 16px 34px; }
+html[data-look="new"] .surf-col-scroll .talk-parts > .talk-part { margin: -8px 0; padding: 8px 0; }
+html[data-look="new"] .surf-col .surf-col-scroll > .col { margin: 0 !important; padding-inline: 0; }
+html[data-look="new"] .surf-col-scroll .card-in-flow { padding-bottom: 14px; }
+/* A card that cannot be taken back wears its coral edge as a border: the pinned buttons lie over an inset shadow. In the columns, air above the tab row's notice, and notices on grey. */
+html[data-look="new"] .dialog.approval:has(.ask-plain[data-lost]) { border: 2px solid var(--look-coral); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .surf .surf-note { margin-top: 8px; }
+html[data-look="new"] .surf-col .col .notice { background: var(--fill-hover); box-shadow: none; }
+/* The question about removing a folder stands in the middle, above the list of chats it is asked from. */
+html[data-look="new"] .rail .notice.remove-folder { position: fixed; z-index: var(--z-office); top: 110px; left: 50%; width: min(520px, calc(100vw - 48px)); margin: 0; transform: translateX(-50%); box-shadow: var(--shadow-ambient); }
+/* The folder menu's last entry stands behind a line. */
+html[data-look="new"] .ws-menu .ws-line { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid var(--border-subtle); }
+/* The head of the group: its two figures, then the switch, Pause and Stop all. */
+html[data-look="new"] .surf-figures { white-space: nowrap; }
+html[data-look="new"] .surf-figures[data-memory="low"] { color: var(--ask-fg); font-weight: var(--weight-800); }
+html[data-look="new"] .surf-head .ask-first { display: flex; align-items: center; gap: 8px; }
+html[data-look="new"] .surf-head > .k-button { background: color-mix(in srgb, var(--look-coral) 14%, var(--bg-elevated)); color: var(--status-danger-fg); }
+/* A column's own box: the window's, made to the column's width. */
+html[data-look="new"] .surf-col-full { flex: none; padding: 0 8px 8px; container-type: inline-size; }
+html[data-look="new"] .surf-col-full :is(.col, .composer, .composer-wrap) { width: auto; max-width: none; margin: 0; }
+html[data-look="new"] .surf-col-set { display: flex; flex: none; gap: 6px; min-width: 0; margin: 0 18px 6px; }
+html[data-look="new"] .surf-col-set button { display: flex; max-width: 60%; min-height: calc(26 * var(--k)); align-items: center; padding: 0 10px; border: 0; border-radius: var(--radius-full); background: var(--fill-hover); color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-700); }
+html[data-look="new"] .surf-row { flex-wrap: wrap; row-gap: 8px; }
+html[data-look="new"] .surf-head { flex-wrap: wrap; justify-content: flex-end; }
+html[data-look="new"] .surf-col-full :is(.under-line, .line-rest) { flex-wrap: wrap; min-width: 0; }

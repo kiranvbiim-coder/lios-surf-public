@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = ["crates/lios-gateway", "crates/lios-engine", "crates/lios-testkit", "crates/lios-sign", "crates/lios-registry", "crates/lios-company", "crates/lios-listen", "src-tauri"]
+# The pinned upstream SDK is vendored as its own standalone crate. team/ is a copy with crates and locks of its own; only team/host is used from here.
+# crates/lios-desk*: the desktop-control helper is a program of its own with its own locks; the app never links it.
+exclude = ["vendor/omp-rpc", "team", "crates/lios-desk", "crates/lios-desk-rules"]
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+omp-rpc = { path = "vendor/omp-rpc" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+libc = "0.2"
+portable-pty = "0.9"
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# Hashing a 300 MB engine on every launch is unusably slow unoptimized; keep dev builds representative.
+# Dev and test builds keep only line tables (not full debug info): the target folder was 8 GB on an 8 GB-disk-tight Mac.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.digest]
+opt-level = 3
+[profile.dev.package.block-buffer]
+opt-level = 3
+[profile.dev.package.generic-array]
+opt-level = 3
+# Every byte the engine sends goes through these: unoptimised they made the 40 MB frame tests take longer than their limit.
+[profile.dev.package.omp-rpc]
+opt-level = 2
+[profile.dev.package.regex-automata]
+opt-level = 2
+# The word search under regex-automata. On x64 it is made of vector instructions that are one function call each when unoptimised: 40 MB then took about 30 s.
+[profile.dev.package.aho-corasick]
+opt-level = 2
+[profile.dev.package.memchr]
+opt-level = 2
+[profile.dev.package.lios-engine]
+opt-level = 1
+
+# Shipped programs carry no symbols (the release gate fails an unstripped binary).
+[profile.release]
+strip = "symbols"

@@ -1,0 +1,82 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":5}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":246}
+{"event":{"kind":"commandsChanged"},"t":255}
+{"event":{"kind":"agentStart"},"t":5638}
+{"event":{"args":null,"done":false,"id":"id4","kind":"toolDraft","name":"github"},"t":5696}
+{"event":{"args":"op: repo_view\nrepo:","done":false,"id":"id4","kind":"toolDraft","name":"github"},"t":5816}
+{"event":{"args":"op: repo_view\nrepo: example/prices","done":true,"id":"id4","kind":"toolDraft","name":"github"},"t":5816}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"github","view":{"args":{"op":"repo_view","repo":"example/prices"}}},"t":5837}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"github","view":{"result":{"content":[{"text":"# example/prices\n\nMetal prices, by day\n\nURL: https://github.com/example/prices\nDefault branch: main\nVisibility: PUBLIC\nViewer permission: WRITE\nPrimary language: Python\nStars: 14\nForks: 2\nArchived: false\nFork: false\nUpdated: 2026-12-20T09:00:00Z","type":"text"}],"details":{"meta":{"source":{"type":"url","value":"https://github.com/example/prices"}}},"isError":false}}},"t":5839}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":5842}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"Synthetic "},"t":5858}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"reply. "},"t":5871}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"You "},"t":5887}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"said: "},"t":5902}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"Please "},"t":5917}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"TOOLCALL:call:github "},"t":5932}
+{"event":{"kind":"assistantDelta","messageId":"id10","text":"{\"op\":\"repo_view\",\"repo\":\"example/prices\"}"},"t":5964}
+{"event":{"cost":0.0,"elapsedMs":5707,"input":1200,"kind":"turnTook","output":34},"t":5964}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":5965}
+{"event":{"kind":"agentEnd"},"t":5969}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":5970}
+{"event":{"error":null,"id":"id12","kind":"promptResult","settled":true,"status":"completed"},"t":5971}
+{"event":{"kind":"sessionSettled"},"t":5971}
+{"event":{"kind":"agentStart"},"t":5987}
+{"event":{"args":null,"done":false,"id":"id14","kind":"toolDraft","name":"github"},"t":6025}
+{"event":{"args":"op: search_issues\nquery: zinc\nrepo: example/prices","done":true,"id":"id14","kind":"toolDraft","name":"github"},"t":6206}
+{"event":{"id":"id14","intent":null,"kind":"toolStart","name":"github","view":{"args":{"op":"search_issues","query":"zinc","repo":"example/prices"}}},"t":6211}
+{"event":{"id":"id14","isError":false,"kind":"toolEnd","name":"github","view":{"result":{"content":[{"text":"# GitHub issues search\n\nQuery: zinc\nRepository: example/prices\nResults: 2\n\n- #12 Zinc is missing on Mondays\n  Repo: example/prices\n  State: open\n  Author: @asha\n  Labels: bug\n  Created: 2026-12-18T09:00:00Z\n  Updated: 2026-12-19T09:00:00Z\n  URL: https://github.com/example/prices/issues/12\n\n- #9 Add nickel\n  Repo: example/prices\n  State: closed\n  Author: @ravi\n  Created: 2026-12-01T09:00:00Z\n  Updated: 2026-12-02T09:00:00Z\n  URL: https://github.com/example/prices/issues/9","type":"text"}],"isError":false}}},"t":6211}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":6218}
+{"event":{"kind":"assistantDelta","messageId":"id19","text":"Synthetic "},"t":6223}
+{"event":{"kind":"assistantDelta","messageId":"id19","text":"reply. "},"t":6238}
+{"event":{"kind":"assistantDelta","messageId":"id19","text":"You "},"t":6253}
+{"event":{"kind":"assistantDelta","messageId":"id19","text":"said: "},"t":6268}
+{"event":{"kind":"assistantDelta","messageId":"id19","text":"Please "},"t":6283}
+{"event":{"kind":"assistantDelta","messageId":"id19","text":"TOOLCALL:call:github "},"t":6298}
+{"event":{"kind":"assistantDelta","messageId":"id19","text":"{\"op\":\"search_issues\",\"query\":\"zinc\",\"repo\":\"example/prices\"}"},"t":6331}
+{"event":{"cost":0.0,"elapsedMs":347,"input":1200,"kind":"turnTook","output":34},"t":6331}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":6331}
+{"event":{"kind":"agentEnd"},"t":6333}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":6334}
+{"event":{"error":null,"id":"id21","kind":"promptResult","settled":true,"status":"completed"},"t":6334}
+{"event":{"kind":"sessionSettled"},"t":6334}
+{"event":{"kind":"agentStart"},"t":6361}
+{"event":{"args":null,"done":false,"id":"id23","kind":"toolDraft","name":"github"},"t":6403}
+{"event":{"args":"op: file_read\npath: no-such-file.md\nrepo: example/prices","done":true,"id":"id23","kind":"toolDraft","name":"github"},"t":6583}
+{"event":{"id":"id23","intent":null,"kind":"toolStart","name":"github","view":{"args":{"op":"file_read","path":"no-such-file.md","repo":"example/prices"}}},"t":6588}
+{"event":{"id":"id23","isError":true,"kind":"toolEnd","name":"github","view":{"result":{"content":[{"text":"GitHub file read failed for 'example/prices@HEAD:no-such-file.md': gh: Not Found (HTTP 404)","type":"text"}],"details":{},"isError":true}}},"t":6589}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":6590}
+{"event":{"kind":"assistantDelta","messageId":"id28","text":"Synthetic "},"t":6601}
+{"event":{"kind":"assistantDelta","messageId":"id28","text":"reply. "},"t":6615}
+{"event":{"kind":"assistantDelta","messageId":"id28","text":"You "},"t":6630}
+{"event":{"kind":"assistantDelta","messageId":"id28","text":"said: "},"t":6645}
+{"event":{"kind":"assistantDelta","messageId":"id28","text":"Please "},"t":6661}
+{"event":{"kind":"assistantDelta","messageId":"id28","text":"TOOLCALL:call:github "},"t":6676}
+{"event":{"kind":"assistantDelta","messageId":"id28","text":"{\"op\":\"file_read\",\"path\":\"no-such-file.md\",\"repo\":\"example/prices\"}"},"t":6707}
+{"event":{"cost":0.0,"elapsedMs":360,"input":1200,"kind":"turnTook","output":34},"t":6707}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":6708}
+{"event":{"kind":"agentEnd"},"t":6710}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":6711}
+{"event":{"error":null,"id":"id30","kind":"promptResult","settled":true,"status":"completed"},"t":6711}
+{"event":{"kind":"sessionSettled"},"t":6711}
+{"event":{"kind":"agentStart"},"t":6718}
+{"event":{"args":null,"done":false,"id":"id32","kind":"toolDraft","name":"gitlab"},"t":6764}
+{"event":{"args":"op: repo_view\nrepo:","done":false,"id":"id32","kind":"toolDraft","name":"gitlab"},"t":6879}
+{"event":{"args":"op: repo_view\nrepo: example/prices","done":true,"id":"id32","kind":"toolDraft","name":"gitlab"},"t":6879}
+{"event":{"id":"id32","intent":null,"kind":"toolStart","name":"gitlab","view":{"args":{"op":"repo_view","repo":"example/prices"}}},"t":6883}
+{"event":{"id":"id32","isError":false,"kind":"toolEnd","name":"gitlab","view":{"result":{"content":[{"text":"# example/prices\n\nMetal prices, by day\n\nURL: https://gitlab.com/example/prices\nVisibility: public\nDefault branch: main\nStars: 3\nForks: 1\nOpen issues: 2\nArchived: false\nTopics: metals\nLast activity: 2026-12-20T09:00:00Z","type":"text"}],"details":{"branch":"main","meta":{"source":{"type":"url","value":"https://gitlab.com/example/prices"}},"repo":"gitlab.com/example/prices"},"isError":false}}},"t":6886}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":6889}
+{"event":{"kind":"assistantDelta","messageId":"id37","text":"Synthetic "},"t":6896}
+{"event":{"kind":"assistantDelta","messageId":"id37","text":"reply. "},"t":6910}
+{"event":{"kind":"assistantDelta","messageId":"id37","text":"You "},"t":6925}
+{"event":{"kind":"assistantDelta","messageId":"id37","text":"said: "},"t":6940}
+{"event":{"kind":"assistantDelta","messageId":"id37","text":"Please "},"t":6956}
+{"event":{"kind":"assistantDelta","messageId":"id37","text":"TOOLCALL:call:gitlab "},"t":6971}
+{"event":{"kind":"assistantDelta","messageId":"id37","text":"{\"op\":\"repo_view\",\"repo\":\"example/prices\"}"},"t":7002}
+{"event":{"cost":0.0,"elapsedMs":290,"input":1200,"kind":"turnTook","output":34},"t":7002}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":7003}
+{"event":{"kind":"agentEnd"},"t":7006}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":7009}
+{"event":{"error":null,"id":"id39","kind":"promptResult","settled":true,"status":"completed"},"t":7009}
+{"event":{"kind":"sessionSettled"},"t":7009}
+{"event":{"kind":"closed"},"t":7009}

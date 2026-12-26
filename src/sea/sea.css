@@ -1,0 +1,47 @@
+/* A whole screen, as the calendar: no veil, no second frame. */
+.k-sheet-back:has(.sea-kicker) { display: flex; padding: 0; animation: none; background-color: var(--bg-canvas); background-image: radial-gradient(70% 60% at 78% 0, var(--look-sky), transparent 70%), radial-gradient(60% 55% at 4% 100%, var(--look-sea), transparent 72%); }
+html[data-look="new"] .k-sheet.large:has(.sea-kicker) { position: relative; width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; background: none; box-shadow: none; outline: 0; }
+.k-sheet:has(.sea-kicker) > .k-head { justify-content: flex-end; }
+html[data-look="new"] .k-sheet:has(.sea-kicker) > .k-head h2 { position: absolute; left: 0; right: 0; top: calc(34 * var(--k)); text-align: center; font-size: clamp(calc(34 * var(--k)), 4.4vw, calc(70 * var(--k))); font-weight: var(--weight-850); letter-spacing: -.035em; pointer-events: none; }
+.k-sheet:has(.sea-kicker) > .k-body { display: flex; flex-direction: column; align-items: center; padding: 0 calc(24 * var(--k, 1px)) calc(20 * var(--k, 1px)); }
+.sea-kicker { margin: calc(44 * var(--k, 1px)) 0 0; color: var(--light); font-size: var(--size-label); font-weight: var(--weight-800); text-align: center; }
+.sea-page { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: calc(14 * var(--k, 1px)); width: min(calc(1180 * var(--k, 1px)), 100%); min-height: 0; padding-top: calc(12 * var(--k, 1px)); }
+.sea-ring { position: relative; flex: none; height: clamp(calc(300 * var(--k, 1px)), 52vh, calc(500 * var(--k, 1px))); margin: 0; padding: 0; list-style: none; perspective: calc(1400 * var(--k, 1px)); overflow: hidden; touch-action: pan-y; }
+.sea-ring li { position: absolute; left: 50%; top: 50%; width: min(calc(310 * var(--k, 1px)), 60%); height: 96%; --d: 0; --far: 0; z-index: calc(100 - var(--far)); opacity: calc(1 - var(--far) * .2);
+  transform: translate(-50%, -50%) translateX(calc(var(--d) * 74%)) translateZ(calc(var(--far) * -200 * var(--k, 1px))) rotateY(calc(var(--d) * -18deg)); transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .4s ease; }
+.sea-ring li[data-d="-3"] { --d: -3; --far: 3; } .sea-ring li[data-d="-2"] { --d: -2; --far: 2; } .sea-ring li[data-d="-1"] { --d: -1; --far: 1; }
+.sea-ring li[data-d="1"] { --d: 1; --far: 1; } .sea-ring li[data-d="2"] { --d: 2; --far: 2; } .sea-ring li[data-d="3"] { --d: 3; --far: 3; }
+.sea-ring li[data-gone] { opacity: 0; pointer-events: none; }
+.sea-ring button { display: flex; flex-direction: column; align-items: stretch; gap: calc(6 * var(--k, 1px)); width: 100%; height: 100%; padding: calc(18 * var(--k, 1px)); text-align: left; cursor: pointer;
+  border: 1px solid var(--border-subtle); border-radius: calc(30 * var(--k, 1px)); background: var(--bg-elevated); color: var(--text-primary); box-shadow: 0 24px 40px -24px var(--shade); }
+.sea-ring li[data-front] button { border-color: var(--light); }
+.sea-ring i { flex: 1; min-height: 0; aspect-ratio: 1; align-self: center; max-width: 100%; background-image: url("./emblems.webp"); background-repeat: no-repeat; background-size: 300% 200%; }
+.sea-ring i[data-figure="1"] { background-position: 50% 0; } .sea-ring i[data-figure="2"] { background-position: 100% 0; } .sea-ring i[data-figure="3"] { background-position: 0 100%; }
+.sea-ring i[data-figure="4"] { background-position: 50% 100%; } .sea-ring i[data-figure="5"] { background-position: 100% 100%; }
+.sea-ring small, .sea-turn span, .sea-hint { color: var(--text-secondary); font-size: var(--size-small); }
+.sea-ring small { color: var(--light); font-weight: var(--weight-700); }
+.sea-ring b, .sea-ring span { flex: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.sea-ring b { font-size: var(--size-head); }
+.sea-ring span { color: var(--text-secondary); font-size: var(--size-body); }
+.sea-hint { margin: 0; text-align: center; }
+.sea-turn { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--k, 1px)); }
+.sea-page > .k-field input { height: calc(52 * var(--k, 1px)); border-radius: var(--radius-full); padding-inline: calc(22 * var(--k, 1px)); }
+/* Little movement or little room: every card, in rows, nothing turning. */
+html[data-motion="off"] .sea-page, html[data-motion="calm"] .sea-page { justify-content: flex-start; }
+html[data-motion="off"] .sea-ring, html[data-motion="calm"] .sea-ring { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(230 * var(--k, 1px)), 1fr)); gap: calc(14 * var(--k, 1px)); height: auto; overflow: visible; }
+html[data-motion="off"] .sea-ring li, html[data-motion="calm"] .sea-ring li, html[data-motion="off"] .sea-ring li[data-gone], html[data-motion="calm"] .sea-ring li[data-gone] { position: static; width: auto; height: calc(280 * var(--k, 1px)); opacity: 1; pointer-events: auto; transform: none; transition: none; }
+html[data-motion="off"] .sea-turn, html[data-motion="calm"] .sea-turn, html[data-motion="off"] .sea-hint, html[data-motion="calm"] .sea-hint { display: none; }
+@media (max-width: 640px), (prefers-reduced-motion: reduce) {
+  .sea-page { justify-content: flex-start; }
+  .sea-ring { display: grid; grid-template-columns: 1fr; gap: calc(14 * var(--k, 1px)); height: auto; overflow: visible; }
+  .sea-ring li, .sea-ring li[data-gone] { position: static; width: auto; height: calc(280 * var(--k, 1px)); opacity: 1; pointer-events: auto; transform: none; transition: none; }
+  .sea-turn, .sea-hint { display: none; }
+}
+/* The figure rises behind the heading, where the window is high enough for it and the ring. */
+.sea-figure { display: none; }
+@media (min-height: 780px) and (min-width: 641px) {
+  .sea-figure { display: block; flex: none; width: calc(240 * var(--k, 1px)); height: calc(96 * var(--k, 1px)); background-image: url("../newlook/hero.webp"); background-position: top center; background-size: 100% auto; background-repeat: no-repeat; -webkit-mask-image: linear-gradient(var(--text-primary) 62%, transparent); mask-image: linear-gradient(var(--text-primary) 62%, transparent); pointer-events: none; }
+  html[data-look="new"] .k-sheet:has(.sea-kicker) > .k-head h2 { top: calc(134 * var(--k, 1px)); z-index: var(--z-pane); }
+  .k-sheet:has(.sea-figure) .sea-kicker { margin-top: calc(48 * var(--k, 1px)); }
+  .k-sheet:has(.sea-kicker) .sea-ring { height: clamp(calc(260 * var(--k, 1px)), 46vh, calc(480 * var(--k, 1px))); }
+}

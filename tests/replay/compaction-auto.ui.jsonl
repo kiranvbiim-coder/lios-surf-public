@@ -1,0 +1,106 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":16}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":124}
+{"event":{"kind":"commandsChanged"},"t":124}
+{"event":{"kind":"agentStart"},"t":2181}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"Synthetic "},"t":2211}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"reply. "},"t":2222}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"You "},"t":2241}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"said: "},"t":2256}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"ll "},"t":2272}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"me "},"t":2291}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"about "},"t":2309}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"bonds "},"t":2326}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"and "},"t":2344}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"stocks "},"t":2362}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"and "},"t":2379}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"rates "},"t":2398}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"tell "},"t":2417}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"me "},"t":2436}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"about "},"t":2454}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"bonds "},"t":2473}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"and "},"t":2489}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"stocks "},"t":2507}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"and "},"t":2526}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"rates "},"t":2545}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"tell "},"t":2563}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"me "},"t":2582}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"about "},"t":2601}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"bonds "},"t":2618}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"and "},"t":2641}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"stocks "},"t":2655}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"and "},"t":2671}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"rates"},"t":2708}
+{"event":{"cost":0.0,"elapsedMs":2607,"input":1200,"kind":"turnTook","output":34},"t":2708}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":2708}
+{"event":{"kind":"agentEnd"},"t":2713}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":2719}
+{"event":{"error":null,"id":"id7","kind":"promptResult","settled":true,"status":"completed"},"t":2719}
+{"event":{"kind":"sessionSettled"},"t":2719}
+{"event":{"kind":"agentStart"},"t":2720}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"Synthetic "},"t":2732}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"reply. "},"t":2742}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"You "},"t":2761}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"said: "},"t":2779}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"ll "},"t":2796}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"me "},"t":2814}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"about "},"t":2830}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"bonds "},"t":2846}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"and "},"t":2865}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"stocks "},"t":2883}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"and "},"t":2901}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"rates "},"t":2917}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"tell "},"t":2933}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"me "},"t":2951}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"about "},"t":2967}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"bonds "},"t":2986}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"and "},"t":3002}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"stocks "},"t":3019}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"and "},"t":3038}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"rates "},"t":3057}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"tell "},"t":3074}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"me "},"t":3091}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"about "},"t":3110}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"bonds "},"t":3129}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"and "},"t":3147}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"stocks "},"t":3164}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"and "},"t":3179}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"rates"},"t":3217}
+{"event":{"cost":0.0,"elapsedMs":497,"input":1200,"kind":"turnTook","output":34},"t":3217}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":3218}
+{"event":{"kind":"agentEnd"},"t":3218}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":3223}
+{"event":{"error":null,"id":"id11","kind":"promptResult","settled":true,"status":"completed"},"t":3223}
+{"event":{"kind":"sessionSettled"},"t":3224}
+{"event":{"kind":"agentStart"},"t":3225}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"Synthetic "},"t":3234}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"reply. "},"t":3250}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"You "},"t":3269}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"said: "},"t":3287}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"USAGE:60000 "},"t":3304}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"and "},"t":3323}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"what "},"t":3342}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"about "},"t":3361}
+{"event":{"kind":"assistantDelta","messageId":"id13","text":"rates?"},"t":3398}
+{"event":{"cost":0.0,"elapsedMs":173,"input":60000,"kind":"turnTook","output":34},"t":3398}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":60000,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":60034},"t":3399}
+{"event":{"key":"compaction","kind":"working","text":"Compacting…"},"t":3399}
+{"event":{"key":"compaction","kind":"working","text":null},"t":4717}
+{"event":{"detail":"Synthetic reply. You said: t tool outputs or command results. You MUST include repository state changes (branch, uncommitted changes) if mentioned.\n\n---\n\n**Turn Context (split turn):**\n\nSynthetic reply. You said: levant tool outputs, and command results if present. MUST focus on information needed to understand the retained suffix.","kind":"note","source":"compaction","text":"Compacted","tone":"info"},"t":4717}
+{"event":{"kind":"agentEnd"},"t":4720}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":4720}
+{"event":{"error":null,"id":"id16","kind":"promptResult","settled":true,"status":"completed"},"t":4721}
+{"event":{"kind":"sessionSettled"},"t":4721}
+{"event":{"kind":"agentStart"},"t":8741}
+{"event":{"kind":"assistantDelta","messageId":"id18","text":"Synthetic "},"t":8759}
+{"event":{"kind":"assistantDelta","messageId":"id18","text":"reply. "},"t":8776}
+{"event":{"kind":"assistantDelta","messageId":"id18","text":"You "},"t":8792}
+{"event":{"kind":"assistantDelta","messageId":"id18","text":"said: "},"t":8811}
+{"event":{"kind":"assistantDelta","messageId":"id18","text":"Thank "},"t":8827}
+{"event":{"kind":"assistantDelta","messageId":"id18","text":"you."},"t":8863}
+{"event":{"cost":0.0,"elapsedMs":128,"input":1200,"kind":"turnTook","output":34},"t":8863}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":8864}
+{"event":{"kind":"agentEnd"},"t":8865}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":8866}
+{"event":{"error":null,"id":"id20","kind":"promptResult","settled":true,"status":"completed"},"t":8866}
+{"event":{"kind":"sessionSettled"},"t":8866}
+{"event":{"kind":"closed"},"t":8866}

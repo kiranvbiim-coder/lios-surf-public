@@ -1,0 +1,9 @@
+/* What the AI does now, in the seat of the frame's lower edge (UiShell). The seat itself is drawn by FrameLine.tsx after this element's width. */
+.dock-hud { position: absolute; left: 50%; bottom: 4px; display: flex; align-items: center; gap: 9px; width: 300px; max-width: calc(100% - 140px); height: 42px; padding: 0 6px 0 10px; color: var(--text-read); font-size: var(--size-label); font-weight: var(--weight-label); white-space: nowrap; transform: translateX(-50%); }
+.dock-dot { flex: none; width: 7px; height: 7px; border-radius: var(--radius-full); background: var(--light); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--light) 70%, transparent); }
+.dock-says { flex: 1; min-width: 0; }
+.dock-says small { margin-left: var(--space-3); color: var(--text-muted); font-size: inherit; }
+.dock-time { flex: none; margin-right: 6px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dock-stop { flex: none; height: 32px; padding: 0 14px; border: 0; border-radius: var(--radius-md); background: var(--fill-chosen); color: inherit; font: inherit; }
+.dock-stop:hover { background: var(--fill-press); }
+.dock-stop:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }

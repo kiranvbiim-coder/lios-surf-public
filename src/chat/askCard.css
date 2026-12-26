@@ -1,0 +1,14 @@
+/* The question of LiOS-Surf about one step: small, so that the chat above it stays readable (Quinn, 26 Dec 2026). */
+.ask-card { max-height: min(38vh, 260px); overflow-y: auto; }
+.ask-card[data-all] { max-height: min(46vh, 420px); }
+.ask-card > h3 { margin: 0 0 var(--space-1); color: var(--text-primary); font-size: var(--size-body); line-height: 1.35; font-weight: var(--weight-strong); overflow-wrap: anywhere; }
+.dialog.ask-card > pre { flex: none; min-height: 0; max-height: none; margin: 0 0 var(--space-1); padding: 0 10px; border: solid transparent; border-width: 5px 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--size-small); line-height: 1.45; }
+.dialog.ask-card > .ask-why { margin: 0; overflow: hidden; color: var(--text-muted); font-size: var(--size-small); line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog.ask-card[data-all] > :is(pre, .ask-why) { display: block; -webkit-line-clamp: none; line-clamp: none; }
+.dialog.ask-card > .dialog-actions { margin-top: var(--space-2); }
+.ask-card > .dialog-actions > .ask-all { margin-left: auto; background: none; box-shadow: none; color: var(--text-muted); }
+/* In a narrow column of Group Surf the answers need the room. */
+@container (max-width: 520px) {
+  .dialog.ask-card:not([data-all]) > .ask-why { -webkit-line-clamp: 1; line-clamp: 1; }
+  .ask-card > .dialog-actions button { padding-inline: 12px; }
+}

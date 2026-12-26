@@ -1,0 +1,66 @@
+/* The question form (Form.tsx): the amber glass of every question, with more room in it. Its head and its answers stay while the questions move between them. */
+.form { display: flex; flex-direction: column; max-height: min(74vh, 760px); border-radius: var(--radius-xl); background: var(--glass-ask); box-shadow: var(--glass-ask-glow), 0 0 0 1px var(--glass-ask-edge); font-size: var(--size-label); line-height: 1.42; color: var(--text-primary); overflow: hidden; container-type: inline-size; }
+.form-head { flex: none; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-3); padding: 12px 14px var(--space-2); }
+.form-head strong { flex: 1 1 auto; font-size: var(--size-title); font-weight: var(--weight-label); line-height: 1.4; }
+.form-head span { color: var(--text-ask); font-size: var(--size-label); font-variant-numeric: tabular-nums; }
+.form-foot { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); padding: 9px 14px 12px; border-top: 1px solid var(--glass-ask-edge); }
+.form-foot > .k-button.main { order: -1; }
+.form-foot > span:first-child:not(:empty) { flex: 1 0 100%; color: var(--text-ask); font-size: var(--size-label); }
+.form-foot > span:first-child:empty { display: none; }
+.form-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 12px; outline: none; }
+.form-q { min-width: 0; margin: 0; padding: var(--space-2) 0 0; border: 0; }
+.form-q + .form-q { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); }
+.form h3 { margin: 0 0 var(--space-2); font-size: var(--size-lead); font-weight: var(--weight-label); line-height: 1.4; text-wrap: balance; }
+.form h4 { margin: var(--space-3) 0 var(--space-1); font-size: var(--size-label); font-weight: var(--weight-strong); }
+.form :is(p, ul, ol) { margin: 0 0 var(--space-2); overflow-wrap: anywhere; white-space: pre-line; color: var(--text-ask); }
+.form :is(ul, ol) { padding-left: 20px; }
+.form :is(p, li) :is(strong, b) { color: var(--text-primary); font-weight: var(--weight-label); }
+.form code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--fill-press); font-size: var(--size-kicker); }
+.form mark { background: var(--fill-press); color: inherit; }
+.form pre { margin: 0 0 var(--space-3); padding: 10px var(--space-3); border-radius: var(--radius-md); background: var(--bg-canvas); box-shadow: 0 0 0 1px var(--border-subtle); font-size: var(--size-kicker); line-height: 18px; overflow-x: auto; }
+.form pre code { padding: 0; background: none; }
+.form-wide { margin: var(--space-3) 0; overflow-x: auto; overscroll-behavior-x: contain; }
+.form-wide:first-child { margin-top: 0; }
+.form table { min-width: 100%; border-collapse: collapse; font-size: var(--size-label); line-height: 18px; }
+.form :is(th, td) { padding: 4px var(--space-3) 4px 0; border-top: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+.form th { padding-top: 0; border: 0; color: var(--text-muted); font-size: var(--size-kicker); font-weight: var(--weight-text); white-space: nowrap; }
+.form figure { margin: 0 0 var(--space-3); }
+.form figure img { display: block; max-width: 100%; max-height: 360px; border-radius: var(--radius-md); background: var(--paper); }
+.form :is(figcaption, .form-hint) { margin-top: 6px; color: var(--text-muted); font-size: var(--size-kicker); line-height: 16px; }
+.form-field { min-width: 0; margin: 0 0 var(--space-2); padding: 0; border: 0; }
+.form-field > .form-label { display: block; margin: var(--space-2) 0 6px; font-weight: var(--weight-label); }
+.form-q > :first-child > .form-field:first-child > .form-label { margin-top: 0; }
+.form-option { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 0 8px; margin: 0 -8px; padding: 5px 8px; border-radius: var(--radius-md); line-height: 1.42; }
+.form-option + .form-option { margin-top: 2px; }
+.form-option:hover { background: var(--fill-hover); }
+.form-option:has(input:checked) { background: var(--fill-chosen); }
+.form-option:has(input:disabled) { color: var(--text-disabled); }
+.form-option > span { min-width: 0; overflow-wrap: anywhere; }
+.form-option small { display: block; color: var(--text-ask); font-size: var(--size-label); line-height: 18px; }
+.form-option > kbd { visibility: hidden; color: var(--text-muted); font-size: var(--size-time); line-height: 1.42; }
+.form-field:focus-within .form-option > kbd { visibility: visible; }
+.form-text { width: 100%; min-height: 28px; padding: 5px 9px; border: 0; border-radius: var(--radius-md); background: var(--fill-hover); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-primary); font-size: var(--size-label); line-height: 1.42; resize: vertical; outline: none; }
+.form-text[type=number] { appearance: textfield; }
+.form-text::-webkit-inner-spin-button, .form-text::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.form-text:hover { box-shadow: inset 0 0 0 1px var(--border-control); }
+.form-text:focus { box-shadow: inset 0 0 0 2px var(--light); }
+.form-text.short { width: auto; min-width: 200px; max-width: 100%; }
+.form-own { margin-top: 6px; }
+.form-note { margin-top: 6px; }
+.form-own.on .form-text:not(:focus) { box-shadow: inset 0 0 0 1px var(--light); }
+.form .form-wrong { margin: 6px 0 0; color: var(--status-danger-fg); font-size: var(--size-label); }
+.form-card { min-height: 120px; padding-top: var(--space-2); }
+.form-body:focus-visible { outline: none; }
+.form .form-verdicts { margin: 0; padding: 0; list-style: none; color: var(--text-primary); }
+.form-verdicts li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--border-subtle); }
+.form-verdicts li:first-child { border-top: 0; }
+.form-verdicts li > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+@media (forced-colors: active) { .form { border: 1px solid CanvasText; } .form-text { border: 1px solid ButtonText; } }
+
+.form .form-wrong.form-all { margin: 0; padding: 0 14px 8px; }
+/* In a low window the questions get the room, not the edges. */
+@media (max-height: 640px) {
+  .form-head { padding: 12px 18px var(--space-1); }
+  .form-foot { padding: 10px 18px 12px; }
+  .form-body { padding: 0 18px 12px; }
+}

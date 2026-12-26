@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "bills",
+  "name": "Bills and GST",
+  "version": "1.10.89",
+  "publisher": "DiceCodes (Free GST Billing Software, MIT)",
+  "minAppVersion": "0.1.0",
+  "description": "Make GST bills, keep clients, products, expenses and purchases, and file-ready GST reports. Everything stays on this computer.",
+  "permissions": { "network": [], "files": "module-data", "secrets": [] },
+  "licence": { "kind": "free" },
+  "app": {
+    "start": "server.js",
+    "dataEnv": "FGSB_HOME",
+    "portFile": "data/port.txt",
+    "closed": [
+      "POST /api/lock",
+      "* /api/pair",
+      "* /pair",
+      "POST /api/phone-access",
+      "DELETE /api/phone-access",
+      "POST /api/control-panel/restart",
+      "POST /api/control-panel/uninstall",
+      "POST /api/control-panel/launch-script",
+      "POST /api/control-panel/open-"
+    ],
+    "hide": ["#section-lock", "#section-phone", ".topbar-phone", "#section-updates", "#section-app", "a[href=\"#tab-updates\"]"],
+    "printName": "[data-testid=invoice-number]",
+    "missing": { "Import from image (OCR)": "Reading a bill from a photo is not included yet. Type the purchase in, or ask the AI to read the picture and add it." }
+  },
+  "servers": [{ "name": "door", "command": "lios-runtime", "args": ["./door.js"] }],
+  "tools": {
+    "list_bills": { "access": "read", "reach": "local", "doing": "Looking through your bills", "done": "Looked through your bills", "when": "GST bills and invoices: who owes what, sales so far" },
+    "get_bill": { "access": "read", "reach": "local", "doing": "Opening the bill", "done": "Opened the bill" },
+    "list_clients": { "access": "read", "reach": "local", "doing": "Looking through your clients", "done": "Looked through your clients", "when": "clients, suppliers, products, expenses and purchases of the business" },
+    "list_products": { "access": "read", "reach": "local", "doing": "Looking through your products", "done": "Looked through your products" },
+    "list_expenses": { "access": "read", "reach": "local", "doing": "Looking through your expenses", "done": "Looked through your expenses" },
+    "list_purchases": { "access": "read", "reach": "local", "doing": "Looking through your purchases", "done": "Looked through your purchases" },
+    "list_receipts": { "access": "read", "reach": "local", "doing": "Looking through money received", "done": "Looked through money received" },
+    "list_suppliers": { "access": "read", "reach": "local", "doing": "Looking through your suppliers", "done": "Looked through your suppliers" },
+    "save_client": { "access": "write", "reach": "local", "confirm": "Save the client {name}", "doing": "Saving the client", "done": "Saved the client", "affects": ["client"], "undo": { "restore": "data" } },
+    "save_supplier": { "access": "write", "reach": "local", "confirm": "Save the supplier {name}", "doing": "Saving the supplier", "done": "Saved the supplier", "affects": ["supplier"], "undo": { "restore": "data" } },
+    "save_product": { "access": "write", "reach": "local", "confirm": "Save the product {name}", "doing": "Saving the product", "done": "Saved the product", "affects": ["product"], "undo": { "restore": "data" } },
+    "save_expense": { "access": "write", "reach": "local", "confirm": "Save an expense of {amount}", "doing": "Saving the expense", "done": "Saved the expense", "affects": ["expense"], "undo": { "restore": "data" } },
+    "bin_bill": { "access": "write", "reach": "local", "confirm": "Move bill {id} to the bin", "doing": "Moving the bill to the bin", "done": "Moved the bill to the bin", "affects": ["bill"], "undo": { "restore": "data" } }
+  },
+  "display": {
+    "list_bills": { "title": "Bills" },
+    "get_bill": { "title": "Bill" },
+    "list_clients": { "title": "Clients" },
+    "list_products": { "title": "Products" },
+    "list_expenses": { "title": "Expenses" },
+    "list_purchases": { "title": "Purchases" },
+    "list_receipts": { "title": "Money received" },
+    "list_suppliers": { "title": "Suppliers" },
+    "save_client": { "title": "Save client" },
+    "save_supplier": { "title": "Save supplier" },
+    "save_product": { "title": "Save product" },
+    "save_expense": { "title": "Save expense" },
+    "bin_bill": { "title": "Bill to the bin" }
+  },
+  "examples": ["Which bills are not paid yet?", "Add a client called Lakshmi Stores"]
+}

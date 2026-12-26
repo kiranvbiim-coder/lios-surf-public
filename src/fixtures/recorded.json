@@ -1,0 +1,107 @@
+{
+ "from": "tests/replay: todo.jsonl, irc-from-helper.ui.jsonl, edit-with-diff.ui.jsonl, write-long.ui.jsonl (recorded from the engine; t is milliseconds since the start)",
+ "tasks": [
+  {
+   "t": 1216,
+   "tasks": [
+    [
+     "write the new file",
+     "in_progress"
+    ],
+    [
+     "delete the old one",
+     "pending"
+    ]
+   ]
+  },
+  {
+   "t": 5152,
+   "tasks": [
+    [
+     "write the new file",
+     "completed"
+    ],
+    [
+     "delete the old one",
+     "in_progress"
+    ]
+   ]
+  },
+  {
+   "t": 24063,
+   "tasks": [
+    [
+     "write the new file",
+     "completed"
+    ],
+    [
+     "delete the old one",
+     "completed"
+    ]
+   ]
+  }
+ ],
+ "helpers": [
+  {
+   "t": 1630,
+   "helpers": [
+    {
+     "id": "pinger",
+     "name": "pinger",
+     "status": "working",
+     "tool": null
+    }
+   ]
+  },
+  {
+   "t": 2454,
+   "helpers": [
+    {
+     "id": "pinger",
+     "name": "pinger",
+     "status": "working",
+     "tool": "write"
+    }
+   ]
+  },
+  {
+   "t": 2706,
+   "helpers": [
+    {
+     "id": "pinger",
+     "name": "pinger",
+     "status": "working",
+     "tool": null
+    }
+   ]
+  },
+  {
+   "t": 6268,
+   "helpers": [
+    {
+     "id": "pinger",
+     "name": "pinger",
+     "status": "done",
+     "tool": null
+    }
+   ]
+  }
+ ],
+ "files": [
+  {
+   "t": 1226,
+   "tool": "write",
+   "file": "draft.txt"
+  },
+  {
+   "t": 4438,
+   "tool": "edit",
+   "file": "draft.txt"
+  },
+  {
+   "t": 2692,
+   "tool": "write",
+   "file": "reports/figures.txt"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":5}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":449}
+{"event":{"kind":"commandsChanged"},"t":449}
+{"event":{"kind":"note","source":"settings","text":"The warnings about your model settings have changed. Check the models and providers in Settings.","tone":"warning"},"t":1109}
+{"event":{"kind":"agentStart"},"t":2688}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"Synthetic "},"t":2736}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"reply. "},"t":2743}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"You "},"t":2764}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"said: "},"t":2775}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"What "},"t":2793}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"is "},"t":2812}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"a "},"t":2829}
+{"event":{"kind":"assistantDelta","messageId":"id5","text":"bond?"},"t":2869}
+{"event":{"cost":0.0,"elapsedMs":2787,"input":1200,"kind":"turnTook","output":34},"t":2869}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":2870}
+{"event":{"kind":"agentEnd"},"t":2883}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":2891}
+{"event":{"error":null,"id":"id7","kind":"promptResult","settled":true,"status":"completed"},"t":2893}
+{"event":{"kind":"sessionSettled"},"t":2893}
+{"event":{"kind":"closed"},"t":2893}

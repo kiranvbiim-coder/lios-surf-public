@@ -1,0 +1,27 @@
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":0}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":650}
+{"event":{"kind":"commandsChanged"},"t":650}
+{"event":{"kind":"agentStart"},"t":1230}
+{"event":{"args":"html: <form><fieldset><legend>Which size?</legend><label><input type=\"radio\" name=\"size\" value=\"small\"> Small</label><label><input type=\"radio\" name=\"size\" value=\"large\">","done":false,"id":"id4","kind":"toolDraft","name":"ask"},"t":3826}
+{"event":{"args":"html: <form><fieldset><legend>Which size?</legend><label><input type=\"radio\" name=\"size\" value=\"small\"> Small</label><label><input type=\"radio\" name=\"size\" value=\"large\"> Large</label></fieldset></form>","done":true,"id":"id4","kind":"toolDraft","name":"ask"},"t":3832}
+{"event":{"dialog":{"html":"<form><fieldset><legend>Which size?</legend><label><input type=\"radio\" name=\"size\" value=\"small\"> Small</label><label><input type=\"radio\" name=\"size\" value=\"large\"> Large</label></fieldset></form>","type":"form"},"id":"id7","kind":"dialog"},"t":3836}
+{"event":{"id":"id4","intent":null,"kind":"toolStart","name":"ask","view":{"args":{"html":"<form><fieldset><legend>Which size?</legend><label><input type=\"radio\" name=\"size\" value=\"small\"> Small</label><label><input type=\"radio\" name=\"size\" value=\"large\"> Large</label></fieldset></form>"}}},"t":3836}
+{"event":{"id":"id4","isError":false,"kind":"toolEnd","name":"ask","view":{"result":{"content":[{"text":"User answers:\n{\n  \"size\": \"large\"\n}","type":"text"}],"details":{"answers":[{"answer":"Large","name":"size","question":"Which size?"}]},"isError":false}}},"t":3837}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":0,"kind":"usage","model":"lios-fixture","output":0,"totalTokens":0},"t":3838}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"Synthetic "},"t":7381}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"reply. "},"t":7398}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"You "},"t":7417}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"said: "},"t":7435}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"ue=\\\"small\\\"> "},"t":7454}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"Small</label><label><input "},"t":7470}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"type=\\\"radio\\\" "},"t":7489}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"name=\\\"size\\\" "},"t":7507}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"value=\\\"large\\\"> "},"t":7526}
+{"event":{"kind":"assistantDelta","messageId":"id9","text":"Large</label></fieldset></form>\"}"},"t":7563}
+{"event":{"cost":0.0,"elapsedMs":7487,"input":1200,"kind":"turnTook","output":34},"t":7563}
+{"event":{"cacheRead":0,"cacheWrite":0,"cost":0.0,"input":1200,"kind":"usage","model":"lios-fixture","output":34,"totalTokens":1234},"t":7565}
+{"event":{"kind":"agentEnd"},"t":7566}
+{"event":{"key":"autoresearch","kind":"widget","lines":null,"placement":"aboveEditor"},"t":7568}
+{"event":{"error":null,"id":"id11","kind":"promptResult","settled":true,"status":"completed"},"t":7568}
+{"event":{"kind":"sessionSettled"},"t":7568}
+{"event":{"kind":"closed"},"t":7568}

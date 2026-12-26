@@ -1,0 +1,173 @@
+/* New look. */
+/* A step of the work, as the design: an open row (dot, the tool in blue, what it worked on), a hair line under it, no box in a box. */
+html[data-look="new"] .steps .stepview, html[data-look="new"] .steps .stepview .tv-card { border: 0; border-radius: 0; background: none; box-shadow: none; }
+html[data-look="new"] .steps .stepview { box-shadow: inset 0 -1px 0 var(--border-subtle); }
+html[data-look="new"] .stepview .tv-head { min-height: calc(40 * var(--k)); padding: 8px 2px; gap: 12px; border: 0; border-radius: var(--corner-12); background: none; font-family: var(--font-ui); font-size: var(--size-body); }
+html[data-look="new"] .stepview .tv-head:hover { background: var(--fill-hover); }
+html[data-look="new"] .stepview .tv-name { font-weight: var(--weight-800); color: var(--light); }
+html[data-look="new"] .stepview .tv-body { padding: 0 2px 12px 20px; border: 0; background: none; }
+html[data-look="new"] .stepview .tv-out .tv-pre { padding: 12px 16px; border: 0; border-radius: var(--corner-16); background: var(--bg-elevated); box-shadow: var(--shadow-contact); }
+/* My words stay the family's blue, also while a card waits. */
+html[data-look="new"] .col p.user { color: var(--family-aurora); }
+/* The words being written keep clear of the box's edge. */
+html[data-look="new"] .rail .composer form .box-wrap { padding: 6px 10px 0; }
+/* The grey letters stand where the typed ones do. */
+html[data-look="new"] .rail .composer .suggested { inset: 6px 10px 0; }
+/* The words in the box keep a margin from its edge. */
+html[data-look="new"] .rail .composer form .box-foot { padding: 0 8px 4px; }
+/* The list offered while typing / @ # */
+html[data-look="new"] .commands { padding: 8px; border-radius: var(--corner-26); box-shadow: var(--pop-shadow); }
+html[data-look="new"] .commands li { padding: 7px 14px; border-radius: var(--corner-16); }
+/* A finished piece of work: the thing made, large, with its ways on as pills. */
+html[data-look="new"] .done-view h1 { --big: min(6vw, 10vh, calc(96 * var(--k))); font-weight: var(--weight-850); font-stretch: 112%; letter-spacing: -.035em; line-height: 1; }
+html[data-look="new"] .done-view p { font-size: var(--size-read); }
+html[data-look="new"] .done-view .big-button { height: calc(40 * var(--k)); padding: 0 20px; border: 0; border-radius: var(--radius-full); background: var(--light); color: var(--on-light); font-weight: var(--weight-750); box-shadow: var(--shadow-contact); }
+html[data-look="new"] .done-view .big-button.quiet { background: var(--bg-elevated); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .done-view .done-paper, html[data-look="new"] .done-view .done-behind { border-radius: calc(18 * var(--k)); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .jobs-offer .k-button { border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+/* Every word the chat says on its own stands in a rounded row: white says something, light red has failed, amber waits for the person. */
+html[data-look="new"] .col :is(.note, p.notice, div.notice) { box-sizing: border-box; padding: 12px 20px; border: 0; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: var(--shadow-contact); color: var(--text-primary); font-size: var(--size-body); }
+html[data-look="new"] .col .note.info { color: var(--text-secondary); }
+html[data-look="new"] .col .note.error { background: color-mix(in srgb, var(--status-danger-fg) 9%, var(--bg-elevated)); }
+html[data-look="new"] .col .note.warning { background: var(--glass-ask); }
+html[data-look="new"] .col .note-act { padding: 4px 14px; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle); text-decoration: none; font-weight: var(--weight-750); }
+html[data-look="new"] .col .answer-actions.always { justify-content: flex-end; margin: -4px 8px 0; }
+html[data-look="new"] .col .answer-actions.always .ghost { padding: 0 20px; border-radius: var(--radius-full); background: var(--light); color: var(--on-light); box-shadow: var(--shadow-contact); }
+html[data-look="new"] .ext-open-url { margin-bottom: 14px; color: var(--text-primary); }
+html[data-look="new"] .ext-open-actions { flex-wrap: wrap; gap: 10px; }
+html[data-look="new"] .ext-open-actions :is(.btn, .link) { min-height: calc(36 * var(--k)); padding: 0 18px; border: 0; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); font-weight: var(--weight-750); text-decoration: none; }
+html[data-look="new"] .ext-open-actions .btn { background: var(--light); color: var(--on-light); box-shadow: none; }
+html[data-look="new"] .col .thinking { border-image: linear-gradient(var(--family-aurora), var(--light)) 1; }
+/* What waits to be sent: round like the rest. */
+html[data-look="new"] .rail .dock button.waiting-stack { border: 0; border-radius: var(--radius-full); padding-inline: 20px; box-shadow: var(--shadow-contact); }
+/* A step's file: the ways to it as pills, its count in plain muted letters. */
+html[data-look="new"] .filebtns { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+html[data-look="new"] .filebtns .link { padding: 4px 14px; border: 0; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); font-weight: var(--weight-700); text-decoration: none; }
+html[data-look="new"] .stepview .tv-badge { padding: 0; background: none; border: 0; color: var(--text-muted); font-family: var(--font-ui); }
+/* A chat that waits for the person says so in an amber row, its way on inside it at the right. */
+html[data-look="new"] .col .answer-actions.held-row { align-items: center; justify-content: space-between; margin: 0 0 8px; padding: 8px 8px 8px 20px; border-radius: var(--corner-22); background: var(--glass-ask); box-shadow: var(--shadow-contact); }
+html[data-look="new"] .col .answer-actions.held-row::before { content: "It waits for you."; color: var(--text-primary); font-size: var(--size-body); font-weight: var(--weight-750); }
+/* A line's own way stands at its right end. */
+html[data-look="new"] .col .note-body { display: flex; align-items: center; gap: 12px; }
+html[data-look="new"] .col .note-more { margin-left: auto; }
+html[data-look="new"] .filebtns { margin-block: 10px; }
+/* No wash behind the answer being written: on this ground its straight edge showed as a pale band. */
+html[data-look="new"] .col .assistant { background: none; box-shadow: none; }
+html[data-look="new"] .form-head { padding: 18px 22px var(--space-2); }
+html[data-look="new"] .form-body { padding-inline: 22px; }
+html[data-look="new"] .form-foot { padding: 12px 22px 18px; }
+html[data-look="new"] .form :is(input:not([type=checkbox], [type=radio], [type=range]), textarea, select) { border: 0; border-radius: var(--corner-14); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-control); }
+html[data-look="new"] .form-option { border-radius: var(--corner-14); }
+html[data-look="new"] .askq label, html[data-look="new"] .dialog-actions.column button { border-radius: var(--corner-14); }
+html[data-look="new"] .rail .banner:has(.k-field, input) { flex-wrap: wrap; }
+html[data-look="new"] .dialog :is(input[type=text], input[type=password], textarea) { min-height: calc(40 * var(--k)); padding: 8px 16px; border: 0; border-radius: var(--corner-14); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); }
+html[data-look="new"] .dialog :is(input[type=text], input[type=password], textarea):focus-visible { outline: 2px solid var(--light); }
+/* A warning with several ways on: its sentence whole, the ways under it. */
+html[data-look="new"] .banner[data-testid="key-in-message"] { display: flex; flex-wrap: wrap; gap: 10px 8px; padding: 18px 22px; border-radius: var(--corner-30); background: var(--bg-elevated); box-shadow: inset 0 3px 0 var(--light), var(--shadow-ambient); line-height: 1.5; }
+
+/* EVERY ASKING CARD, as the design: white, a thin blue line at its top, the main way blue, the safe way of a permission dark.
+   Amber is only the small chip and the words about waiting. */
+html[data-look="new"] :is(.dialog, .form, .ext-open) { --glass-ask: var(--bg-elevated); --glass-ask-edge: var(--border-subtle); --text-ask: var(--text-secondary); --ask-ground: var(--bg-elevated); --glass-ask-glow: none; }
+html[data-look="new"] :is(.dialog, .form, .ext-open) { border-radius: var(--corner-30); background: var(--bg-elevated); box-shadow: inset 0 3px 0 var(--light), var(--shadow-ambient); }
+html[data-look="new"] .dialog { padding: 20px 22px 16px; }
+html[data-look="new"] .asked-by { width: max-content; max-width: 100%; margin: 0 0 8px 6px; padding: 4px 14px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--ask-fg) 12%, var(--bg-elevated)); color: var(--ask-fg); font-weight: var(--weight-800); }
+html[data-look="new"] .dialog.ask .dialog-title, html[data-look="new"] .dialog:not(.approval) > .dialog-title { font-family: var(--font-ui); color: var(--text-primary); font-size: calc(22 * var(--k)); font-weight: var(--weight-800); line-height: 1.25; letter-spacing: -.015em; }
+html[data-look="new"] .dialog-actions button { padding: 5px 20px; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); font-weight: var(--weight-750); }
+html[data-look="new"] .dialog-actions button.allow:not(:disabled), html[data-look="new"] .dialog.ask .dialog-actions button:first-child:not(:disabled) { background: var(--light); box-shadow: none; color: var(--on-light); }
+html[data-look="new"] .dialog-actions button.deny { background: var(--text-primary); box-shadow: none; color: var(--bg-elevated); }
+html[data-look="new"] .dialog-actions button:disabled { color: var(--text-disabled); }
+/* Danger: a coral edge and a light red chip; the safe way stays dark. */
+html[data-look="new"] .dialog.approval:has(.ask-plain[data-lost]) { box-shadow: inset 0 0 0 2px var(--look-coral), var(--shadow-ambient); }
+html[data-look="new"] .ask-grave:not(:empty) { background: color-mix(in srgb, var(--ask-fg) 12%, var(--bg-elevated)); color: var(--ask-fg); }
+html[data-look="new"] .ask-grave:not(:empty) { width: max-content; max-width: 100%; padding: 4px 12px; border-radius: var(--radius-full); }
+html[data-look="new"] .ask-plain[data-lost] .ask-grave:not(:empty) { background: color-mix(in srgb, var(--status-danger-fg) 10%, var(--bg-elevated)); color: var(--status-danger-fg); }
+html[data-look="new"] .dialog.approval:has(.ask-plain[data-lost]) .dialog-actions button.allow { background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--look-coral); color: var(--status-danger-fg); }
+/* Choices: light grey rows pressed as a whole; the chosen one light blue with a thin edge and a blue mark. */
+html[data-look="new"] .dialog .choices { gap: 8px; margin: 10px 0 var(--space-3); }
+html[data-look="new"] .dialog .choice { padding: 10px 16px; border-radius: var(--corner-16); background: var(--fill-hover); box-shadow: none; }
+html[data-look="new"] .dialog .choice:hover { box-shadow: inset 0 0 0 1px var(--border-control); }
+html[data-look="new"] .dialog .choice[aria-checked="true"] { background: var(--light-wash); box-shadow: inset 0 0 0 1px var(--light); }
+html[data-look="new"] .dialog .choice[role="checkbox"] .choicemark { border-radius: var(--corner-5); }
+/* The ways on always stand whole at the card's foot; the questions scroll above them. */
+html[data-look="new"] .dialog.ask { max-height: min(62vh, 700px); }
+html[data-look="new"] .dialog .dialog-actions, html[data-look="new"] .rail .dialogs .dialog.ask .dialog-actions { position: sticky; bottom: -16px; margin: 0 0 -16px; padding: 10px 0 16px; border: 0; background: var(--bg-elevated); }
+/* Thinking: blue and bold, with the blue-to-turquoise stroke at its left. */
+html[data-look="new"] .thinkhead { color: var(--light); font-weight: var(--weight-800); }
+html[data-look="new"] .thinkbody { border-left: 2px solid; border-image: linear-gradient(var(--family-aurora), var(--look-sign-foot)) 1; }
+/* The step that runs has no frame: a round blue spinner stands where its dot would. */
+html[data-look="new"] .stepview > .k-beam { display: none; }
+html[data-look="new"] .stepview .tv-spin { box-sizing: border-box; flex: none; width: 11px; height: 11px; border: 2px solid var(--light-wash); border-top-color: var(--light); border-radius: var(--radius-full); background: none; box-shadow: none; animation: nl-spin .8s linear infinite; }
+@keyframes nl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { html[data-look="new"] .stepview .tv-spin { animation: none; } }
+html:is([data-motion="calm"], [data-motion="off"])[data-look="new"] .stepview .tv-spin { animation: none; }
+/* What a failed step said stands on light red; the fold sign in the middle of its row. */
+html[data-look="new"] .stepview .tv-card--error .tv-out .tv-pre { background: color-mix(in srgb, var(--status-danger-fg) 9%, var(--bg-elevated)); }
+html[data-look="new"] .stepview .tv-chev { align-self: center; margin-block: 0; }
+/* The form's own field as every field; room between a text field and the ways under it. */
+html[data-look="new"] .form input:not([type=checkbox], [type=radio], [type=range]) { border: 0; box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); background: var(--bg-elevated); }
+html[data-look="new"] .dialog:not(.ask) :is(input[type=text], input[type=password], textarea) { margin-bottom: 8px; }
+/* The bigger editor and other small windows: white, round, the way on in blue. */
+html[data-look="new"] .modal:not(.picker) { border: 0; border-radius: var(--corner-30); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .modal:not(.picker) .modal-head { align-items: center; padding: 18px 22px 4px; border: 0; }
+html[data-look="new"] .modal:not(.picker) .modal-head strong { font-size: calc(22 * var(--k)); font-weight: var(--weight-800); letter-spacing: -.015em; }
+html[data-look="new"] .modal:not(.picker) .modal-body { padding: 8px 22px 20px; }
+html[data-look="new"] .modal .big-editor { border: 0; border-radius: var(--corner-18); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+html[data-look="new"] .modal .big-editor:focus-visible { box-shadow: inset 0 0 0 1px var(--light); outline: none; }
+html[data-look="new"] .modal .row { gap: 10px; margin-top: 12px; }
+html[data-look="new"] .modal .row button { min-height: 34px; padding: 0 20px; border: 0; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); background: var(--bg-elevated); color: var(--text-primary); font-weight: var(--weight-750); text-decoration: none; }
+html[data-look="new"] .modal .row button:not(.link) { background: var(--light); box-shadow: none; color: var(--on-light); }
+/* The list of commands, files and tools: the chosen line light blue. */
+html[data-look="new"] .commands li.on { background: var(--light-wash); box-shadow: inset 0 0 0 1px var(--light); }
+/* An added picture: round, with a light edge and air to the box; its way off is the small round button. */
+html[data-look="new"] .attached { gap: 10px; padding: 0 6px 8px; }
+html[data-look="new"] .thumb img { border-radius: var(--corner-12); box-shadow: 0 0 0 1px var(--border-subtle), var(--shadow-contact); }
+html[data-look="new"] .thumb button { width: 22px; height: 22px; background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); font-size: var(--size-body); line-height: 1; }
+html[data-look="new"] .commands { padding-bottom: 6px; scroll-padding-block: 6px; }
+/* "Needs your yes" as the design: who asks in the chip's own line, the title under it. */
+html[data-look="new"] .ask-who { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+html[data-look="new"] .ask-who .asked-by { margin: 0; padding: 0; background: none; color: var(--text-muted); font-weight: var(--weight-600); }
+html[data-look="new"] .dialog.approval .ask-plain h3 { margin: 2px 0; font-size: calc(17 * var(--k)); font-weight: var(--weight-800); line-height: 1.3; letter-spacing: -.01em; }
+html[data-look="new"] .dialog.approval pre { background: var(--fill-hover); border: 0; border-radius: var(--corner-16); }
+/* Small, so that the chat stays readable (Quinn, 26 Dec 2026): the surfer that stood here is gone. */
+html[data-look="new"] .dialog:is(.approval, .ask-card) { padding: 12px 18px; }
+html[data-look="new"] .dialog.approval > pre { min-height: 0; max-height: min(16vh, 140px); }
+html[data-look="new"] .dialog:is(.approval, .ask-card) .dialog-actions { bottom: -12px; margin: 6px 0 -12px; padding: 6px 0 12px; }
+html[data-look="new"] .dialog:is(.approval, .ask-card) .dialog-actions button { min-height: 32px; padding: 3px 16px; font-size: var(--size-label); }
+html[data-look="new"] .dialog.ask-card > .asked-by { margin: 0; padding: 0; background: none; color: var(--ask-fg); font-weight: var(--weight-600); }
+html[data-look="new"] .dialog.ask-card .dialog-actions .ask-all { padding-inline: 8px; background: none; box-shadow: none; color: var(--text-muted); }
+html[data-look="new"] :is(.card-in-flow, .rail .dialogs, .nl-finished) { container-type: inline-size; }
+/* "Finished": the file with its ways in, the fist up at the left. What stands in the card stands nowhere else under it. */
+html[data-look="new"] .nl-finished-card { display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: var(--corner-30); background: var(--bg-elevated); box-shadow: var(--shadow-ambient); }
+html[data-look="new"] .nl-finished-card > img { flex: none; width: 150px; height: 150px; margin: -18px 0 -18px -12px; align-self: flex-end; }
+html[data-look="new"] .nl-finished-card > div { display: grid; justify-items: start; gap: 6px; min-width: 0; }
+html[data-look="new"] .nl-chip { padding: 3px 12px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--status-success-fg) 12%, var(--bg-elevated)); color: var(--status-success-fg); font-size: var(--size-small); font-weight: var(--weight-800); }
+html[data-look="new"] .nl-finished h3 { max-width: 100%; margin: 0; overflow-wrap: anywhere; font-size: calc(25 * var(--k)); font-weight: var(--weight-800); letter-spacing: -.015em; }
+html[data-look="new"] .nl-finished p { margin: 0; color: var(--text-muted); font-size: var(--size-label); }
+html[data-look="new"] .nl-finished p button { margin-right: 10px; }
+html[data-look="new"] .nl-finished-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+html[data-look="new"] .nl-finished-ways .big-button { height: calc(36 * var(--k)); padding: 0 20px; border: 0; border-radius: var(--radius-full); font-weight: var(--weight-750); }
+html[data-look="new"] .nl-finished-ways .big-button:not(.quiet) { background: var(--light); color: var(--on-light); }
+html[data-look="new"] .nl-finished-ways .big-button.quiet { background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); }
+html[data-look="new"] .nl-finished-ways .jobs-offer { margin: 0; padding: 0; }
+html[data-look="new"] .nl-finished > .answer-actions { opacity: 1; margin-top: 8px; padding-left: 12px; }
+html[data-look="new"] .scroll:has(.nl-finished) .talk-parts > .talk-part:last-child > .assistant:not(:has(~ .assistant)) > :is(.answer-actions, .as-is), html[data-look="new"] .scroll:has(.nl-finished) .talk-parts > .talk-part:last-child .stepextras .filebtns { display: none; }
+@container (max-width: 520px) { html[data-look="new"] .nl-finished-card > img { display: none; } }
+html[data-look="new"] .nl-finished-ways .jobs-offer .k-button { height: calc(36 * var(--k)); padding: 0 20px; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); font-size: inherit; font-weight: var(--weight-750); }
+/* What goes on, in one white card directly over the message box: the task row and the helpers' row, a hair line between. */
+html[data-look="new"] .rail :is(.plan-strip, .helpers-strip):not(li) { box-sizing: border-box; min-height: 48px; padding: 8px 12px 8px 18px; border-radius: var(--corner-22); background: var(--bg-elevated); box-shadow: var(--shadow-contact), 0 0 0 1px var(--border-subtle); }
+html[data-look="new"] .rail .plan-strip:has(+ .helpers-strip) { border-radius: var(--corner-22) var(--corner-22) 0 0; }
+html[data-look="new"] .rail .plan-strip + .helpers-strip { margin-top: calc(-1 * var(--space-3)); border-radius: 0 0 var(--corner-22) var(--corner-22); box-shadow: var(--shadow-contact), 0 0 0 1px var(--border-subtle); }
+html[data-look="new"] :is(.plan-strip, .helpers-strip) .link { padding: 0 16px; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); font-weight: var(--weight-750); }
+html[data-look="new"] .helpers-strip .h-dot.s-working { background: var(--light); }
+html[data-look="new"] .nl-task, html[data-look="new"] .nl-next { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-look="new"] .nl-task small { margin-right: 4px; color: var(--text-muted); font-size: var(--size-small); }
+html[data-look="new"] .nl-task b { color: var(--text-primary); font-weight: var(--weight-750); }
+html[data-look="new"] .nl-task em { margin-right: 6px; color: var(--ask-fg); font-style: normal; font-weight: var(--weight-800); }
+html[data-look="new"] .nl-next { color: var(--text-muted); font-size: var(--size-small); }
+html[data-look="new"] .plan-strip .ring .ring-way { stroke: var(--fill-press); }
+html[data-look="new"] .plan-strip .ring [data-state="done"] .ring-full { stroke: var(--look-sign-foot); }
+html[data-look="new"] .plan-strip .ring :is(.ring-now, [data-state="running"] .ring-full) { stroke: var(--light); }
+html[data-look="new"] .plan-strip:has(.nl-task em) .ring path { stroke: var(--border-strong); }
+/* The strip says the tasks: the small count in the box row would say it twice. */
+html[data-look="new"] .rail:has(.plan-strip) .under-line .line-button.figures { display: none; }
+html[data-look="new"] .helpers-strip > .k-button { padding: 0 16px; border-radius: var(--radius-full); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-contact); color: var(--text-primary); font-weight: var(--weight-750); }

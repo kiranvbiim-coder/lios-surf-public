@@ -1,0 +1,19 @@
+#!/bin/sh
+# A run that is to count: its whole output goes into .runs/<time>-<name>.log, whose first lines name the commit, what was not committed, the machine and the command.
+# Usage: sh scripts/counted <name> <command...>     e.g. sh scripts/counted accounts sh scripts/lios-cargo cargo test -p lios-testkit --test accounts
+name=$1; shift
+top=$(git rev-parse --show-toplevel) && cd "$top" || exit 2
+mkdir -p .runs; log=".runs/$(date +%Y%m%d-%H%M%S)-$name.log"
+{
+  echo "commit $(git rev-parse HEAD) on $(git branch --show-current); machine $(uname -sm) $(hostname -s); begun $(date '+%F %T')"
+  echo "not committed: $(git status --short --untracked-files=no | tr '\n' ' ' | sed 's/^$/nothing/')  (their content: $(git diff HEAD | shasum | cut -c1-12))"
+  echo "command: $*"
+} > "$log"
+"$@" >> "$log" 2>&1; code=$?
+# Counted: cargo's and node's own sums, and the window checks' "ok   " and "WRONG" lines. A run in which nothing was counted proves nothing and is red.
+counted=$(awk '/^test result/{p+=$4; f+=$6} /^# pass /{p+=$3} /^# fail /{f+=$3} /^ok   /{p+=1} /^(WRONG|FAIL) /{f+=1} END {print p+0, f+0}' "$log")
+passed=${counted% *}; failed=${counted#* }
+if [ "$code" = 0 ] && { [ "$passed" = 0 ] || [ "$failed" != 0 ]; }; then code=1; echo "RED: $passed tests counted, $failed failed; a run that counts nothing, or a failure, is no proof" >> "$log"; fi
+echo "ended $(date '+%F %T'), exit $code; tests: $passed passed, $failed failed" >> "$log"
+echo "$log: $(tail -1 "$log")"
+exit $code

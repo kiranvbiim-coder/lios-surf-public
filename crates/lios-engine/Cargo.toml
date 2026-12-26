@@ -1,0 +1,45 @@
+[package]
+name = "lios-engine"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Launches and supervises the pinned stock OMP engine over rpc-ui for LiOS-Surf"
+
+[features]
+# Lets tests launch a scripted fake engine. Never enabled by the desktop shell.
+unverified-engine = []
+# The computer's password store, for saving a Suite's keys (the desktop shell turns it on).
+os-keychain = ["dep:keyring"]
+
+[dependencies]
+omp-rpc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+portable-pty.workspace = true
+zip.workspace = true
+ed25519-dalek.workspace = true
+rand_core.workspace = true
+regex = "1"
+url = "2"
+# The forwarder that keeps an own endpoint's key out of the engine (key_wall.rs): rustls with the `ring` provider, as lios-company.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1"
+# The calendar by its private link (calendar.rs): the reader is calcard (MIT OR Apache-2.0), HTTPS the stack lios-company uses.
+calcard = { version = "0.3", default-features = false }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+# The person's mail with an app password (mail.rs): IMAP to read, SMTP to send, both over the same rustls.
+imap = { version = "2.4", default-features = false }
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "rustls", "ring", "webpki-roots"] }
+mail-parser = "0.11"
+# Reads the list of tool servers of Codex (other_settings.rs).
+toml = "1"
+keyring = { version = "3", optional = true, features = ["apple-native", "windows-native", "linux-native"] }
+
+[target.'cfg(windows)'.dependencies]
+junction = "1"
+
+[target.'cfg(any(unix, windows))'.dependencies]
+libc.workspace = true

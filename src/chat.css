@@ -1,0 +1,156 @@
+/* The calm layer: one reading column, one control language, one type scale. Loaded after styles.css and tokens.css. */
+html, body { line-height: var(--lh-ui); }
+body { background: var(--bg); color: var(--text); }
+.icon { flex: none; }
+.fine { color: var(--muted); font-size: var(--size-label); }
+td, th { font-variant-numeric: tabular-nums; }
+
+/* One control language: a 40 px round icon button with a 1 px hairline, and a quiet text button. */
+.iconbtn, .send-round { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text); box-shadow: none; transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease); }
+.iconbtn:hover:not(:disabled) { background: var(--surface-2); }
+.iconbtn:active:not(:disabled), .send-round:active:not(:disabled) { transform: scale(.94); }
+.iconbtn.sm { width: 32px; height: 32px; border-color: transparent; color: var(--muted); }
+.iconbtn.sm:hover:not(:disabled) { color: var(--text); }
+.send-round { border-color: transparent; background: var(--accent); color: var(--on-accent); align-self: flex-end; }
+.send-round:hover:not(:disabled) { filter: brightness(1.08); }
+.send-round:disabled { background: var(--surface-2); color: var(--muted); }
+.send-round.stop { background: var(--text); color: var(--bg); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 var(--s4); border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); font-weight: 500; transition: background var(--dur-2) var(--ease); }
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.link { color: var(--accent-ink); opacity: 1; }
+
+/* Sidebar */
+
+.search { border-radius: var(--r-control); border: 1px solid var(--line); background: var(--bg); font-size: var(--size-label); padding: 8px 12px; }
+.avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: var(--size-small); font-weight: 600; flex: none; }
+
+/* The conversation: a single centred reading column. Header, steps, answers, card, composer and status line all share it. */
+.scroll { flex: 1; overflow: hidden auto; overflow-anchor: none; min-height: 0; scroll-behavior: smooth; }
+.col { width: min(var(--col), calc(100% - 32px)); margin-inline: auto; box-sizing: border-box; }
+.scroll > .col { display: flex; flex-direction: column; gap: 20px; padding: var(--s3) 0 var(--s6); }
+.scroll > .col > *, .talk-parts > .talk-part > * { max-width: none; margin: 0; width: auto; }
+/* Some lines of the chat, drawn together; they stand as if they were in the chat itself. The room round them is for their shade: a part that rests (Transcript.tsx) is cut at its edge. */
+.talk-parts, .talk-part { display: flex; flex-direction: column; gap: inherit; }
+.talk-parts > .talk-part { margin: -32px; padding: 32px; pointer-events: none; }
+.talk-part > * { pointer-events: auto; }
+.talk-part[data-rests] { content-visibility: auto; contain-intrinsic-block-size: auto var(--high); }
+@media print { .talk-part[data-rests] { content-visibility: visible !important; } }
+/* Out of sight nothing of this can be seen, and no height comes from it; only WebKit needs it. */
+@media screen { @supports (font: -apple-system-body) {
+  .talk-part[data-away] :is(.stepview, .tv-card, .tv-sum, .tv-chev, .tv-pre, .icon, .stepblock-about, .source-t) { position: static; isolation: auto; transform: none; transition: none; overflow: visible; }
+  .talk-part[data-away] .md :is(.codeblock, .codewrap, .tablewrap) { position: static; overflow: visible; }
+  .talk-part[data-away] .md .codeblock .copy { display: none; }
+} }
+.col p { margin: 0; }
+.col p.notice { align-self: center; max-width: 100%; border: 0; background: var(--surface); color: var(--muted); border-radius: var(--r-control); padding: 8px 14px; font-size: var(--size-label); opacity: 1; }
+.col p.hint { align-self: center; color: var(--muted); }
+.jump { position: absolute; left: 50%; transform: translateX(-50%); bottom: 132px; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 var(--s3); border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); box-shadow: var(--shadow-float); font-size: var(--size-label); animation: rise var(--dur-2) var(--ease); z-index: 3; }
+
+/* Steps: a quiet row, the arrow beside the words, a calm spinner that turns into a check. */
+.working.calm { color: var(--muted); font-size: var(--size-label); gap: 8px; }
+.pulse { background: var(--accent); }
+
+/* The approval card slides into the flow. */
+.folder-lines { display: grid; gap: var(--s3); margin: 0 0 var(--s4); padding: 0; list-style: none; }
+
+/* The dock: composer floating over a soft fade, status line beneath. No hard rule across the pane. */
+.dock { position: relative; padding-bottom: var(--s3); background: var(--bg); }
+.dock::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 28px; background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
+.dock > .col { display: flex; flex-direction: column; gap: var(--s2); }
+/* All six controls on one line: with room the full words, with less a sign and a short word, with little the sign alone (the words on hover and for a screen reader). */
+/* What is set reads as text, its name quieter; what only does something is in the colour of a link. */
+.chip-name { color: var(--muted); }
+.chip { border-radius: var(--r-pill); }
+.chip.link { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 var(--s2); border: 0; background: transparent; color: var(--text-2); font-size: var(--size-label); white-space: nowrap; transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease); }
+.chip.link:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.chip.link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chip.quiet { color: var(--muted); }
+.banner { background: var(--surface); color: var(--text-2); border: 0; border-radius: var(--r-control); padding: var(--s3) var(--s4); box-shadow: var(--shadow); }
+.banner .link { color: var(--accent-ink); }
+
+/* Empty state: a greeting, then only what the installed Suites can do. */
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s2); padding: 14vh 0 var(--s5); animation: fade 320ms var(--ease); }
+.cards { list-style: none; padding: 0; margin: var(--s5) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); width: 100%; text-align: left; }
+
+/* Sheets */
+.modal { background: var(--bg); border-radius: var(--r-card); box-shadow: var(--shadow-float); }
+.modal-head { border-bottom-color: var(--line); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* A narrower window (900 x 600 and below): the column simply narrows. */
+@media (max-width: 760px) { .cards { grid-template-columns: 1fr; } .empty { padding-top: 6vh; } }
+
+/* The title starts where the reading column does and gives way first; what can be pressed stays at the right edge. */
+@container (max-width: 760px) { .usage-rest { display: none; } }
+@container (max-width: 480px) { .usage-words { display: none; } }
+.chip.link, .chip.link:hover:not(:disabled) { text-decoration: none; }
+
+/* The mark (from LiOS Company): bold "LiOS" with a raised sun dot, a lighter "Surf". */
+.mark { display: inline-flex; align-items: baseline; gap: .35em; white-space: nowrap; color: var(--text); font-size: var(--t20); }
+.mark-word { font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+.mark-dot { display: inline-block; width: .3em; height: .3em; margin-left: .06em; border-radius: 50%; background: var(--accent); transform: translateY(-.55em); }
+.mark-surf { font-weight: 400; letter-spacing: -.02em; color: var(--muted); font-size: .8em; }
+.mark-sun { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; margin-bottom: var(--s2); background: radial-gradient(closest-side, var(--accent-wash), transparent); }
+.mark-sun > span { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 8px var(--accent-wash); }
+.chip.quiet { background: none; border: 0; padding: 0; }
+.chip.choose { color: var(--accent-ink); font-weight: 500; }
+a.source:hover { background: var(--surface-2); color: var(--text); }
+.working.calm { display: flex; align-items: center; font-family: var(--font); }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: blink 1.2s ease-in-out infinite; }
+
+/* Suites screen: one control language, plain-word status. */ .module-actions button{ height: 28px; padding: 0 11px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); font-size: var(--size-label); font-weight: 500; transition: background var(--dur-2) var(--ease); }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--size-label); color: var(--text-2); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.status.ok i { background: var(--ok); } .status.bad i { background: var(--danger); } .status.bad { color: var(--danger); }
+.notice { border: 0; background: var(--surface); border-radius: var(--r-control); padding: var(--s3) var(--s4); }
+/* Said only when it takes longer than a moment. */
+.notice.late { animation: late 400ms backwards; }
+@keyframes late { 0%, 99% { opacity: 0; } }
+
+/* "+" is quiet until hovered; the send circle stays the one filled control. */
+
+.status.warn i { background: var(--warn); } .status.warn { color: var(--warn); }
+.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Suites directory */
+
+/* Chat blocks (design note L): the host's one sentence, the masked command and output (monospace only when a step is open), and the reasoning block. */
+/* The answer sits clearly apart from the thinking above it. */
+
+/* Q.24: the live turn. A line that is always moving while a turn runs; commentary; terminal-style step blocks. */
+
+.ws-folder { display: flex; align-items: center; gap: var(--s2); text-align: left; }
+.ws-folder-text { display: flex; flex-direction: column; min-width: 0; }
+.ws-folder-text .fine { font-size: var(--size-small); color: var(--muted); }
+.ws-check { width: 14px; flex: none; display: inline-flex; }
+
+.row-menu { position: absolute; right: 0; top: 100%; z-index: 20; display: flex; flex-direction: column; min-width: 170px; padding: 5px; background: var(--bg); border-radius: var(--r-card); box-shadow: var(--shadow-float); }
+.row-menu button { text-align: left; border: 0; background: none; min-height: 24px; padding: 3px 8px; font-size: var(--size-label); border-radius: var(--radius-sm); cursor: pointer; color: inherit; }
+.row-menu button:hover { background: var(--pick); }
+.row-menu .danger { color: var(--danger); }
+.row-menu .fine { margin: var(--s2) var(--s3); font-size: var(--size-small); color: var(--muted); }
+input.rename { flex: 1; min-width: 0; }
+
+.attach-wrap { position: relative; display: inline-flex; }
+.attach-menu { top: auto; bottom: calc(100% + 6px); left: 0; right: auto; }
+
+/* Tool servers sheet */
+.switch { width: 30px; height: 18px; flex: none; border-radius: 9px; border: 0; padding: 2px; background: var(--muted); opacity: .6; cursor: pointer; display: inline-flex; align-items: center; }
+.switch.on { background: var(--accent); opacity: 1; justify-content: flex-end; }
+.ask-first { display: inline-flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-size: var(--size-label); }
+.ask-first > span { min-width: 0; overflow-wrap: anywhere; }
+
+/* The chat the engine has open keeps its place in the layout, and stays as it is while a saved one is read over it. */
+.chat-open { display: contents; }
+.chat-open[hidden] { display: none; }
+.chat-mark { flex: none; align-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: h-pulse 1.6s ease-in-out infinite; }
+.chat-mark.waits { background: var(--warn); animation: none; }
+.chat-needs { flex: none; font-size: var(--size-small); font-weight: 500; color: var(--warn); }
+.row-menu button:disabled { color: var(--text-disabled); cursor: default; background: none; }
+.read-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.read-bar .chat-mark { display: inline-block; margin-right: var(--s3); }
+.read-bar .btn { flex: none; }
+@media (prefers-reduced-motion: reduce) { .chat-mark { animation: none; } }

@@ -1,0 +1,17 @@
+{"format": 1, "kind": "meta", "masked": true, "synthesized": true, "t": 0}
+{"frame":{"advisors":["security","style","perf","docs"],"type":"advisor_catchup_start"},"kind":"notification","t":0}
+{"frame":{"type":"advisor_catchup_end"},"kind":"notification","t":400}
+{"frame":{"type":"advisor_cost_changed"},"kind":"notification","t":450}
+{"frame":{"method":"prewarm","model":"claude-sonnet-5","phase":"idle","provider":"anthropic","type":"cache_warming_start"},"kind":"notification","t":900}
+{"frame":{"method":"prewarm","model":"claude-sonnet-5","outcome":"hit","phase":"idle","provider":"anthropic","type":"cache_warming_end"},"kind":"notification","t":1200}
+{"frame":{"method":"replay","model":"claude-sonnet-5","phase":"streaming","provider":"anthropic","type":"cache_warming_start"},"kind":"notification","t":1500}
+{"frame":{"method":"replay","model":"claude-sonnet-5","outcome":"miss","phase":"streaming","provider":"anthropic","type":"cache_warming_end","usage":{"cacheRead":0,"cacheWrite":48210,"cost":{"cacheRead":0,"cacheWrite":0.18,"input":4e-05,"output":2e-05,"total":0.18006},"input":12,"output":1,"totalTokens":48223}},"kind":"notification","t":1900}
+{"frame":{"method":"prewarm","model":"claude-sonnet-5","phase":"idle","provider":"anthropic","type":"cache_warming_start"},"kind":"notification","t":2300}
+{"frame":{"method":"prewarm","model":"claude-sonnet-5","outcome":"error","phase":"idle","provider":"anthropic","type":"cache_warming_end"},"kind":"notification","t":2500}
+{"frame":{"method":"prewarm","model":"claude-sonnet-5","outcome":"aborted","phase":"idle","provider":"anthropic","type":"cache_warming_end"},"kind":"notification","t":2600}
+{"frame":{"args":{"list":[{"items":["write the new file","delete the old one"],"phase":"Rename"}],"op":"init"},"toolCallId":"id1","toolName":"todo","type":"tool_execution_start"},"kind":"notification","t":3000}
+{"frame":{"isError":false,"result":{"content":[{"text":"ok","type":"text"}],"details":{"op":"init","phases":[{"name":"Rename","tasks":[{"content":"write the new file","status":"completed"},{"content":"delete the old one","status":"completed"}]}],"storage":"session"}},"toolCallId":"id1","toolName":"todo","type":"tool_execution_end"},"kind":"notification","t":3010}
+{"frame":{"type":"todo_auto_clear"},"kind":"notification","t":3500}
+{"frame":{"attempt":2,"maxAttempts":3,"todos":[{"content":"write the new file","status":"in_progress"},{"content":"delete the old one","status":"pending"},{"content":"tell the person","status":"pending"}],"type":"todo_reminder"},"kind":"notification","t":4000}
+{"frame":{"rules":[{"content":"Do not use the any type.","name":"no-any","path":"rules/no-any.md"},{"content":"Do not leave TODO markers in the code.","name":"no-todo-markers","path":"rules/no-todo.md"}],"type":"ttsr_triggered"},"kind":"notification","t":4500}
+{"frame":{"message":{"attribution":"agent","content":"[IRC a -> b]\nhi","customType":"irc:relay","details":{"body":"the failing test is in parser.rs","from":"0-Reviewer","to":"1-Fixer"},"display":true,"role":"custom","timestamp":1797820000000.0},"type":"irc_message"},"kind":"notification","t":5000}

@@ -1,0 +1,26 @@
+/* The slides screen: the list at the left, the chosen slide and its words beside it; presenting over everything. */
+.slides-body { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--space-3); }
+.slides-list { display: flex; flex-direction: column; gap: var(--space-1); min-height: 0; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.slides-list button { display: flex; gap: var(--space-2); width: 100%; padding: var(--space-2); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-secondary); text-align: start; }
+.slides-list button:hover { background: var(--fill-hover); }
+.slides-list button[aria-current] { background: var(--bg-elevated); color: var(--text-primary); }
+.slides-one { display: flex; flex-direction: column; gap: var(--space-3); min-height: 0; overflow: auto; }
+.slides-one > * { flex: none; width: 100%; max-width: 56rem; margin-inline: auto; }
+
+/* The page's own words scale with it (container units), as they do when presented. */
+.slide { --slide-heading: 4cqw; --slide-cover: 6cqw; --slide-text: 2.4cqw; --slide-small: 1.6cqw; container-type: inline-size; display: flex; flex-direction: column; gap: 2cqw; aspect-ratio: 16 / 9; padding: 5cqw; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg-elevated); color: var(--text-primary); }
+.slide.title { justify-content: safe center; }
+.slide h3 { margin: 0; font-size: var(--slide-heading); font-weight: var(--weight-hero); }
+.slide.title h3 { font-size: var(--slide-cover); }
+.slide-sub { margin: 0; color: var(--text-secondary); font-size: var(--slide-text); white-space: pre-wrap; }
+.slide ul { margin: 0; padding-inline-start: 3cqw; font-size: var(--slide-text); }
+.slide table { border-collapse: collapse; font-size: var(--slide-small); }
+.slide td { padding: 0.5cqw 1cqw; border: 1px solid var(--line); }
+.slide-pictures { display: flex; flex: 1; gap: 2cqw; min-height: 20cqw; }
+.slide-pictures img { flex: 1; min-width: 0; max-height: 30cqw; object-fit: contain; }
+.slide-kept { margin: 0; color: var(--text-secondary); font-size: var(--slide-small); }
+
+.slides-present { position: fixed; inset: 0; z-index: var(--z-note); display: grid; place-items: center; padding: 3vmin; background: var(--bg-stage); }
+.slides-present .slide { width: min(100%, calc((100vh - 6vmin) * 16 / 9)); }
+.slides-present-keys { position: absolute; right: var(--space-3); bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-1); opacity: 0.4; }
+.slides-present-keys:hover, .slides-present-keys:focus-within { opacity: 1; }

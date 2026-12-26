@@ -1,0 +1,46 @@
+[
+ {
+  "engine": " Use ACP `session/setModel` for picker-driven selection or list available models with /model.",
+  "here": " Type /model alone to choose one."
+ },
+ {
+  "engine": "/advisor configure opens an interactive editor and is only available in the interactive TUI.",
+  "here": "/advisor configure has no screen of its own here. Its settings are in Settings, All settings: search for advisor."
+ },
+ {
+  "engine": "Interactive plugin pickers are TUI-only. Pass an explicit name@marketplace argument.",
+  "here": "Write which one after the command, as name@marketplace. /marketplace discover lists them."
+ },
+ {
+  "engine": "MCP server management (ACP mode)",
+  "here": "Tool servers"
+ },
+ {
+  "engine": "SSH host management (ACP mode)",
+  "here": "Remote computers (SSH)"
+ },
+ {
+  "engine": "MCP notifications require the TUI client (live MCPManager). Use /mcp list to see server status.",
+  "here": "Notices of tool servers do not show here. /mcp list shows the servers and how they stand."
+ },
+ {
+  "engine": " requires OAuth or browser flows only available in the TUI client.",
+  "here": " does not work here. Servers and their accounts are on the page Tool servers."
+ },
+ {
+  "engine": "Copy not available in ACP mode; printing instead:",
+  "here": "The list, to copy from here:"
+ },
+ {
+  "engine": " controls the interactive HUD and is unavailable in this mode.",
+  "here": " is not needed here: the whole list stands in the tab Tasks."
+ },
+ {
+  "engine": "/todo edit requires the TUI editor; use /todo export then /todo import for non-interactive edits.",
+  "here": "/todo edit has no editor here. Change the list with /todo append, start, done, drop and rm."
+ },
+ {
+  "engine": "Mental-model maintenance via /memory mm is unsupported in ACP mode; use the hindsight HTTP API directly.",
+  "here": "/memory mm does not work here."
+ }
+]

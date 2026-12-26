@@ -1,0 +1,7 @@
+/* The light that goes round it: a picture painted once and turned by the compositor, seen only through a ring of 1.5 px. */
+.k-beam { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; overflow: hidden; contain: paint; transform: translateZ(0); pointer-events: none;
+  -webkit-mask-image: linear-gradient(CanvasText 0 0), linear-gradient(CanvasText 0 0); mask-image: linear-gradient(CanvasText 0 0), linear-gradient(CanvasText 0 0); -webkit-mask-clip: content-box, border-box; mask-clip: content-box, border-box; -webkit-mask-composite: xor; mask-composite: exclude; background: var(--border-subtle); }
+.k-beam::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1200px; height: 1200px; margin: -600px 0 0 -600px; background: conic-gradient(transparent 0 52%, var(--light) 78%, var(--light-core) 84%, transparent 92%); animation: k-turn 3s linear infinite; }
+html[data-behind] .k-beam::before { animation-play-state: paused; }
+[data-motion] .k-beam::before { animation: none; background: var(--light); opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .k-beam::before { animation: none; background: var(--light); opacity: .5; } }

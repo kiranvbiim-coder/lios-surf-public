@@ -1,0 +1,72 @@
+/* A step is a card of its own. The engine's own tool views (src/vendor/omp-tool-view, copied unchanged) in this app's look: the only place that maps their names to our tokens. */
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.stepview { position: relative; min-width: 0; border-radius: var(--radius-lg); background: var(--glass-run); box-shadow: 0 0 0 1px var(--border-subtle); }
+.stepview .tv-card {
+  --tv-fg: var(--text-primary); --tv-muted: var(--text-secondary); --tv-faint: var(--text-muted); --tv-accent: var(--text-primary); --tv-ok: var(--status-success-fg); --tv-err: var(--status-danger-fg); --tv-warn: var(--text-primary);
+  --tv-border: var(--border-subtle); --tv-inset: var(--bg-canvas); --tv-raised: var(--fill-press); --tv-ring: var(--light); --tv-mono: var(--font-mono);
+  border: 0; border-radius: inherit; background: none; font-family: var(--font-ui); font-size: var(--size-label); line-height: 1.42;
+}
+.stepview .tv-head { box-sizing: border-box; align-items: baseline; gap: var(--space-2); min-height: 28px; padding: 5px 10px; }
+.stepview .tv-head > :is(.tv-status, .tv-spin) { align-self: center; margin-right: 2px; }
+.stepview .tv-spin { width: 7px; height: 7px; border: 0; background: var(--light); box-shadow: 0 0 12px 2px var(--light-ring); animation: none; }
+.stepview .tv-name { color: var(--word-title); font-size: var(--size-label); font-weight: var(--weight-label); letter-spacing: 0; }
+/* The command, the path, the address: two lines of it before anything is opened, all of it inside. */
+.stepview .tv-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--text-secondary); font-family: var(--font-mono); font-size: var(--size-code); line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+.stepview .tv-sum > * { white-space: normal; }
+.stepview .tv-chev { align-self: center; margin-left: var(--space-1); }
+.stepview .tv-body { gap: 6px; padding: 2px 10px 9px; }
+.stepview .tv-intent { color: var(--word-strong); font-size: var(--size-label); font-style: normal; }
+.stepview :is(.tv-pre, .tv-diff, .tv-partial, .tv-cmd, .tv-kv, .tv-list, .tv-todo, .tv-note, .tv-excerpt, .tv-badge, .tv-agent-link, .tv-expand, .tv-prose) { font-size: var(--size-code); line-height: 1.5; }
+.stepview :is(.tv-pre, .tv-diff, .tv-partial, .tv-cmd, .tv-kv-val, .tv-row, .tv-badge) { font-family: var(--font-mono); }
+.stepview :is(.tv-pre, .tv-diff, .tv-note) { border: 0; border-radius: var(--radius-sm); background: var(--bg-canvas); }
+.stepview .tv-pre { max-height: 300px; padding: 6px 9px; overflow: auto; overscroll-behavior: contain; }
+.stepview .tv-pre--bare { padding: 0; background: none; }
+.stepview .tv-diff { max-height: 300px; padding: 4px 0; overflow: auto; overscroll-behavior: contain; }
+.stepview .tv-diff-row { min-width: max-content; padding: 0 var(--space-3); }
+.stepview .tv-diff-row--add { background: var(--diff-added); color: var(--diff-added-fg); }
+.stepview .tv-diff-row--del { background: var(--diff-removed); color: var(--diff-removed-fg); }
+.stepview :is(.tv-out-title, .tv-cell-title, .tv-todo-phase) { color: var(--text-muted); font-size: var(--size-kicker); font-weight: var(--weight-label); letter-spacing: 0; text-transform: none; }
+.stepview .tv-expand { min-height: 22px; color: var(--text-secondary); font-family: var(--font-ui); font-weight: var(--weight-label); }
+.stepview .tv-badge { border-radius: var(--radius-xs); white-space: nowrap; }
+.stepview .tv-sum .tv-badge { margin-right: var(--space-1); }
+.stepview .tv-sum > :not(.tv-badge) + * { margin-left: var(--space-1); } /* what a title says is made of several parts */
+/* A call that arrives shortened would count only the lines that are here. */
+.stepview[data-cut] .tv-sum .tv-badge { display: none; }
+.stepview .tv-card a { color: inherit; text-underline-offset: 2px; }
+/* The newest output stays in sight while a step runs: the box grows to its limit, then scrolls from its end. The last two lines stand in full ink, what is older is calmer,
+ * and every line reads well. */
+.stepview .tv-partial { display: flex; flex-direction: column-reverse; padding: 6px 10px; color: transparent; background-color: transparent; background-image: linear-gradient(to top, var(--text-primary) 40px, var(--text-secondary) 72px); -webkit-background-clip: text; background-clip: text; }
+@media (forced-colors: active) { .stepview .tv-partial { background-image: none; color: CanvasText; } }
+.stepview .tv-cells { margin: var(--space-2) 0 0; }
+
+/* The one that runs (StepLight.tsx): its edge has the light, its clock stands at the right end of its first line. While a question about it waits, the light is on the question. */
+:root[data-state="ask"] .stepview > .k-beam { display: none; }
+.step-clock { position: absolute; top: 6px; right: 32px; color: var(--light); font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--size-kicker); font-weight: var(--weight-figures); font-variant-numeric: tabular-nums; line-height: 1.42; letter-spacing: 0; pointer-events: none; }
+.stepview:has(> .step-clock) .tv-head { padding-right: 78px; }
+.stepview:has(> .step-clock) .tv-chev { position: absolute; right: 14px; top: 10px; }
+:root[data-state="ask"] .step-clock { color: var(--text-muted); }
+/* What has just arrived is lit from below, and is plain again after 0.4 s. */
+.step-arrived { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: linear-gradient(to top, var(--light-ring), transparent); opacity: 0; pointer-events: none; animation: step-arrives 400ms ease-out; }
+@keyframes step-arrives { from { opacity: .7; } to { opacity: 0; } }
+[data-motion] .step-arrived { animation: none; }
+
+/* What this app adds under the view: always in sight, on a line of its own, so neither the command nor the buttons are cut. */
+.stepextras { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-1); padding: 0 3px 4px; font-size: var(--size-label); }
+.stepextras .filebtns { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-1); }
+.stepextras .link, .resultfile .link { min-height: 22px; padding: 0 7px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-secondary); font-size: var(--size-label); font-weight: var(--weight-label); text-decoration: none; opacity: 1; }
+.stepextras .link:hover, .resultfile .link:hover { background: var(--fill-hover); color: var(--text-primary); }
+.stepextras .fine { margin: 0 var(--space-2); }
+.stepview > .steptable { margin: 0 10px var(--space-2); }
+.stepproblem { margin: 0; padding: 0 10px var(--space-2); color: var(--text-secondary); font-size: var(--size-label); line-height: 18px; }
+.stepproblem button { min-height: 24px; margin: var(--space-2) var(--space-1) 0 0; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: none; box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-primary); font-size: var(--size-label); font-weight: var(--weight-label); }
+.stepproblem button:hover { background: var(--fill-hover); }
+.stepview > :is(.stepimage-btn, .resultfile, .stepvideo) { display: block; max-width: calc(100% - 20px); margin: 0 10px 10px; }
+.stepimage-btn { padding: 0; border: 0; border-radius: var(--radius-md); background: none; overflow: hidden; cursor: zoom-in; }
+.stepimage { display: block; max-width: 100%; max-height: 420px; border-radius: var(--radius-md); object-fit: contain; }
+.stepvideo { display: block; width: 100%; max-height: 420px; border-radius: var(--radius-md); background: var(--bg-canvas); }
+.stepview > .fine { margin: 0; padding: 0 10px var(--space-2); }
+.resultfile-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); min-height: 26px; font-size: var(--size-label); }
+.resultfile-head > .ellipsis { flex: 1; min-width: 0; }
+/* A change that was taken back reads as one thing: the step quiet and struck through, "Undone" beside it. */
+.stepview[data-undone] .tv-name { color: var(--text-muted); }
+.stepview[data-undone] .tv-sum { color: var(--text-muted); text-decoration: line-through; }

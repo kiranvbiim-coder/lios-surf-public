@@ -1,0 +1,23 @@
+[package]
+name = "lios-company"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Pi's Company adapter core: connection code, handshake, capabilities, person-facing errors and a blocking MCP client. Transport-agnostic and testable without a server."
+
+[features]
+# A local HTTP double that mimics Company's /api/mcp (for tests here and in other crates). Never shipped.
+testdouble = []
+
+[dependencies]
+base64 = "0.23"
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+# HTTPS needs a TLS stack; reqwest in our lock has none. ureq 3 + rustls with the `ring` provider (not the default aws-lc, which needs cmake).
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[dev-dependencies]
+lios-company = { path = ".", features = ["testdouble"] }
